@@ -193,7 +193,7 @@ flowchart LR
 
 ### Labels GitHub & Tableau Kanban (GitHub Projects)
 
-- **Colonnes du Board GitHub Projects** : `Backlog` → `À faire (Sprint)` → `En cours` → `En Review (PR)` → `Terminé`.
+- **Colonnes du Board GitHub Projects (`Tâches`)** : `Backlog` → `À faire` → `En cours` → `En Review (PR)` → `Terminé` (plus vue `Sprints` par sprint/milestone).
 - **Labels par membre** :
   - `mahdi-zouari-ssr` (bleu) — **Mahdi Zouari**
   - `youssef-trabelsi-rest-csr` (violet) — **Youssef Trabelsi**
