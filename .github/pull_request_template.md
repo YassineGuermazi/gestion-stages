@@ -4,9 +4,9 @@
 Closes #<numero-issue>
 
 ## Membre / Rôle
-- [ ] Mehdi Zouari — Étudiant 1 (SSR / Thymeleaf / MVC)
-- [ ] Youssef Trabelsi — Étudiant 2 (API REST / DTO / CSR)
-- [ ] Yassine Guermazi — Étudiant 3 (Métier / JPA / Docker)
+- [ ] Mahdi Zouari (`@mahdizouari`) — SSR / Thymeleaf / MVC
+- [ ] Youssef Trabelsi (`@yousseftrabelsii`) — API REST / DTO / CSR
+- [ ] Yassine Guermazi (`@YassineGuermazi`) — Métier / JPA / Docker
 
 ## Type de changement
 - [ ] Feature (SSR / REST / CSR / Métier)

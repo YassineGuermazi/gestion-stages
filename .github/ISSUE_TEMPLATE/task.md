@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 ## Contexte & Périmètre
-- **Responsable** : (Mehdi Zouari / Youssef Trabelsi / Yassine Guermazi)
+- **Responsable** : (Mahdi Zouari `@mahdizouari` / Youssef Trabelsi `@yousseftrabelsii` / Yassine Guermazi `@YassineGuermazi`)
 - **Branche Git attendue** : `feature/sX-...`
 - **Dépendances** : #...
 

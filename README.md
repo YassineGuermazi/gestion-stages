@@ -10,9 +10,9 @@ Application web modulaire combinant une interface **SSR (Spring MVC + Thymeleaf)
 
 | Membre | Rôle | Périmètre technique | Dossiers / Packages principaux |
 | :--- | :--- | :--- | :--- |
-| **Mehdi Zouari** | **Étudiant 1 — SSR & Interface Web** | Pages Thymeleaf, contrôleurs MVC, formulaires, validation SSR, navigation | `backend/.../controller/mvc/`, `templates/`, `static/` |
-| **Youssef Trabelsi** | **Étudiant 2 — API REST & CSR** | Contrôleurs REST, DTO, Mappers, Swagger/CORS, interface CSR & appels HTTP | `backend/.../controller/api/`, `dto/`, `mapper/`, `frontend-csr/` |
-| **Yassine Guermazi** | **Étudiant 3 — Métier, Persistance & Intégration** | Entités JPA, Repositories, Services métier, Docker / Docker Compose, tests persistance | `backend/.../entity/`, `repository/`, `service/`, `docker-compose.yml` |
+| **Mahdi Zouari** (`@mahdizouari`) | **SSR & Interface Web** | Pages Thymeleaf, contrôleurs MVC, formulaires, validation SSR, navigation | `backend/.../controller/mvc/`, `templates/`, `static/` |
+| **Youssef Trabelsi** (`@yousseftrabelsii`) | **API REST & CSR** | Contrôleurs REST, DTO, Mappers, Swagger/CORS, interface CSR & appels HTTP | `backend/.../controller/api/`, `dto/`, `mapper/`, `frontend-csr/` |
+| **Yassine Guermazi** (`@YassineGuermazi`) | **Métier, Persistance & Intégration** | Entités JPA, Repositories, Services métier, Docker / Docker Compose, tests persistance | `backend/.../entity/`, `repository/`, `service/`, `docker-compose.yml` |
 
 ---
 
@@ -62,12 +62,12 @@ Le script [`scripts/create_github_project.ps1`](./scripts/create_github_project.
 ```powershell
 winget install --id GitHub.cli
 gh auth login
-.\scripts\create_github_project.ps1 -Repo "YassineGuermazi/gestion-stages" -E1 "pseudo_mehdi" -E2 "pseudo_youssef" -E3 "YassineGuermazi"
+.\scripts\create_github_project.ps1 -Repo "YassineGuermazi/gestion-stages" -Mahdi "mahdizouari" -Youssef "yousseftrabelsii" -Yassine "YassineGuermazi"
 ```
 
 ### Option B — Sans installer `gh` (avec un GitHub Personal Access Token)
 ```powershell
-.\scripts\create_github_project.ps1 -Repo "YassineGuermazi/gestion-stages" -Token "ghp_VOTRE_TOKEN" -E1 "pseudo_mehdi" -E2 "pseudo_youssef" -E3 "YassineGuermazi"
+.\scripts\create_github_project.ps1 -Repo "YassineGuermazi/gestion-stages" -Token "ghp_VOTRE_TOKEN" -Mahdi "mahdizouari" -Youssef "yousseftrabelsii" -Yassine "YassineGuermazi"
 ```
 
 ---
