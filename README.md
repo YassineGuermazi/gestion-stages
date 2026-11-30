@@ -2,7 +2,7 @@
 
 Mini-projet **Architectures logicielles évoluées : Framework Spring** — **Institut International Technologie (IIT)** (A.U. 2026–2027).
 
-Application web modulaire combinant une interface **SSR (Spring MVC + Thymeleaf)**, une **API REST** consommée par une interface **CSR**, une couche **métier/persistance Spring Data JPA**, et un déploiement conteneurisé avec **Docker & Docker Compose**.
+Application web modulaire combinant une couche **métier/persistance Spring Data JPA (PostgreSQL)**, une **API REST** consommée par une interface **CSR Angular**, une interface **SSR (Spring MVC + Thymeleaf)**, et un déploiement conteneurisé avec **Docker & Docker Compose**.
 
 ---
 
@@ -16,17 +16,17 @@ Application web modulaire combinant une interface **SSR (Spring MVC + Thymeleaf)
 
 ---
 
-## Planification (4 Sprints — 39 Tâches)
+## Planification (4 Sprints, 39 Tâches)
 
-Le découpage complet par sprint, les 39 issues détaillées, le modèle de données, le plan du rapport (15–20 pages) et le script de la vidéo sont disponibles dans :
+Le découpage complet par sprint (**Métier & PostgreSQL → API REST & CSR Angular → SSR Thymeleaf → Docker Prod, UML & Rapport**), les 39 issues détaillées, le modèle de données, le plan du rapport (15–20 pages) et le script de la vidéo sont disponibles dans :
 - [`docs/PLAN_PROJET_4_SPRINTS.md`](./docs/PLAN_PROJET_4_SPRINTS.md)
 
-| Sprint | Objectif | Issues |
+| Sprint | Objectif (Approche 1 — par couches) | Issues |
 | :--- | :--- | :---: |
-| **Sprint 1** | Socle technique, Architecture, Modélisation JPA/Interfaces, Layouts SSR/CSR & UML initial | `#1` – `#9` |
-| **Sprint 2** | Module Administrateur pédagogique (CRUD, Affectations & Statistiques — SSR + REST/CSR) | `#10` – `#18` |
-| **Sprint 3** | Modules Enseignant encadrant & Étudiant stagiaire (Réunions, Observations, Validation, Avancement, Livrables) | `#19` – `#30` |
-| **Sprint 4** | Tests (`@DataJpaTest`, `MockMvc`), Docker Compose production, Rapport 15–20p + UML & Vidéo | `#31` – `#39` |
+| **Sprint 1** | Socle Spring Boot, **PostgreSQL** Docker, Entités JPA, tous les Services Métier (Admin + Suivi), `DataInitializer` & Tests (`@DataJpaTest` / unitaires) | `#1`–`#3`, `#10`–`#12`, `#19`–`#22`, `#31` *(11)* |
+| **Sprint 2** | **API REST** complète (CORS, Swagger, DTO, Mappers), interface **CSR Angular** (Admin, Enseignant, Étudiant) & Tests REST (`MockMvc` + Postman) | `#7`–`#8`, `#16`–`#18`, `#27`–`#30`, `#34` *(10)* |
+| **Sprint 3** | Interface Web **SSR** complète (Spring MVC, Thymeleaf, Bootstrap 5, erreurs 400/404/500, Admin, Enseignant, Étudiant) & Tests MVC (`MockMvc`) | `#4`–`#5`, `#13`–`#15`, `#23`–`#26`, `#37` *(10)* |
+| **Sprint 4** | Docker Compose production (Spring Boot + Angular Nginx), Polish CSR Docker, Diagrammes UML commentés, Rapport 15–20p, Release `v1.0.0` & Vidéo | `#32`, `#36`, `#6`, `#9`, `#33`, `#35`, `#38`, `#39` *(8)* |
 
 ---
 

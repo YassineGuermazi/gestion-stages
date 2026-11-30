@@ -1,6 +1,6 @@
 # Backend Spring Boot (`gestion-stages`)
 
-Ce dossier accueille le projet Spring Boot (Maven) initialisé dans l'issue **#1** par **Yassine Guermazi**.
+Ce dossier accueille le projet Spring Boot (Maven, Java 21, PostgreSQL) initialisé dans l'issue **#1** par **Yassine Guermazi** (`@YassineGuermazi`).
 
 ## Répartition des packages (`tn.iit.stages`)
 - `entity/`, `repository/`, `service/`, `exception/` → **Yassine Guermazi** (`@YassineGuermazi`)
