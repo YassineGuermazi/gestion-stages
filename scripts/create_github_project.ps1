@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Crée automatiquement les 10 Labels, les 4 Milestones (Sprints) et les 39 Issues GitHub
+    Crée automatiquement les 11 Labels, les 4 Milestones (Sprints) et les 42 Issues GitHub
     pour le mini-projet IIT "Gestion des stages et du suivi des étudiants".
 
     Équipe :
@@ -72,12 +72,13 @@ function Invoke-GitHubRest {
     }
 }
 
-Write-Host "`n=== 1. Création des 10 Labels sur $Repo ===" -ForegroundColor Cyan
+Write-Host "`n=== 1. Création des 11 Labels sur $Repo ===" -ForegroundColor Cyan
 $labels = @(
     @{ name="mahdi-zouari-ssr";             color="1D76DB"; desc="Mahdi Zouari (@mahdizouari) : SSR, Thymeleaf et contrôleurs MVC" },
     @{ name="youssef-trabelsi-rest-csr";    color="7057FF"; desc="Youssef Trabelsi (@yousseftrabelsii) : API REST, DTO et interface CSR" },
     @{ name="yassine-guermazi-core-docker"; color="0E8A16"; desc="Yassine Guermazi (@YassineGuermazi) : Entités JPA, Services, Repositories et Docker" },
     @{ name="setup";                  color="BFD4F2"; desc="Initialisation et configuration du projet" },
+    @{ name="security";               color="B60205"; desc="Sécurité Spring Security (JWT, CSRF, RBAC, BCrypt, Guards)" },
     @{ name="feature";                color="0075CA"; desc="Nouvelle fonctionnalité métier ou technique" },
     @{ name="test";                   color="FBCA04"; desc="Tests unitaires, persistance et intégration" },
     @{ name="docker";                 color="0052CC"; desc="Conteneurisation Docker et Docker Compose" },
@@ -205,7 +206,7 @@ $criteriaMd
     Write-Host "  [OK] $Title ($MemberName)"
 }
 
-Write-Host "`n=== 3. Création des 39 Issues GitHub (13 par membre) ===" -ForegroundColor Cyan
+Write-Host "`n=== 3. Création des 42 Issues GitHub (14 par membre) ===" -ForegroundColor Cyan
 $s1 = "Sprint 1 : Socle, PostgreSQL & Couche Métier / Persistance"
 $s2 = "Sprint 2 : API REST & Interface CSR (Angular)"
 $s3 = "Sprint 3 : Interface Web SSR (Spring MVC & Thymeleaf)"
@@ -552,4 +553,32 @@ New-ProjectIssue -Title "[S4] Assembler le rapport final (15-20 pages), créer l
         "Vidéo de présentation (6-8 min) enregistrée à trois et vérifiée"
     )
 
-Write-Host "`nTerminé ! 10 labels, 4 milestones et 39 issues ont été créés sur $Repo." -ForegroundColor Green
+
+New-ProjectIssue -Title "[S1] Implémenter le socle Spring Security : utilisateurs, rôles RBAC, BCrypt et double SecurityFilterChain" `
+    -Milestone $s1 -MemberName "Yassine Guermazi" -OwnerRole "Métier, Persistance & Docker" -IssueLabels @("yassine-guermazi-core-docker","security","priority:high") `
+    -Branch "feature/s1-security-core-rbac" -Deps "#3" `
+    -Criteria @(
+        "Entité Utilisateur + Role (ADMIN/ENSEIGNANT/ETUDIANT) et mots de passe hachés avec BCrypt",
+        "Double SecurityFilterChain : @Order(1) /api/** stateless sans CSRF (401/403 JSON) et @Order(2) /** session + CSRF activé",
+        "Règles RBAC par URL/@PreAuthorize et comptes de démonstration dans DataInitializer"
+    )
+
+New-ProjectIssue -Title "[S2] Implémenter l'authentification JWT (API REST) et les Guards/Interceptor Angular" `
+    -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","security","priority:high") `
+    -Branch "feature/s2-security-jwt-angular" -Deps "#7, #8, #40" `
+    -Criteria @(
+        "JwtService (HMAC-SHA256), JwtAuthenticationFilter, /api/auth/login, /api/auth/me et schéma BearerAuth Swagger",
+        "Angular AuthService, jwtInterceptor (Bearer + gestion 401/403), authGuard, roleGuard et LoginComponent",
+        "Accès API REST non authentifié/non autorisé retourne 401/403 JSON ApiError"
+    )
+
+New-ProjectIssue -Title "[S3] Implémenter la sécurité SSR : pages Login/403, protection CSRF Thymeleaf et affichage par rôle" `
+    -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","security","priority:high") `
+    -Branch "feature/s3-security-ssr-csrf-login" -Deps "#4, #5, #40" `
+    -Criteria @(
+        "Pages Bootstrap 5 auth/login.html et error/403.html + redirection par rôle après connexion",
+        "Protection CSRF active sur tous les formulaires POST SSR (y compris POST /logout)",
+        "Navigation dynamique via sec:authorize (thymeleaf-extras-springsecurity6) et protection anti-IDOR"
+    )
+
+Write-Host "`nTerminé ! 11 labels, 4 milestones et 42 issues ont été créés sur $Repo." -ForegroundColor Green

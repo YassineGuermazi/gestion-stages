@@ -1,6 +1,6 @@
 # Plan Projet Git & Agile — Gestion des stages et du suivi des étudiants
 
-> Ce découpage respecte strictement la répartition à **3 étudiants** imposée dans le sujet IIT (page 3), les fonctionnalités des **3 acteurs** (page 2), les exigences **UML / Rapport 15–20 pages / Docker / GitHub** (pages 3–4), et équilibre exactement la charge à **13 tâches par membre** sur **4 sprints par couches (Approche 1)** avec **PostgreSQL + Angular** (**39 issues GitHub** au total) : **Métier & Persistance → API REST & CSR Angular → SSR Thymeleaf → Docker Final, UML & Rapport**.
+> Ce découpage respecte strictement la répartition à **3 étudiants** imposée dans le sujet IIT (page 3), les fonctionnalités des **3 acteurs** (page 2), les exigences **UML / Rapport 15–20 pages / Docker / GitHub** (pages 3–4), et équilibre exactement la charge à **14 tâches par membre** sur **4 sprints par couches (Approche 1)** avec **PostgreSQL + Angular + Spring Security 6 (JWT + CSRF + RBAC)** (**42 issues GitHub** au total) : **Métier & Sécurité Core → API REST, JWT & CSR Angular → SSR Thymeleaf & CSRF → Docker Final, UML & Rapport**.
 
 ---
 
@@ -15,9 +15,9 @@ Pour éviter les conflits Git permanents tout en travaillant en parallèle dès 
 | **Yassine Guermazi** | `@YassineGuermazi` | **Métier, Persistance & Intégration** (Entités JPA, Repositories, Services, Docker, tests persistance) | `backend/.../entity/`, `backend/.../repository/`, `backend/.../service/`, `backend/.../exception/`, `Dockerfile`, `docker-compose.yml`, `backend/.../test/.../repository/` |
 
 **Ordre de réalisation (Approche — par couches)** : le projet est structuré en 4 sprints séquentiels par couche technique afin d'éliminer toute dépendance bloquante et tout retravail de contrat :
-1. **Sprint 1 (`@YassineGuermazi`)** : socle Spring Boot, **PostgreSQL** Docker, 8 entités JPA, repositories, tous les services métier (Admin, Affectations, Statistiques, Suivi Enseignant/Étudiant), `DataInitializer` et tests persistance/unitaires.
-2. **Sprint 2 (`@yousseftrabelsii`)** : **API REST** complète (CORS, Swagger, DTO, Mappers), interface **CSR Angular** (Admin, Enseignant, Étudiant) et tests REST + Postman.
-3. **Sprint 3 (`@mahdizouari`)** : interface **SSR** complète (Spring MVC + Thymeleaf + Bootstrap 5, gestion d'erreurs, modules Admin/Enseignant/Étudiant) et tests MVC.
+1. **Sprint 1 (`@YassineGuermazi`)** : socle Spring Boot, **PostgreSQL** Docker, 8+1 entités JPA (`Utilisateur` inclus), repositories, tous les services métier, **socle Spring Security 6 (RBAC, BCrypt, double `SecurityFilterChain`)**, `DataInitializer` et tests persistance/unitaires.
+2. **Sprint 2 (`@yousseftrabelsii`)** : **API REST** complète (CORS, Swagger, DTO, Mappers), **authentification JWT REST + Guards/Interceptor Angular**, interface **CSR Angular** et tests REST + Postman.
+3. **Sprint 3 (`@mahdizouari`)** : interface **SSR** complète (Spring MVC + Thymeleaf + Bootstrap 5, gestion d'erreurs, **Login/403 SSR, protection CSRF & `sec:authorize`**) et tests MVC.
 4. **Sprint 4 (Équipe)** : Docker production (multi-stage Spring Boot + Nginx Angular), polish CSR sous Docker, diagrammes UML commentés, rapport 15–20 pages, release `v1.0.0` et vidéo.
 
 ### Structure cible du dépôt Git
@@ -39,6 +39,7 @@ gestion-stages/
 │   │   ├── exception/                # Exceptions métier (Yassine) + Advice MVC (Mahdi) & REST (Youssef)
 │   │   ├── mapper/                   # Entity <-> DTO (Youssef Trabelsi)
 │   │   ├── repository/               # JpaRepository (Yassine Guermazi)
+│   │   ├── security/                 # SecurityConfig double chaîne + RBAC (Yassine) & jwt/ (Youssef)
 │   │   └── service/                  # Interfaces + Implémentations (Yassine Guermazi)
 │   ├── src/main/resources/
 │   │   ├── templates/                # Vues Thymeleaf + fragments (Mahdi Zouari)
@@ -140,6 +141,13 @@ erDiagram
         String description
         LocalDateTime dateDepot
     }
+    UTILISATEUR {
+        Long id PK
+        String email UK
+        String motDePasse
+        String role
+        Boolean actif
+    }
 ```
 
 ---
@@ -198,7 +206,7 @@ flowchart LR
   - `mahdi-zouari-ssr` (bleu) — **Mahdi Zouari**
   - `youssef-trabelsi-rest-csr` (violet) — **Youssef Trabelsi**
   - `yassine-guermazi-core-docker` (vert) — **Yassine Guermazi**
-- **Labels par catégorie** : `setup`, `feature`, `test`, `docker`, `uml-docs`, `bug`.
+- **Labels par catégorie** : `setup`, `feature`, `security`, `test`, `docker`, `uml-docs`, `bug`.
 - **Labels par priorité** : `priority:high`, `priority:medium`.
 
 ---
@@ -207,9 +215,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    S1["Sprint 1 : Socle, PostgreSQL & Couche Métier (11 issues)"]
-    S2["Sprint 2 : API REST & Interface CSR Angular (10 issues)"]
-    S3["Sprint 3 : Interface Web SSR Thymeleaf (10 issues)"]
+    S1["Sprint 1 : Socle, PostgreSQL, Métier & Sécurité Core (12 issues)"]
+    S2["Sprint 2 : API REST, JWT & CSR Angular (11 issues)"]
+    S3["Sprint 3 : Interface Web SSR Thymeleaf & CSRF (11 issues)"]
     S4["Sprint 4 : Docker Prod, UML, Rapport & Vidéo (8 issues)"]
 
     S1 -->|"Tag v0.1.0"| S2
@@ -219,9 +227,9 @@ flowchart LR
 
 ---
 
-## 4. Détail des tâches (39 Issues GitHub)
+## 4. Détail des tâches (42 Issues GitHub — 14 par membre)
 
-### Sprint 1 — Socle, PostgreSQL & Couche Métier / Persistance (`Milestone: Sprint 1` — 11 issues)
+### Sprint 1 — Socle, PostgreSQL, Couche Métier & Sécurité Core (`Milestone: Sprint 1` — 12 issues)
 
 **Objectif du Sprint** : Le projet Spring Boot (Java 21 / Maven) démarre avec sa base **PostgreSQL** Dockerisée, les 8 entités JPA, repositories, tous les services métier (Admin, Affectations, Statistiques, Suivi Enseignant & Étudiant), le jeu de données `DataInitializer` et les tests `@DataJpaTest` + unitaires passent à 100 %.
 
@@ -237,11 +245,12 @@ flowchart LR
 | **#20** | Implémenter le service métier : observations, recommandations et validation des étapes | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `feature`, `priority:high` | `feature/s1-service-observations-validation` | `#19` | Ajout/liste d'observations & recommandations ; création et validation/refus d'une `EtapeProgression` (`VALIDEE` / `A_CORRIGER`) avec recalcul automatique de `stage.progressionGlobale`. |
 | **#21** | Implémenter le service métier Étudiant : consultation stage, avancement et livrables | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `feature`, `priority:high` | `feature/s1-service-etudiant-suivi` | `#20` | Consultation complète du stage d'un étudiant, déclaration d'avancement sur une étape (`pourcentageAvancement` 0–100 + passage à `EN_COURS`/`SOUMISE`), dépôt/suppression des liens & infos de livrables. |
 | **#22** | Enrichir le jeu de données réaliste (`DataInitializer`) et vérifier les règles d'intégrité | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `feature`, `priority:medium` | `feature/s1-data-integrity` | `#21` | Démarrage pré-rempli avec plusieurs étudiants, enseignants, entreprises, stages à différents statuts, réunions, étapes, livrables et observations pour faciliter tests et démonstration ; idempotence vérifiée. |
-| **#31** | Écrire les tests de persistance (`@DataJpaTest`) et les tests unitaires des services | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `test`, `priority:high` | `feature/s1-tests-persistence-services` | `#22` | Tests `@DataJpaTest` couvrant les relations JPA et requêtes statistiques + tests unitaires Mockito des règles métier clés ; `mvn test` passe à 100 %. |
+| **#31** | Écrire les tests de persistance (`@DataJpaTest`) et les tests unitaires des services | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `test`, `priority:high` | `feature/s1-tests-persistence-services` | `#22` | Tests `@DataJpaTest` couvrant les relations JPA et requêtes statistiques + tests unitaires Mockito des règles métier clés & sécurité ; `mvn test` passe à 100 %. |
+| **#40** | Implémenter le socle Spring Security : utilisateurs, rôles RBAC, BCrypt et double `SecurityFilterChain` | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `security`, `priority:high` | `feature/s1-security-core-rbac` | `#3` | Entité `Utilisateur` + `Role` (`ADMIN`/`ENSEIGNANT`/`ETUDIANT`), `BCryptPasswordEncoder`, double `SecurityFilterChain` (`@Order(1)` stateless `/api/**` sans CSRF + `@Order(2)` stateful SSR avec CSRF activé) et comptes de démo dans `DataInitializer`. |
 
 ---
 
-### Sprint 2 — API REST & Interface CSR Angular (`Milestone: Sprint 2` — 10 issues)
+### Sprint 2 — API REST, JWT & Interface CSR Angular (`Milestone: Sprint 2` — 11 issues)
 
 **Objectif du Sprint** : L'intégralité de l'**API REST** (CORS, gestion d'erreurs JSON, Swagger/OpenAPI, DTO, Mappers, endpoints Admin/Enseignant/Étudiant) et de l'interface **CSR Angular** (tous les écrans des 3 acteurs) est opérationnelle et validée par des tests `MockMvc` + collection Postman.
 
@@ -256,11 +265,12 @@ flowchart LR
 | **#28** | Développer les endpoints REST & DTO Étudiant (mon stage, avancement, livrables, observations) | **Youssef Trabelsi** (`@yousseftrabelsii`) | `youssef-trabelsi-rest-csr`, `feature`, `priority:high` | `feature/s2-rest-etudiant` | `#7`, `#21` | Endpoints `/api/etudiants/{id}/stage`, `/api/etapes/{id}/avancement`, `/api/stages/{id}/livrables` validés et documentés. |
 | **#29** | Développer l'interface CSR Angular Enseignant (suivi, réunions, observations, validation) | **Youssef Trabelsi** (`@yousseftrabelsii`) | `youssef-trabelsi-rest-csr`, `feature`, `priority:high` | `feature/s2-csr-enseignant` | `#8`, `#27` | Espace Enseignant Angular interactif avec mise à jour temps réel sans rechargement de page lors d'une validation d'étape ou ajout d'observation. |
 | **#30** | Développer l'interface CSR Angular Étudiant (infos stage, avancement, livrables, observations) | **Youssef Trabelsi** (`@yousseftrabelsii`) | `youssef-trabelsi-rest-csr`, `feature`, `priority:high` | `feature/s2-csr-etudiant` | `#8`, `#28` | Espace Étudiant Angular complet permettant de suivre sa progression, déclarer l'avancement, ajouter un livrable et lire les observations. |
-| **#34** | Écrire les tests d'intégration API REST (`MockMvc`) et exporter la collection Postman | **Youssef Trabelsi** (`@yousseftrabelsii`) | `youssef-trabelsi-rest-csr`, `test`, `priority:high` | `feature/s2-tests-rest-api` | `#16`, `#17`, `#27`, `#28` | Tests `MockMvc` vérifiant succès (200/201) et erreurs (400 validation, 404 introuvable) sur les contrôleurs REST + fichier `docs/postman_collection.json` exporté. |
+| **#34** | Écrire les tests d'intégration API REST (`MockMvc`) et exporter la collection Postman | **Youssef Trabelsi** (`@yousseftrabelsii`) | `youssef-trabelsi-rest-csr`, `test`, `priority:high` | `feature/s2-tests-rest-api` | `#16`, `#17`, `#27`, `#28`, `#41` | Tests `MockMvc` vérifiant succès (200/201), JWT (401/403) et erreurs (400/404) sur les contrôleurs REST + `docs/postman_collection.json` avec Bearer auth. |
+| **#41** | Implémenter l'authentification JWT (API REST) et les Guards/Interceptor Angular | **Youssef Trabelsi** (`@yousseftrabelsii`) | `youssef-trabelsi-rest-csr`, `security`, `priority:high` | `feature/s2-security-jwt-angular` | `#7`, `#8`, `#40` | `JwtService` (HMAC-SHA256), `JwtAuthenticationFilter`, `/api/auth/login` + `/api/auth/me`, Swagger BearerAuth, Angular `AuthService` + `jwtInterceptor` + `authGuard`/`roleGuard` + `LoginComponent`. |
 
 ---
 
-### Sprint 3 — Interface Web SSR (Spring MVC & Thymeleaf) (`Milestone: Sprint 3` — 10 issues)
+### Sprint 3 — Interface Web SSR (Spring MVC, Thymeleaf & CSRF) (`Milestone: Sprint 3` — 11 issues)
 
 **Objectif du Sprint** : L'intégralité de l'interface **SSR (Spring MVC + Thymeleaf + Bootstrap 5)** couvrant les 3 acteurs (Administrateur, Enseignant, Étudiant), la gestion d'erreurs MVC et les tests `MockMvc` est complète et harmonisée.
 
@@ -275,7 +285,8 @@ flowchart LR
 | **#24** | Développer les vues Thymeleaf & MVC Enseignant : réunions, observations et validation d'étapes | **Mahdi Zouari** (`@mahdizouari`) | `mahdi-zouari-ssr`, `feature`, `priority:high` | `feature/s3-ssr-enseignant-actions` | `#20`, `#23` | Formulaires SSR pour créer/éditer une réunion + compte-rendu, ajouter une observation/recommandation, et boutons Valider / Demander correction sur chaque étape. |
 | **#25** | Développer les vues Thymeleaf & MVC Étudiant : consultation du stage et observations | **Mahdi Zouari** (`@mahdizouari`) | `mahdi-zouari-ssr`, `feature`, `priority:high` | `feature/s3-ssr-etudiant-stage` | `#4`, `#21` | Page `/etudiant/{id}/stage` affichant infos entreprise, encadrant, dates, progression globale, réunions planifiées et historique des observations de l'encadrant. |
 | **#26** | Développer les vues Thymeleaf & MVC Étudiant : déclaration d'avancement et dépôt de livrables | **Mahdi Zouari** (`@mahdizouari`) | `mahdi-zouari-ssr`, `feature`, `priority:high` | `feature/s3-ssr-etudiant-avancement-livrables` | `#21`, `#25` | Formulaires SSR permettant à l'étudiant de déclarer son avancement (description + %) et de déposer un livrable (titre, type, URL/lien) avec validation URL/champs. |
-| **#37** | Écrire les tests contrôleurs MVC (`MockMvc`) et polir l'interface SSR Thymeleaf | **Mahdi Zouari** (`@mahdizouari`) | `mahdi-zouari-ssr`, `test`, `priority:high` | `feature/s3-tests-polish-ssr` | `#13`, `#14`, `#15`, `#24`, `#26` | Tests `MockMvc` sur les routes MVC clés (statut 200, nom de vue, attributs du modèle, erreurs de validation formulaire) + cohérence visuelle complète des pages Thymeleaf. |
+| **#37** | Écrire les tests contrôleurs MVC (`MockMvc`) et polir l'interface SSR Thymeleaf | **Mahdi Zouari** (`@mahdizouari`) | `mahdi-zouari-ssr`, `test`, `priority:high` | `feature/s3-tests-polish-ssr` | `#13`, `#14`, `#15`, `#24`, `#26`, `#42` | Tests `MockMvc` (`@WithMockUser`, `csrf()`) sur les routes MVC clés (statut 200, nom de vue, modèle, rejet 403 sans CSRF) + cohérence visuelle Thymeleaf. |
+| **#42** | Implémenter la sécurité SSR : pages Login/403, protection CSRF Thymeleaf et affichage par rôle | **Mahdi Zouari** (`@mahdizouari`) | `mahdi-zouari-ssr`, `security`, `priority:high` | `feature/s3-security-ssr-csrf-login` | `#4`, `#5`, `#40` | Vues `auth/login.html` et `error/403.html`, protection **CSRF** active sur tous les formulaires POST (dont `/logout`), menus dynamiques `sec:authorize` et anti-IDOR par utilisateur connecté. |
 
 ---
 

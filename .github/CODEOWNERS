@@ -5,15 +5,17 @@
 /backend/src/main/resources/templates/     @mahdizouari
 /backend/src/main/resources/static/        @mahdizouari
 
-# Youssef Trabelsi (API REST & CSR)
+# Youssef Trabelsi (API REST, JWT & CSR Angular)
 /backend/src/main/java/**/controller/api/  @yousseftrabelsii
 /backend/src/main/java/**/dto/             @yousseftrabelsii
 /backend/src/main/java/**/mapper/          @yousseftrabelsii
+/backend/src/main/java/**/security/jwt/    @yousseftrabelsii
 /frontend-csr/                             @yousseftrabelsii
 
-# Yassine Guermazi (Métier, Persistance & Docker)
+# Yassine Guermazi (Métier, Persistance, Sécurité Core & Docker)
 /backend/src/main/java/**/entity/          @YassineGuermazi
 /backend/src/main/java/**/repository/      @YassineGuermazi
 /backend/src/main/java/**/service/         @YassineGuermazi
+/backend/src/main/java/**/security/        @YassineGuermazi
 /docker-compose.yml                        @YassineGuermazi
 /backend/Dockerfile                        @YassineGuermazi

@@ -2,7 +2,7 @@
 
 Mini-projet **Architectures logicielles évoluées : Framework Spring** — **Institut International Technologie (IIT)** (A.U. 2026–2027).
 
-Application web modulaire combinant une couche **métier/persistance Spring Data JPA (PostgreSQL)**, une **API REST** consommée par une interface **CSR Angular**, une interface **SSR (Spring MVC + Thymeleaf)**, et un déploiement conteneurisé avec **Docker & Docker Compose**.
+Application web modulaire combinant une couche **métier/persistance Spring Data JPA (PostgreSQL)**, **Spring Security 6** (authentification **JWT stateless** sur l'API REST + **session & protection CSRF** sur SSR, rôles RBAC & BCrypt), une **API REST** consommée par une interface **CSR Angular**, une interface **SSR (Spring MVC + Thymeleaf)**, et un déploiement conteneurisé avec **Docker & Docker Compose**.
 
 ---
 
@@ -10,22 +10,22 @@ Application web modulaire combinant une couche **métier/persistance Spring Data
 
 | Membre | Rôle | Périmètre technique | Dossiers / Packages principaux |
 | :--- | :--- | :--- | :--- |
-| **Mahdi Zouari** (`@mahdizouari`) | **SSR & Interface Web** | Pages Thymeleaf, contrôleurs MVC, formulaires, validation SSR, navigation | `backend/.../controller/mvc/`, `templates/`, `static/` |
-| **Youssef Trabelsi** (`@yousseftrabelsii`) | **API REST & CSR** | Contrôleurs REST, DTO, Mappers, Swagger/CORS, interface CSR & appels HTTP | `backend/.../controller/api/`, `dto/`, `mapper/`, `frontend-csr/` |
-| **Yassine Guermazi** (`@YassineGuermazi`) | **Métier, Persistance & Intégration** | Entités JPA, Repositories, Services métier, Docker / Docker Compose, tests persistance | `backend/.../entity/`, `repository/`, `service/`, `docker-compose.yml` |
+| **Mahdi Zouari** (`@mahdizouari`) | **SSR & Interface Web** | Pages Thymeleaf, contrôleurs MVC, formulaires, validation SSR, **Login/403 SSR, CSRF & `sec:authorize`** | `backend/.../controller/mvc/`, `templates/`, `static/` |
+| **Youssef Trabelsi** (`@yousseftrabelsii`) | **API REST & CSR** | Contrôleurs REST, DTO, Mappers, Swagger/CORS, **JWT REST (`JwtService`/Filter) & Guards/Interceptor Angular** | `backend/.../controller/api/`, `dto/`, `mapper/`, `security/jwt/`, `frontend-csr/` |
+| **Yassine Guermazi** (`@YassineGuermazi`) | **Métier, Persistance & Intégration** | Entités JPA, Repositories, Services métier, **socle Spring Security (RBAC, BCrypt, double `SecurityFilterChain`)**, Docker & tests | `backend/.../entity/`, `repository/`, `service/`, `security/`, `docker-compose.yml` |
 
 ---
 
-## Planification (4 Sprints, 39 Tâches)
+## Planification (4 Sprints, 42 Tâches — 14 par membre)
 
-Le découpage complet par sprint (**Métier & PostgreSQL → API REST & CSR Angular → SSR Thymeleaf → Docker Prod, UML & Rapport**), les 39 issues détaillées, le modèle de données, le plan du rapport (15–20 pages) et le script de la vidéo sont disponibles dans :
+Le découpage complet par sprint (**Métier & Sécurité Core → API REST, JWT & CSR Angular → SSR Thymeleaf & CSRF → Docker Prod, UML & Rapport**), les 42 issues détaillées, le modèle de données, le plan du rapport (15–20 pages) et le script de la vidéo sont disponibles dans :
 - [`docs/PLAN_PROJET_4_SPRINTS.md`](./docs/PLAN_PROJET_4_SPRINTS.md)
 
 | Sprint | Objectif (Approche 1 — par couches) | Issues |
 | :--- | :--- | :---: |
-| **Sprint 1** | Socle Spring Boot, **PostgreSQL** Docker, Entités JPA, tous les Services Métier (Admin + Suivi), `DataInitializer` & Tests (`@DataJpaTest` / unitaires) | `#1`–`#3`, `#10`–`#12`, `#19`–`#22`, `#31` *(11)* |
-| **Sprint 2** | **API REST** complète (CORS, Swagger, DTO, Mappers), interface **CSR Angular** (Admin, Enseignant, Étudiant) & Tests REST (`MockMvc` + Postman) | `#7`–`#8`, `#16`–`#18`, `#27`–`#30`, `#34` *(10)* |
-| **Sprint 3** | Interface Web **SSR** complète (Spring MVC, Thymeleaf, Bootstrap 5, erreurs 400/404/500, Admin, Enseignant, Étudiant) & Tests MVC (`MockMvc`) | `#4`–`#5`, `#13`–`#15`, `#23`–`#26`, `#37` *(10)* |
+| **Sprint 1** | Socle Spring Boot, **PostgreSQL** Docker, Entités JPA, tous les Services Métier, **socle Spring Security (RBAC, BCrypt, double `SecurityFilterChain`)**, `DataInitializer` & Tests | `#1`–`#3`, `#10`–`#12`, `#19`–`#22`, `#31`, `#40` *(12)* |
+| **Sprint 2** | **API REST** complète (CORS, Swagger, DTO, Mappers), **JWT REST + Guards/Interceptor Angular**, interface **CSR Angular** & Tests REST (`MockMvc` + Postman) | `#7`–`#8`, `#16`–`#18`, `#27`–`#30`, `#34`, `#41` *(11)* |
+| **Sprint 3** | Interface Web **SSR** complète (Spring MVC, Thymeleaf, Bootstrap 5, **Login/403, protection CSRF & `sec:authorize`**) & Tests MVC (`MockMvc`) | `#4`–`#5`, `#13`–`#15`, `#23`–`#26`, `#37`, `#42` *(11)* |
 | **Sprint 4** | Docker Compose production (Spring Boot + Angular Nginx), Polish CSR Docker, Diagrammes UML commentés, Rapport 15–20p, Release `v1.0.0` & Vidéo | `#32`, `#36`, `#6`, `#9`, `#33`, `#35`, `#38`, `#39` *(8)* |
 
 ---
@@ -51,12 +51,12 @@ git push -u origin feature/s1-ma-tache
 
 ---
 
-## Création automatique des Labels, Milestones et 39 Issues sur GitHub
+## Création automatique des Labels, Milestones et 42 Issues sur GitHub
 
 Le script [`scripts/create_github_project.ps1`](./scripts/create_github_project.ps1) crée automatiquement sur votre dépôt GitHub :
-- **10 labels** (par membre, catégorie et priorité)
+- **11 labels** (par membre, catégorie dont `security` et priorité)
 - **4 milestones** (Sprint 1 à Sprint 4)
-- **39 issues** avec critères d'acceptation, branche Git et dépendances (13 issues par membre)
+- **42 issues** avec critères d'acceptation, branche Git et dépendances (14 issues par membre)
 
 ### Option A — Avec GitHub CLI (`gh`)
 ```powershell
