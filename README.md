@@ -1,1 +1,79 @@
-# gestion-stages
+# Gestion des Stages et du Suivi des Étudiants
+
+Mini-projet **Architectures logicielles évoluées : Framework Spring** — **Institut International Technologie (IIT)** (A.U. 2026–2027).
+
+Application web modulaire combinant une interface **SSR (Spring MVC + Thymeleaf)**, une **API REST** consommée par une interface **CSR**, une couche **métier/persistance Spring Data JPA**, et un déploiement conteneurisé avec **Docker & Docker Compose**.
+
+---
+
+## Équipe & Répartition des Rôles
+
+| Membre | Rôle | Périmètre technique | Dossiers / Packages principaux |
+| :--- | :--- | :--- | :--- |
+| **Mehdi Zouari** | **Étudiant 1 — SSR & Interface Web** | Pages Thymeleaf, contrôleurs MVC, formulaires, validation SSR, navigation | `backend/.../controller/mvc/`, `templates/`, `static/` |
+| **Youssef Trabelsi** | **Étudiant 2 — API REST & CSR** | Contrôleurs REST, DTO, Mappers, Swagger/CORS, interface CSR & appels HTTP | `backend/.../controller/api/`, `dto/`, `mapper/`, `frontend-csr/` |
+| **Yassine Guermazi** | **Étudiant 3 — Métier, Persistance & Intégration** | Entités JPA, Repositories, Services métier, Docker / Docker Compose, tests persistance | `backend/.../entity/`, `repository/`, `service/`, `docker-compose.yml` |
+
+---
+
+## Planification (4 Sprints — 39 Tâches)
+
+Le découpage complet par sprint, les 39 issues détaillées, le modèle de données, le plan du rapport (15–20 pages) et le script de la vidéo sont disponibles dans :
+- [`docs/PLAN_PROJET_4_SPRINTS.md`](./docs/PLAN_PROJET_4_SPRINTS.md)
+
+| Sprint | Objectif | Issues |
+| :--- | :--- | :---: |
+| **Sprint 1** | Socle technique, Architecture, Modélisation JPA/Interfaces, Layouts SSR/CSR & UML initial | `#1` – `#9` |
+| **Sprint 2** | Module Administrateur pédagogique (CRUD, Affectations & Statistiques — SSR + REST/CSR) | `#10` – `#18` |
+| **Sprint 3** | Modules Enseignant encadrant & Étudiant stagiaire (Réunions, Observations, Validation, Avancement, Livrables) | `#19` – `#30` |
+| **Sprint 4** | Tests (`@DataJpaTest`, `MockMvc`), Docker Compose production, Rapport 15–20p + UML & Vidéo | `#31` – `#39` |
+
+---
+
+## Workflow Git & Collaboration
+
+- **`main`** : branche stable contenant uniquement les releases validées en fin de sprint (`v0.1.0-sprint1` → `v1.0.0`).
+- **`develop`** : branche d'intégration continue où convergent toutes les Pull Requests.
+- **Branches de travail** : `setup/...`, `feature/s<n>-...`, `fix/s<n>-...`, `docs/s<n>-...`.
+- **Règle d'équipe** : aucune écriture directe sur `main` ou `develop`. Chaque tâche fait l'objet d'une **Pull Request** liée à son issue (`Closes #XX`) et relue par au moins un autre membre.
+
+```bash
+# Démarrer une nouvelle tâche
+git checkout develop
+git pull origin develop
+git checkout -b feature/s1-ma-tache
+
+# Avant d'ouvrir la PR
+git fetch origin
+git rebase origin/develop
+git push -u origin feature/s1-ma-tache
+```
+
+---
+
+## Création automatique des Labels, Milestones et 39 Issues sur GitHub
+
+Le script [`scripts/create_github_project.ps1`](./scripts/create_github_project.ps1) crée automatiquement sur votre dépôt GitHub :
+- **10 labels** (par membre, catégorie et priorité)
+- **4 milestones** (Sprint 1 à Sprint 4)
+- **39 issues** avec critères d'acceptation, branche Git et dépendances (13 issues par membre)
+
+### Option A — Avec GitHub CLI (`gh`)
+```powershell
+winget install --id GitHub.cli
+gh auth login
+.\scripts\create_github_project.ps1 -Repo "YassineGuermazi/gestion-stages" -E1 "pseudo_mehdi" -E2 "pseudo_youssef" -E3 "YassineGuermazi"
+```
+
+### Option B — Sans installer `gh` (avec un GitHub Personal Access Token)
+```powershell
+.\scripts\create_github_project.ps1 -Repo "YassineGuermazi/gestion-stages" -Token "ghp_VOTRE_TOKEN" -E1 "pseudo_mehdi" -E2 "pseudo_youssef" -E3 "YassineGuermazi"
+```
+
+---
+
+## Livrables attendus (IIT)
+
+1. **Code source** sur GitHub (historique propre, branches, PR, reviews).
+2. **Rapport d'architecture** de 15 à 20 pages hors annexes (`docs/rapport/`) avec tous les diagrammes UML (`docs/uml/`) obligatoirement commentés.
+3. **Vidéo de présentation** de la réalisation (6 à 8 minutes, présentée par les 3 membres).

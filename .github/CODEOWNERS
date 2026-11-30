@@ -1,0 +1,20 @@
+# Décommentez et remplacez les @handles par les pseudos GitHub réels de l'équipe
+# afin d'assigner automatiquement les reviewers sur chaque Pull Request.
+
+# Étudiant 1 — Mehdi Zouari (SSR & Interface Web)
+# /backend/src/main/java/**/controller/mvc/  @HANDLE_MEHDI
+# /backend/src/main/resources/templates/     @HANDLE_MEHDI
+# /backend/src/main/resources/static/        @HANDLE_MEHDI
+
+# Étudiant 2 — Youssef Trabelsi (API REST & CSR)
+# /backend/src/main/java/**/controller/api/  @HANDLE_YOUSSEF
+# /backend/src/main/java/**/dto/             @HANDLE_YOUSSEF
+# /backend/src/main/java/**/mapper/          @HANDLE_YOUSSEF
+# /frontend-csr/                             @HANDLE_YOUSSEF
+
+# Étudiant 3 — Yassine Guermazi (Métier, Persistance & Docker)
+# /backend/src/main/java/**/entity/          @YassineGuermazi
+# /backend/src/main/java/**/repository/      @YassineGuermazi
+# /backend/src/main/java/**/service/         @YassineGuermazi
+# /docker-compose.yml                        @YassineGuermazi
+# /backend/Dockerfile                        @YassineGuermazi
