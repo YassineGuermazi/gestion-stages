@@ -56,3 +56,12 @@
 - **Scope `@RestControllerAdvice`** : Restreindre `GlobalRestExceptionHandler` à `basePackages = "tn.iit.stages.controller.api"` pour ne pas interférer avec les vues Thymeleaf de Mahdi.
 - **Stateless `/api/**`** : Authentification uniquement par header `Authorization: Bearer <token>`, jamais de session HTTP sur l'API REST.
 - **Validation avant PR** : `mvn clean test` dans `backend/` + `npm run build` (et tests Angular si présents) dans `frontend-csr/`.
+
+---
+
+## Contrats Sprint 1 prêts à consommer (livrés par Yassine — tag `v0.1.0-sprint1`)
+
+- **Branchement JWT sans conflit (`#41`)** : Faire implémenter `tn.iit.stages.security.ApiJwtFilter` à `JwtAuthenticationFilter` (dans `security/jwt/`). `SecurityConfig` l'injecte et l'enregistre automatiquement avant `UsernamePasswordAuthenticationFilter` via `ObjectProvider<ApiJwtFilter>` — **aucune modification de `SecurityConfig.java` requise**.
+- **Principal & `/api/auth/me`** : `CustomUserDetails` expose `getId()`, `getEmail()`, `getRole()`, `getEtudiantId()` et `getEnseignantId()` ; `AuthenticationManager` et `PasswordEncoder` (BCrypt) sont déjà exposés comme beans Spring.
+- **Services & Modèles prêts** : `EtudiantService`, `EnseignantService`, `EntrepriseService`, `StageService` (avec `getSuiviCompletByStageId` / `getSuiviCompletByEtudiantId` → `service.model.StageSuiviComplet`), `StatistiquesService` (→ `service.model.StatistiquesGlobales`), `ReunionSuiviService`, `ObservationService`, `EtapeProgressionService`, `LivrableService`.
+- **Base locale & comptes démo** : Profil `dev` branché sur MySQL XAMPP (`localhost:3306/gestion_stages`, auto-créé). Comptes BCrypt pré-chargés : `admin@iit.ens.tn` / `Admin@2026`, `mohamed.zayani@iit.ens.tn` / `Enseignant@2026`, `amine.benali@iit.ens.tn` / `Etudiant@2026`.
