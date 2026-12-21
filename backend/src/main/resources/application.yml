@@ -21,3 +21,7 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
