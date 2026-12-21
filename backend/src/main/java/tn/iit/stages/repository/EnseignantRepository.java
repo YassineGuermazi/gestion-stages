@@ -13,6 +13,6 @@ public interface EnseignantRepository extends JpaRepository<Enseignant, Long> {
 
     boolean existsByEmailAndIdNot(String email, Long id);
 
-    List<Enseignant> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrDepartementContainingIgnoreCase(
-            String nom, String prenom, String departement);
+    List<Enseignant> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrDepartementContainingIgnoreCaseOrSpecialiteContainingIgnoreCase(
+            String nom, String prenom, String departement, String specialite);
 }
