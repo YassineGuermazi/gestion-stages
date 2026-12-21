@@ -1,0 +1,28 @@
+# Profil de développement local (Spring Boot + MySQL via XAMPP / phpMyAdmin sur localhost:3306)
+# Par défaut XAMPP utilise user=root avec mot de passe vide, et createDatabaseIfNotExist=true crée automatiquement `gestion_stages`.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:${MYSQL_DEV_PORT:3306}/${MYSQL_DATABASE:gestion_stages}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Tunis&characterEncoding=UTF-8}
+    username: ${SPRING_DATASOURCE_USERNAME:${MYSQL_DEV_USER:root}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${MYSQL_DEV_PASSWORD:}}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: GestionStagesDevPool
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE

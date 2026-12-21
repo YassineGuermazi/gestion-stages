@@ -1,6 +1,6 @@
 # AGENTS.md — Gestion des Stages (IIT)
 
-This repository is a 3-developer Spring Boot + PostgreSQL + Thymeleaf (SSR) + Angular (CSR) + Spring Security 6 + Docker team project.
+This repository is a 3-developer Spring Boot + MySQL (XAMPP/phpMyAdmin dev & Docker) + Thymeleaf (SSR) + Angular (CSR) + Spring Security 6 + Docker team project.
 
 ## 1. Mandatory Team Member Detection
 

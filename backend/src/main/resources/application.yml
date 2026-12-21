@@ -3,18 +3,8 @@ spring:
     name: gestion-stages
   profiles:
     default: dev
-  datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gestion_stages}
-    username: ${SPRING_DATASOURCE_USERNAME:stages_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:stages_pass}
-    driver-class-name: org.postgresql.Driver
   jpa:
     open-in-view: false
-    hibernate:
-      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
-    properties:
-      hibernate:
-        format_sql: true
 
 server:
   port: ${SERVER_PORT:8080}
@@ -31,21 +21,3 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
-
----
-spring:
-  config:
-    activate:
-      on-profile: dev
-  jpa:
-    show-sql: true
-
----
-spring:
-  config:
-    activate:
-      on-profile: docker
-  datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://db:5432/gestion_stages}
-  jpa:
-    show-sql: false

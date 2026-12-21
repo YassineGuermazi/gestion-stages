@@ -27,7 +27,7 @@ description: Core team conventions, Gitflow rules, package boundaries, and secur
 
 ## Architecture & Security Standards
 
-- **Java 21 / Spring Boot 3 / PostgreSQL (Docker) / H2 (tests) / Angular (CSR) / Thymeleaf + Bootstrap 5 (SSR)**.
+- **Java 21 / Spring Boot 3 / MySQL (XAMPP/phpMyAdmin dev & MySQL 8 Docker) / H2 (tests) / Angular (CSR) / Thymeleaf + Bootstrap 5 (SSR)**.
 - **Strict layering**: `Controller` → `Service` → `Repository` → `Entity`.
 - **API REST (`/api/**`)**:
   - Always expose DTOs via mappers (never `@Entity` directly).

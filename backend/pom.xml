@@ -15,7 +15,7 @@
     <artifactId>gestion-stages</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>gestion-stages</name>
-    <description>Gestion des stages et du suivi des etudiants (IIT - Spring Boot, PostgreSQL, SSR Thymeleaf &amp; API REST/CSR)</description>
+    <description>Gestion des stages et du suivi des etudiants (IIT - Spring Boot, MySQL, SSR Thymeleaf &amp; API REST/CSR)</description>
 
     <properties>
         <java.version>21</java.version>
@@ -88,10 +88,10 @@
             <version>${springdoc.version}</version>
         </dependency>
 
-        <!-- Databases: PostgreSQL (dev/docker/prod) + H2 (tests) -->
+        <!-- Databases: MySQL (XAMPP dev & Docker/prod) + H2 (tests) -->
         <dependency>
-            <groupId>org.postgresql</groupId>
-            <artifactId>postgresql</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
         <dependency>
