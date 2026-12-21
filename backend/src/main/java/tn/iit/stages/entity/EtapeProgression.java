@@ -58,6 +58,9 @@ public class EtapeProgression {
     @Column(name = "date_validation")
     private LocalDate dateValidation;
 
+    @Column(name = "commentaire_validation", columnDefinition = "TEXT")
+    private String commentaireValidation;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "stage_id", nullable = false)
     private Stage stage;
@@ -144,6 +147,14 @@ public class EtapeProgression {
 
     public void setDateValidation(LocalDate dateValidation) {
         this.dateValidation = dateValidation;
+    }
+
+    public String getCommentaireValidation() {
+        return commentaireValidation;
+    }
+
+    public void setCommentaireValidation(String commentaireValidation) {
+        this.commentaireValidation = commentaireValidation;
     }
 
     public Stage getStage() {

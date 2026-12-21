@@ -215,15 +215,26 @@ public class StageServiceImpl implements StageService {
     public Stage recalculerProgressionGlobale(Long stageId) {
         Stage stage = findById(stageId);
         List<EtapeProgression> etapes = etapeProgressionRepository.findByStageIdOrderByOrdreAsc(stageId);
-        if (etapes.isEmpty()) {
-            stage.setProgressionGlobale(0);
-        } else {
+        int rounded = 0;
+        if (!etapes.isEmpty()) {
             double avg = etapes.stream()
                     .mapToInt(e -> e.getPourcentageAvancement() != null ? e.getPourcentageAvancement() : 0)
                     .average()
                     .orElse(0.0);
-            int rounded = (int) Math.max(0, Math.min(100, Math.round(avg)));
-            stage.setProgressionGlobale(rounded);
+            rounded = (int) Math.max(0, Math.min(100, Math.round(avg)));
+        }
+        stage.setProgressionGlobale(rounded);
+
+        if (stage.getStatut() != StatutStage.ANNULE) {
+            boolean allValidated = !etapes.isEmpty()
+                    && etapes.stream().allMatch(e -> e.getStatut() == StatutEtape.VALIDEE);
+            if (allValidated && rounded == 100) {
+                stage.setStatut(StatutStage.TERMINE);
+            } else if (rounded > 0 && stage.getStatut() == StatutStage.EN_ATTENTE) {
+                stage.setStatut(StatutStage.EN_COURS);
+            } else if (stage.getStatut() == StatutStage.TERMINE && !allValidated) {
+                stage.setStatut(StatutStage.EN_COURS);
+            }
         }
         return stageRepository.save(stage);
     }
