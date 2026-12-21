@@ -42,3 +42,6 @@ desktop.ini
 
 # Docker local overrides
 docker-compose.override.yml
+
+# Local agent overrides (optional per-clone settings)
+.agents/.local*

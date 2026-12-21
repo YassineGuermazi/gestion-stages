@@ -107,9 +107,9 @@ foreach ($l in $labels) {
 
 Write-Host "`n=== 2. Création des 4 Milestones (Sprints - Approche 1 par couches) ===" -ForegroundColor Cyan
 $milestones = @(
-    @{ title="Sprint 1 : Socle, PostgreSQL & Couche Métier / Persistance"; desc="Initialisation Spring Boot (Maven), Docker PostgreSQL, 8 entités JPA, repositories, tous les services métier (Admin, Affectations, Stats, Suivi Enseignant/Étudiant), DataInitializer et tests @DataJpaTest/unitaires." },
-    @{ title="Sprint 2 : API REST & Interface CSR (Angular)";              desc="CORS, GlobalRestExceptionHandler, Swagger/OpenAPI, tous les contrôleurs REST/DTO/Mappers, application Angular complète (Admin, Enseignant, Étudiant), tests MockMvc REST et collection Postman." },
-    @{ title="Sprint 3 : Interface Web SSR (Spring MVC & Thymeleaf)";      desc="Layout/fragments Thymeleaf Bootstrap 5, gestion erreurs MVC (400/404/500), vues et contrôleurs MVC complets (Admin, Enseignant, Étudiant) et tests MockMvc MVC." },
+    @{ title="Sprint 1 : Socle, PostgreSQL & Couche Métier / Persistance"; desc="Initialisation Spring Boot (Maven), Docker PostgreSQL, 9 entités JPA (8 métier + Utilisateur), repositories, tous les services métier, socle Spring Security 6 (RBAC, BCrypt, double SecurityFilterChain), DataInitializer et tests @DataJpaTest/unitaires." },
+    @{ title="Sprint 2 : API REST & Interface CSR (Angular)";              desc="CORS, GlobalRestExceptionHandler, Swagger/OpenAPI, tous les contrôleurs REST/DTO/Mappers, authentification JWT + Guards/Interceptor Angular, application Angular complète (Admin, Enseignant, Étudiant), tests MockMvc REST et collection Postman." },
+    @{ title="Sprint 3 : Interface Web SSR (Spring MVC & Thymeleaf)";      desc="Layout/fragments Thymeleaf Bootstrap 5, gestion erreurs MVC (400/403/404/500), Login SSR + protection CSRF + sec:authorize, vues et contrôleurs MVC complets (Admin, Enseignant, Étudiant) et tests MockMvc MVC." },
     @{ title="Sprint 4 : Docker Production, UML, Rapport & Vidéo";         desc="Dockerfiles multi-stage (Spring Boot + Angular Nginx), docker-compose.yml prod, polish CSR Docker, diagrammes UML commentés, rapport 15-20p, release v1.0.0 et vidéo." }
 )
 
@@ -212,15 +212,14 @@ $s2 = "Sprint 2 : API REST & Interface CSR (Angular)"
 $s3 = "Sprint 3 : Interface Web SSR (Spring MVC & Thymeleaf)"
 $s4 = "Sprint 4 : Docker Production, UML, Rapport & Vidéo"
 
-# ---------------- SPRINT 1 ----------------
-$s1 = "Sprint 1 : Socle, PostgreSQL & Couche Métier / Persistance"
+# ---------------- LOT 1 (#1 - #9) ----------------
 
 New-ProjectIssue -Title "[S1] Initialiser le dépôt GitHub, le projet Spring Boot (Maven) et les packages" `
     -Milestone $s1 -MemberName "Yassine Guermazi" -OwnerRole "Métier, Persistance & Docker" -IssueLabels @("yassine-guermazi-core-docker","setup","priority:high") `
     -Branch "setup/s1-init-project" -Deps "Aucune" `
     -Criteria @(
-        "Projet Spring Boot (Maven) configuré avec Web, Data JPA, Thymeleaf, Validation, OpenAPI, H2 et driver SGBD",
-        "Arborescence des packages séparée par couche (entity, repository, service, dto, mapper, controller.mvc, controller.api, exception, config)",
+        "Projet Spring Boot (Maven, Java 21) configuré avec Web, Data JPA, Security, Thymeleaf (thymeleaf-extras-springsecurity6), Validation, OpenAPI, H2 et driver PostgreSQL",
+        "Arborescence des packages séparée par couche (entity, repository, service, security, security.jwt, dto, mapper, controller.mvc, controller.api, exception, config)",
         "Branches main et develop initialisées + .gitignore et templates GitHub ajoutés"
     )
 
@@ -280,7 +279,7 @@ New-ProjectIssue -Title "[S2] Configurer l'API REST : CORS, GlobalRestExceptionH
 
 New-ProjectIssue -Title "[S2] Initialiser le projet frontend CSR Angular, le routage et le client HTTP" `
     -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","setup","priority:high") `
-    -Branch "feature/s2-csr-angular-setup" -Deps "#1" `
+    -Branch "feature/s2-csr-angular-setup" -Deps "#1, #7" `
     -Criteria @(
         "Projet CSR initialisé dans frontend-csr/ (Angular)",
         "Navigation configurée entre les espaces Admin, Enseignant et Étudiant",
@@ -296,8 +295,7 @@ New-ProjectIssue -Title "[S4] Rédiger le Chapitre 2 (Architecture logicielle) e
         "Diagramme de paquetages UML produit et accompagné d'un commentaire explicatif"
     )
 
-# ---------------- SPRINT 2 ----------------
-$s2 = "Sprint 2 : API REST & Interface CSR (Angular)"
+# ---------------- LOT 2 (#10 - #18) ----------------
 
 New-ProjectIssue -Title "[S1] Implémenter les services métier CRUD (Étudiants, Enseignants, Entreprises)" `
     -Milestone $s1 -MemberName "Yassine Guermazi" -OwnerRole "Métier, Persistance & Docker" -IssueLabels @("yassine-guermazi-core-docker","feature","priority:high") `
@@ -327,7 +325,7 @@ New-ProjectIssue -Title "[S1] Implémenter les requêtes JPA et le service de st
 
 New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC : CRUD Étudiants et Enseignants" `
     -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","feature","priority:high") `
-    -Branch "feature/s3-ssr-etudiants-enseignants" -Deps "#4, #10" `
+    -Branch "feature/s3-ssr-etudiants-enseignants" -Deps "#4, #5, #10" `
     -Criteria @(
         "Pages liste, recherche, ajout, modification et suppression pour /admin/etudiants et /admin/enseignants",
         "Validation @Valid + BindingResult affichant les erreurs par champ"
@@ -335,7 +333,7 @@ New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC : CRUD Étudi
 
 New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC : CRUD Entreprises d'accueil" `
     -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","feature","priority:high") `
-    -Branch "feature/s3-ssr-entreprises" -Deps "#4, #10" `
+    -Branch "feature/s3-ssr-entreprises" -Deps "#4, #5, #10" `
     -Criteria @(
         "Pages liste, détail, ajout, modification et suppression pour /admin/entreprises",
         "Validation des formulaires et alertes flash fonctionnelles"
@@ -343,7 +341,7 @@ New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC : CRUD Entrep
 
 New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC : Affectations et Dashboard Statistiques" `
     -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","feature","priority:high") `
-    -Branch "feature/s3-ssr-affectation-stats" -Deps "#11, #12" `
+    -Branch "feature/s3-ssr-affectation-stats" -Deps "#4, #11, #12" `
     -Criteria @(
         "Interface SSR de création de stage et d'affectation enseignant-étudiant sur /admin/stages",
         "Page /admin/statistiques affichant les indicateurs KPI et répartitions"
@@ -374,8 +372,7 @@ New-ProjectIssue -Title "[S2] Développer les pages CSR Angular du module Admini
         "Écran d'affectation Enseignant-Étudiant et Dashboard Statistiques opérationnels"
     )
 
-# ---------------- SPRINT 3 ----------------
-$s3 = "Sprint 3 : Interface Web SSR (Spring MVC & Thymeleaf)"
+# ---------------- LOT 3 (#19 - #30) ----------------
 
 New-ProjectIssue -Title "[S1] Implémenter le service métier Enseignant : étudiants affectés et réunions de suivi" `
     -Milestone $s1 -MemberName "Yassine Guermazi" -OwnerRole "Métier, Persistance & Docker" -IssueLabels @("yassine-guermazi-core-docker","feature","priority:high") `
@@ -413,7 +410,7 @@ New-ProjectIssue -Title "[S1] Enrichir le jeu de données réaliste (DataInitial
 
 New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC Enseignant : étudiants affectés et détail suivi" `
     -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","feature","priority:high") `
-    -Branch "feature/s3-ssr-enseignant-etudiants" -Deps "#19" `
+    -Branch "feature/s3-ssr-enseignant-etudiants" -Deps "#4, #19" `
     -Criteria @(
         "Liste des étudiants affectés à l'enseignant avec barre de progression",
         "Page détail du suivi d'un stage regroupant étapes, réunions, livrables et observations"
@@ -429,7 +426,7 @@ New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC Enseignant : 
 
 New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC Étudiant : fiche stage et observations" `
     -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","feature","priority:high") `
-    -Branch "feature/s3-ssr-etudiant-stage" -Deps "#21" `
+    -Branch "feature/s3-ssr-etudiant-stage" -Deps "#4, #21" `
     -Criteria @(
         "Page /etudiant/{id}/stage présentant entreprise, encadrant, dates, progression et réunions",
         "Section dédiée aux observations et recommandations de l'encadrant"
@@ -445,7 +442,7 @@ New-ProjectIssue -Title "[S3] Développer les vues Thymeleaf & MVC Étudiant : a
 
 New-ProjectIssue -Title "[S2] Développer les endpoints REST & DTO Enseignant (suivi, réunions, observations, validation)" `
     -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","feature","priority:high") `
-    -Branch "feature/s2-rest-enseignant" -Deps "#19, #20" `
+    -Branch "feature/s2-rest-enseignant" -Deps "#7, #19, #20" `
     -Criteria @(
         "Endpoints /api/enseignants/{id}/stages, /api/stages/{id}/reunions, /api/stages/{id}/observations, /api/etapes/{id}/valider",
         "DTO dédiés, validations et documentation Swagger complets"
@@ -453,7 +450,7 @@ New-ProjectIssue -Title "[S2] Développer les endpoints REST & DTO Enseignant (s
 
 New-ProjectIssue -Title "[S2] Développer les endpoints REST & DTO Étudiant (stage, avancement, livrables)" `
     -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","feature","priority:high") `
-    -Branch "feature/s2-rest-etudiant" -Deps "#21" `
+    -Branch "feature/s2-rest-etudiant" -Deps "#7, #21" `
     -Criteria @(
         "Endpoints /api/etudiants/{id}/stage, /api/etapes/{id}/avancement et /api/stages/{id}/livrables",
         "Gestion propre des erreurs métier (400/404) vérifiée via Swagger"
@@ -461,7 +458,7 @@ New-ProjectIssue -Title "[S2] Développer les endpoints REST & DTO Étudiant (st
 
 New-ProjectIssue -Title "[S2] Développer l'interface CSR Angular Enseignant (étudiants, réunions, observations, validations)" `
     -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","feature","priority:high") `
-    -Branch "feature/s2-csr-enseignant" -Deps "#27" `
+    -Branch "feature/s2-csr-enseignant" -Deps "#8, #27" `
     -Criteria @(
         "Tableau de bord Enseignant CSR listant les stagiaires affectés",
         "Gestion dynamique des réunions, observations et validation d'étapes via appels HTTP"
@@ -469,18 +466,17 @@ New-ProjectIssue -Title "[S2] Développer l'interface CSR Angular Enseignant (é
 
 New-ProjectIssue -Title "[S2] Développer l'interface CSR Angular Étudiant (stage, avancement, livrables, observations)" `
     -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","feature","priority:high") `
-    -Branch "feature/s2-csr-etudiant" -Deps "#28" `
+    -Branch "feature/s2-csr-etudiant" -Deps "#8, #28" `
     -Criteria @(
         "Espace Étudiant CSR affichant les informations du stage et les observations encadrant",
         "Formulaires interactifs de déclaration d'avancement et de dépôt de livrables"
     )
 
-# ---------------- SPRINT 4 ----------------
-$s4 = "Sprint 4 : Docker Production, UML, Rapport & Vidéo"
+# ---------------- LOT 4 (#31 - #42) ----------------
 
 New-ProjectIssue -Title "[S1] Écrire les tests de persistance (@DataJpaTest) et tests unitaires des services" `
     -Milestone $s1 -MemberName "Yassine Guermazi" -OwnerRole "Métier, Persistance & Docker" -IssueLabels @("yassine-guermazi-core-docker","test","priority:high") `
-    -Branch "feature/s1-tests-persistence-services" -Deps "#22" `
+    -Branch "feature/s1-tests-persistence-services" -Deps "#22, #40" `
     -Criteria @(
         "Tests @DataJpaTest sur les relations JPA et requêtes statistiques",
         "Tests unitaires des règles métier critiques (affectation, calcul progression, validation)",
@@ -506,15 +502,15 @@ New-ProjectIssue -Title "[S4] Produire UML Persistance/Métier & Déploiement + 
 
 New-ProjectIssue -Title "[S2] Écrire les tests d'intégration API REST (MockMvc) et collection Postman" `
     -Milestone $s2 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","test","priority:high") `
-    -Branch "feature/s2-tests-rest-api" -Deps "#28" `
+    -Branch "feature/s2-tests-rest-api" -Deps "#16, #17, #27, #28, #41" `
     -Criteria @(
-        "Tests MockMvc sur les endpoints clés (cas nominaux + erreurs 400/404)",
-        "Collection Postman exportée dans docs/postman_collection.json"
+        "Tests MockMvc sur les endpoints clés (cas nominaux 200/201 + JWT 401/403 + erreurs 400/404)",
+        "Collection Postman exportée dans docs/postman_collection.json avec Bearer auth"
     )
 
 New-ProjectIssue -Title "[S4] Produire UML couche REST/DTO & Séquence CSR + rédiger Chapitre 4 (REST/CSR)" `
     -Milestone $s4 -MemberName "Youssef Trabelsi" -OwnerRole "API REST & CSR" -IssueLabels @("youssef-trabelsi-rest-csr","uml-docs","priority:high") `
-    -Branch "docs/s4-uml-rapport-ch4-rest" -Deps "#30" `
+    -Branch "docs/s4-uml-rapport-ch4-rest" -Deps "#30, #34" `
     -Criteria @(
         "Diagramme de classes couche REST/DTO et Diagramme de séquence d'un scénario CSR commentés",
         "Chapitre 4 (partie endpoints REST, DTO, validation et gestion des erreurs JSON) rédigé"
@@ -530,15 +526,15 @@ New-ProjectIssue -Title "[S4] Polir l'interface CSR Angular, vérifier le foncti
 
 New-ProjectIssue -Title "[S3] Écrire les tests contrôleurs MVC (MockMvc) et polir l'interface SSR Thymeleaf" `
     -Milestone $s3 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","test","priority:high") `
-    -Branch "feature/s3-tests-polish-ssr" -Deps "#26" `
+    -Branch "feature/s3-tests-polish-ssr" -Deps "#13, #14, #15, #24, #26, #42" `
     -Criteria @(
-        "Tests MockMvc vérifiant les routes MVC, noms de vues, attributs de modèle et validations formulaires",
+        "Tests MockMvc (@WithMockUser, csrf()) vérifiant les routes MVC, noms de vues, attributs de modèle, validations formulaires et rejet 403 sans CSRF",
         "Harmonisation visuelle et navigation vérifiée sur toutes les pages Thymeleaf"
     )
 
 New-ProjectIssue -Title "[S4] Produire UML couche MVC & Séquence SSR + rédiger Chapitres 4 (SSR) et 5 (GitHub)" `
     -Milestone $s4 -MemberName "Mahdi Zouari" -OwnerRole "SSR & Interface Web" -IssueLabels @("mahdi-zouari-ssr","uml-docs","priority:high") `
-    -Branch "docs/s4-uml-rapport-ch4-ch5" -Deps "#26" `
+    -Branch "docs/s4-uml-rapport-ch4-ch5" -Deps "#26, #37" `
     -Criteria @(
         "Diagramme de classes couche MVC et Diagramme de séquence d'un scénario SSR commentés",
         "Chapitre 4 (partie SSR) et Chapitre 5 (organisation GitHub, branches, PR, résolution de conflit) rédigés"

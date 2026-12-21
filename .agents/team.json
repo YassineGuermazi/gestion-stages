@@ -1,0 +1,194 @@
+{
+  "project": {
+    "name": "gestion-stages",
+    "title": "Gestion des Stages et du Suivi des Étudiants",
+    "institution": "Institut International Technologie (IIT) — A.U. 2026–2027",
+    "repository": "YassineGuermazi/gestion-stages",
+    "stack": {
+      "backend": "Spring Boot 3 (Java 21, Maven, Spring Data JPA, Spring Security 6, Spring MVC + Thymeleaf)",
+      "database": "PostgreSQL (Docker) + H2 (tests)",
+      "frontendCsr": "Angular (TypeScript, Nginx in Docker)",
+      "security": "Dual SecurityFilterChain: Stateless JWT (/api/**) + Session/CSRF (SSR /**) + RBAC + BCrypt"
+    },
+    "branches": {
+      "production": "main",
+      "integration": "develop",
+      "protected": ["main", "develop"]
+    }
+  },
+  "members": [
+    {
+      "id": "yassine",
+      "name": "Yassine Guermazi",
+      "firstName": "Yassine",
+      "github": "YassineGuermazi",
+      "githubUrl": "https://github.com/YassineGuermazi",
+      "role": "Métier, Persistance, Sécurité Core & Docker",
+      "roleShort": "Core / JPA / Security / Docker",
+      "githubLabel": "yassine-guermazi-core-docker",
+      "primarySprints": [1, 4],
+      "profileFile": ".agents/members/yassine.md",
+      "emails": [
+        "yassine.guermazi1@gmail.com"
+      ],
+      "aliases": [
+        "yassineguermazi",
+        "yassine guermazi",
+        "yassine",
+        "guermazi"
+      ],
+      "ownedPaths": [
+        "backend/pom.xml",
+        "backend/Dockerfile",
+        "backend/src/main/resources/application*.yml",
+        "backend/src/main/java/tn/iit/stages/entity/",
+        "backend/src/main/java/tn/iit/stages/repository/",
+        "backend/src/main/java/tn/iit/stages/service/",
+        "backend/src/main/java/tn/iit/stages/exception/",
+        "backend/src/main/java/tn/iit/stages/security/ (except security/jwt/)",
+        "backend/src/main/java/tn/iit/stages/config/ (except CorsConfig.java & OpenApiConfig)",
+        "backend/src/test/java/tn/iit/stages/repository/",
+        "backend/src/test/java/tn/iit/stages/service/",
+        "docker-compose.yml"
+      ],
+      "forbiddenPaths": [
+        "backend/src/main/java/tn/iit/stages/controller/mvc/",
+        "backend/src/main/resources/templates/",
+        "backend/src/main/resources/static/",
+        "backend/src/main/java/tn/iit/stages/controller/api/",
+        "backend/src/main/java/tn/iit/stages/dto/",
+        "backend/src/main/java/tn/iit/stages/mapper/",
+        "backend/src/main/java/tn/iit/stages/security/jwt/",
+        "frontend-csr/"
+      ],
+      "requiredTools": ["git", "java", "mvn", "docker"],
+      "issues": [
+        { "id": 1, "sprint": 1, "title": "Initialiser le dépôt GitHub, le projet Spring Boot (Maven) et l'arborescence des packages", "branch": "setup/s1-init-project", "deps": [] },
+        { "id": 2, "sprint": 1, "title": "Configurer Docker Compose de dev (PostgreSQL) et les profils Spring (dev / docker)", "branch": "feature/s1-docker-db-config", "deps": [1] },
+        { "id": 3, "sprint": 1, "title": "Modéliser les entités JPA, relations, repositories et interfaces de services squelettes", "branch": "feature/s1-jpa-entities-repos", "deps": [2] },
+        { "id": 40, "sprint": 1, "title": "Implémenter le socle Spring Security : utilisateurs, rôles RBAC, BCrypt et double SecurityFilterChain", "branch": "feature/s1-security-core-rbac", "deps": [3] },
+        { "id": 10, "sprint": 1, "title": "Implémenter les services métier CRUD (Étudiants, Enseignants, Entreprises) et validations", "branch": "feature/s1-service-admin-crud", "deps": [3] },
+        { "id": 11, "sprint": 1, "title": "Implémenter le service métier de gestion des stages et d'affectation Enseignant–Étudiant", "branch": "feature/s1-service-affectation", "deps": [10] },
+        { "id": 12, "sprint": 1, "title": "Implémenter les requêtes JPA et le service de statistiques des stages", "branch": "feature/s1-service-statistiques", "deps": [11] },
+        { "id": 19, "sprint": 1, "title": "Implémenter le service métier Enseignant : étudiants affectés et réunions de suivi", "branch": "feature/s1-service-reunions", "deps": [11] },
+        { "id": 20, "sprint": 1, "title": "Implémenter le service métier : observations, recommandations et validation des étapes", "branch": "feature/s1-service-observations-validation", "deps": [19] },
+        { "id": 21, "sprint": 1, "title": "Implémenter le service métier Étudiant : consultation stage, avancement et livrables", "branch": "feature/s1-service-etudiant-suivi", "deps": [20] },
+        { "id": 22, "sprint": 1, "title": "Enrichir le jeu de données réaliste (DataInitializer) et vérifier les règles d'intégrité", "branch": "feature/s1-data-integrity", "deps": [21] },
+        { "id": 31, "sprint": 1, "title": "Écrire les tests de persistance (@DataJpaTest) et les tests unitaires des services", "branch": "feature/s1-tests-persistence-services", "deps": [22, 40] },
+        { "id": 32, "sprint": 4, "title": "Finaliser la conteneurisation Docker (Dockerfile multi-stage Spring Boot + Nginx Angular + docker-compose.yml complet)", "branch": "feature/s4-docker-final", "deps": [30, 31, 37] },
+        { "id": 33, "sprint": 4, "title": "Produire les diagrammes UML Persistance/Métier & Déploiement + rédiger le Chapitre 6", "branch": "docs/s4-uml-rapport-ch6", "deps": [31, 32] }
+      ]
+    },
+    {
+      "id": "mahdi",
+      "name": "Mahdi Zouari",
+      "firstName": "Mahdi",
+      "github": "mahdizouari",
+      "githubUrl": "https://github.com/mahdizouari",
+      "role": "SSR & Interface Web (Spring MVC, Thymeleaf, Bootstrap 5, CSRF)",
+      "roleShort": "SSR / MVC / Thymeleaf / CSRF",
+      "githubLabel": "mahdi-zouari-ssr",
+      "primarySprints": [3, 4],
+      "profileFile": ".agents/members/mahdi.md",
+      "emails": [],
+      "aliases": [
+        "mahdizouari",
+        "mahdi zouari",
+        "mahdi",
+        "zouari"
+      ],
+      "ownedPaths": [
+        "backend/src/main/java/tn/iit/stages/controller/mvc/",
+        "backend/src/main/resources/templates/",
+        "backend/src/main/resources/static/",
+        "backend/src/main/java/tn/iit/stages/exception/GlobalMvcExceptionHandler.java",
+        "backend/src/test/java/tn/iit/stages/controller/mvc/"
+      ],
+      "forbiddenPaths": [
+        "backend/src/main/java/tn/iit/stages/entity/",
+        "backend/src/main/java/tn/iit/stages/repository/",
+        "backend/src/main/java/tn/iit/stages/service/",
+        "backend/src/main/java/tn/iit/stages/security/",
+        "backend/src/main/java/tn/iit/stages/controller/api/",
+        "backend/src/main/java/tn/iit/stages/dto/",
+        "backend/src/main/java/tn/iit/stages/mapper/",
+        "frontend-csr/",
+        "docker-compose.yml"
+      ],
+      "requiredTools": ["git", "java", "mvn"],
+      "issues": [
+        { "id": 4, "sprint": 3, "title": "Créer le layout Thymeleaf global, les fragments réutilisables et la navigation par acteur", "branch": "feature/s3-thymeleaf-layout", "deps": [1] },
+        { "id": 5, "sprint": 3, "title": "Mettre en place la gestion globale des erreurs SSR et les pages d'erreur personnalisées", "branch": "feature/s3-ssr-error-handling", "deps": [4] },
+        { "id": 42, "sprint": 3, "title": "Implémenter la sécurité SSR : pages Login/403, protection CSRF Thymeleaf et affichage par rôle", "branch": "feature/s3-security-ssr-csrf-login", "deps": [4, 5, 40] },
+        { "id": 13, "sprint": 3, "title": "Développer les vues Thymeleaf et contrôleurs MVC pour le CRUD Étudiants et Enseignants", "branch": "feature/s3-ssr-etudiants-enseignants", "deps": [4, 5, 10] },
+        { "id": 14, "sprint": 3, "title": "Développer les vues Thymeleaf et contrôleur MVC pour le CRUD Entreprises d'accueil", "branch": "feature/s3-ssr-entreprises", "deps": [4, 5, 10] },
+        { "id": 15, "sprint": 3, "title": "Développer les vues Thymeleaf et contrôleur MVC d'affectation et du dashboard Statistiques", "branch": "feature/s3-ssr-affectation-stats", "deps": [4, 11, 12] },
+        { "id": 23, "sprint": 3, "title": "Développer les vues Thymeleaf & MVC Enseignant : étudiants affectés et détail de suivi", "branch": "feature/s3-ssr-enseignant-etudiants", "deps": [4, 19] },
+        { "id": 24, "sprint": 3, "title": "Développer les vues Thymeleaf & MVC Enseignant : réunions, observations et validation d'étapes", "branch": "feature/s3-ssr-enseignant-actions", "deps": [20, 23] },
+        { "id": 25, "sprint": 3, "title": "Développer les vues Thymeleaf & MVC Étudiant : consultation du stage et observations", "branch": "feature/s3-ssr-etudiant-stage", "deps": [4, 21] },
+        { "id": 26, "sprint": 3, "title": "Développer les vues Thymeleaf & MVC Étudiant : déclaration d'avancement et dépôt de livrables", "branch": "feature/s3-ssr-etudiant-avancement-livrables", "deps": [21, 25] },
+        { "id": 37, "sprint": 3, "title": "Écrire les tests contrôleurs MVC (MockMvc) et polir l'interface SSR Thymeleaf", "branch": "feature/s3-tests-polish-ssr", "deps": [13, 14, 15, 24, 26, 42] },
+        { "id": 6, "sprint": 4, "title": "Rédiger le Chapitre 1 du rapport (Cahier des charges) et le diagramme de cas d'utilisation", "branch": "docs/s4-rapport-ch1-usecase", "deps": [] },
+        { "id": 38, "sprint": 4, "title": "Produire les diagrammes UML couche MVC & Séquence SSR + rédiger Chapitres 4 (SSR) et 5 (GitHub)", "branch": "docs/s4-uml-rapport-ch4-ch5", "deps": [26, 37] },
+        { "id": 39, "sprint": 4, "title": "Assembler le rapport final (15–20 pages), créer la release v1.0.0 et enregistrer la vidéo", "branch": "docs/s4-final-delivery", "deps": [6, 9, 33, 35, 36, 38] }
+      ]
+    },
+    {
+      "id": "youssef",
+      "name": "Youssef Trabelsi",
+      "firstName": "Youssef",
+      "github": "yousseftrabelsii",
+      "githubUrl": "https://github.com/yousseftrabelsii",
+      "role": "API REST, JWT & CSR Angular",
+      "roleShort": "REST / DTO / JWT / Angular CSR",
+      "githubLabel": "youssef-trabelsi-rest-csr",
+      "primarySprints": [2, 4],
+      "profileFile": ".agents/members/youssef.md",
+      "emails": [],
+      "aliases": [
+        "yousseftrabelsii",
+        "yousseftrabelsi",
+        "youssef trabelsi",
+        "youssef",
+        "trabelsi"
+      ],
+      "ownedPaths": [
+        "backend/src/main/java/tn/iit/stages/controller/api/",
+        "backend/src/main/java/tn/iit/stages/dto/",
+        "backend/src/main/java/tn/iit/stages/mapper/",
+        "backend/src/main/java/tn/iit/stages/security/jwt/",
+        "backend/src/main/java/tn/iit/stages/config/CorsConfig.java",
+        "backend/src/main/java/tn/iit/stages/config/OpenApiConfig.java",
+        "backend/src/main/java/tn/iit/stages/exception/GlobalRestExceptionHandler.java",
+        "backend/src/test/java/tn/iit/stages/controller/api/",
+        "frontend-csr/"
+      ],
+      "forbiddenPaths": [
+        "backend/src/main/java/tn/iit/stages/entity/",
+        "backend/src/main/java/tn/iit/stages/repository/",
+        "backend/src/main/java/tn/iit/stages/service/",
+        "backend/src/main/java/tn/iit/stages/controller/mvc/",
+        "backend/src/main/resources/templates/",
+        "backend/src/main/resources/static/",
+        "docker-compose.yml"
+      ],
+      "requiredTools": ["git", "java", "mvn", "node", "npm"],
+      "issues": [
+        { "id": 7, "sprint": 2, "title": "Configurer l'API REST : CORS, gestion globale des erreurs JSON, Swagger/OpenAPI et DTO socles", "branch": "feature/s2-rest-contracts-swagger", "deps": [3] },
+        { "id": 8, "sprint": 2, "title": "Initialiser le projet frontend CSR Angular, le routage et le service client HTTP", "branch": "feature/s2-csr-angular-setup", "deps": [1, 7] },
+        { "id": 41, "sprint": 2, "title": "Implémenter l'authentification JWT (API REST) et les Guards/Interceptor Angular", "branch": "feature/s2-security-jwt-angular", "deps": [7, 8, 40] },
+        { "id": 16, "sprint": 2, "title": "Développer les endpoints REST, DTO et Mappers CRUD (Étudiants, Enseignants, Entreprises)", "branch": "feature/s2-rest-admin-crud", "deps": [7, 10] },
+        { "id": 17, "sprint": 2, "title": "Développer les endpoints REST & DTO pour les stages, affectations et statistiques", "branch": "feature/s2-rest-stages-stats", "deps": [7, 11, 12] },
+        { "id": 18, "sprint": 2, "title": "Développer les pages CSR Angular du module Administrateur pédagogique", "branch": "feature/s2-csr-admin-module", "deps": [8, 16, 17] },
+        { "id": 27, "sprint": 2, "title": "Développer les endpoints REST & DTO Enseignant (étudiants affectés, réunions, observations, validations)", "branch": "feature/s2-rest-enseignant", "deps": [7, 19, 20] },
+        { "id": 28, "sprint": 2, "title": "Développer les endpoints REST & DTO Étudiant (mon stage, avancement, livrables, observations)", "branch": "feature/s2-rest-etudiant", "deps": [7, 21] },
+        { "id": 29, "sprint": 2, "title": "Développer l'interface CSR Angular Enseignant (suivi, réunions, observations, validation)", "branch": "feature/s2-csr-enseignant", "deps": [8, 27] },
+        { "id": 30, "sprint": 2, "title": "Développer l'interface CSR Angular Étudiant (infos stage, avancement, livrables, observations)", "branch": "feature/s2-csr-etudiant", "deps": [8, 28] },
+        { "id": 34, "sprint": 2, "title": "Écrire les tests d'intégration API REST (MockMvc) et exporter la collection Postman", "branch": "feature/s2-tests-rest-api", "deps": [16, 17, 27, 28, 41] },
+        { "id": 36, "sprint": 4, "title": "Finaliser l'ergonomie CSR Angular, la compatibilité Docker/Nginx et les scénarios de démo CSR", "branch": "feature/s4-polish-csr-demo", "deps": [32] },
+        { "id": 9, "sprint": 4, "title": "Rédiger le Chapitre 2 du rapport (Architecture logicielle) et le diagramme de paquetages UML", "branch": "docs/s4-rapport-ch2-packages", "deps": [1] },
+        { "id": 35, "sprint": 4, "title": "Produire les diagrammes UML couche REST/DTO & Séquence CSR + rédiger Chapitre 4 (REST/CSR)", "branch": "docs/s4-uml-rapport-ch4-rest", "deps": [30, 34] }
+      ]
+    }
+  ]
+}

@@ -10,9 +10,9 @@ Pour éviter les conflits Git permanents tout en travaillant en parallèle dès 
 
 | Membre | Compte GitHub | Domaine principal | Packages / Dossiers propriétaires |
 | :--- | :--- | :--- | :--- |
-| **Mahdi Zouari** | `@mahdizouari` | **SSR & Interface Web** (Thymeleaf, MVC, formulaires, navigation) | `backend/.../controller/mvc/`, `backend/.../resources/templates/`, `backend/.../resources/static/` |
-| **Youssef Trabelsi** | `@yousseftrabelsii` | **API REST & CSR** (REST, DTO, Mappers, frontend CSR, appels HTTP) | `backend/.../controller/api/`, `backend/.../dto/`, `backend/.../mapper/`, `backend/.../config/CorsConfig.java`, `frontend-csr/` |
-| **Yassine Guermazi** | `@YassineGuermazi` | **Métier, Persistance & Intégration** (Entités JPA, Repositories, Services, Docker, tests persistance) | `backend/.../entity/`, `backend/.../repository/`, `backend/.../service/`, `backend/.../exception/`, `Dockerfile`, `docker-compose.yml`, `backend/.../test/.../repository/` |
+| **Mahdi Zouari** | `@mahdizouari` | **SSR & Interface Web** (Thymeleaf, MVC, formulaires, Login/403, CSRF & `sec:authorize`) | `backend/.../controller/mvc/`, `backend/.../resources/templates/`, `backend/.../resources/static/` |
+| **Youssef Trabelsi** | `@yousseftrabelsii` | **API REST, JWT & CSR** (REST, DTO, Mappers, JWT REST, Angular CSR & Guards/Interceptor) | `backend/.../controller/api/`, `backend/.../dto/`, `backend/.../mapper/`, `backend/.../security/jwt/`, `backend/.../config/CorsConfig.java`, `frontend-csr/` |
+| **Yassine Guermazi** | `@YassineGuermazi` | **Métier, Persistance, Sécurité Core & Docker** (Entités JPA, Repositories, Services, RBAC/BCrypt, Docker & tests) | `backend/.../entity/`, `backend/.../repository/`, `backend/.../service/`, `backend/.../exception/`, `backend/.../security/`, `Dockerfile`, `docker-compose.yml`, `backend/.../test/.../repository/` |
 
 **Ordre de réalisation (Approche — par couches)** : le projet est structuré en 4 sprints séquentiels par couche technique afin d'éliminer toute dépendance bloquante et tout retravail de contrat :
 1. **Sprint 1 (`@YassineGuermazi`)** : socle Spring Boot, **PostgreSQL** Docker, 8+1 entités JPA (`Utilisateur` inclus), repositories, tous les services métier, **socle Spring Security 6 (RBAC, BCrypt, double `SecurityFilterChain`)**, `DataInitializer` et tests persistance/unitaires.
@@ -24,10 +24,12 @@ Pour éviter les conflits Git permanents tout en travaillant en parallèle dès 
 
 ```text
 gestion-stages/
+├── .agents/                          # Détection auto membre (GitHub/Git), profils, rules, skills & hooks
 ├── .github/
 │   ├── CODEOWNERS
 │   ├── ISSUE_TEMPLATE/task.md
 │   └── pull_request_template.md
+├── AGENTS.md                         # Règles d'entrée universelles pour les agents IA
 ├── backend/                          # Projet Spring Boot (Maven)
 │   ├── src/main/java/tn/iit/stages/
 │   │   ├── config/                   # Config globale, CORS/Swagger (Youssef), DataInit (Yassine)
@@ -55,7 +57,7 @@ gestion-stages/
 │   ├── uml/                          # Diagrammes UML (.puml / .png)
 │   └── rapport/                      # Chapitres du rapport 15-20 pages
 ├── scripts/
-│   └── create_github_project.ps1     # Script création automatique Labels + Milestones + 39 Issues
+│   └── create_github_project.ps1     # Script création automatique Labels + Milestones + 42 Issues
 ├── docker-compose.yml                # Orchestration DB + Backend SSR/API + Frontend CSR (Yassine)
 └── README.md
 ```
@@ -231,11 +233,11 @@ flowchart LR
 
 ### Sprint 1 — Socle, PostgreSQL, Couche Métier & Sécurité Core (`Milestone: Sprint 1` — 12 issues)
 
-**Objectif du Sprint** : Le projet Spring Boot (Java 21 / Maven) démarre avec sa base **PostgreSQL** Dockerisée, les 8 entités JPA, repositories, tous les services métier (Admin, Affectations, Statistiques, Suivi Enseignant & Étudiant), le jeu de données `DataInitializer` et les tests `@DataJpaTest` + unitaires passent à 100 %.
+**Objectif du Sprint** : Le projet Spring Boot (Java 21 / Maven) démarre avec sa base **PostgreSQL** Dockerisée, les 9 entités JPA (8 métier + `Utilisateur`), repositories, tous les services métier (Admin, Affectations, Statistiques, Suivi Enseignant & Étudiant), le **socle Spring Security 6** (RBAC, BCrypt, double `SecurityFilterChain`), le jeu de données `DataInitializer` et les tests `@DataJpaTest` + unitaires passent à 100 %.
 
 | ID | Tâche (Titre Issue) | Assigné | Labels | Branche Git | Dépend. | Critères d'acceptation (DoD) |
 | :-: | :--- | :--- | :--- | :--- | :-: | :--- |
-| **#1** | Initialiser le dépôt GitHub, le projet Spring Boot (Maven) et l'arborescence des packages | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `setup`, `priority:high` | `setup/s1-init-project` | — | Projet Spring Boot compile (`mvn clean compile`), branches `main` + `develop` créées, `.gitignore`, templates PR/Issue, dépendances Web/JPA/Thymeleaf/Validation/OpenAPI/H2/PostgreSQL ajoutées. |
+| **#1** | Initialiser le dépôt GitHub, le projet Spring Boot (Maven) et l'arborescence des packages | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `setup`, `priority:high` | `setup/s1-init-project` | — | Projet Spring Boot compile (`mvn clean compile`), branches `main` + `develop` créées, `.gitignore`, templates PR/Issue, packages par couche (dont `security/` et `security/jwt/`), dépendances Web/JPA/Security/Thymeleaf (`thymeleaf-extras-springsecurity6`)/Validation/OpenAPI/H2/PostgreSQL ajoutées. |
 | **#2** | Configurer Docker Compose de dev (PostgreSQL) et les profils Spring (`dev` / `docker`) | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `docker`, `priority:high` | `feature/s1-docker-db-config` | `#1` | `docker-compose.yml` démarre **PostgreSQL** avec volume persistant, Spring Boot se connecte sans erreur via `application.yml`. |
 | **#3** | Modéliser les entités JPA, relations, repositories et interfaces de services squelettes | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `feature`, `priority:high` | `feature/s1-jpa-entities-repos` | `#2` | Les 8 entités JPA + enums + `JpaRepository` créés, schéma généré automatiquement en BDD, interfaces `*Service` créées, données de démo minimales via `DataInitializer`. |
 | **#10** | Implémenter les services métier CRUD (Étudiants, Enseignants, Entreprises) et validations | **Yassine Guermazi** (`@YassineGuermazi`) | `yassine-guermazi-core-docker`, `feature`, `priority:high` | `feature/s1-service-admin-crud` | `#3` | CRUD complet + vérifications métier (email/matricule unique, exceptions dédiées `ResourceNotFoundException`, `DuplicateResourceException`), protection contre suppression si lié à un stage actif. |
@@ -252,7 +254,7 @@ flowchart LR
 
 ### Sprint 2 — API REST, JWT & Interface CSR Angular (`Milestone: Sprint 2` — 11 issues)
 
-**Objectif du Sprint** : L'intégralité de l'**API REST** (CORS, gestion d'erreurs JSON, Swagger/OpenAPI, DTO, Mappers, endpoints Admin/Enseignant/Étudiant) et de l'interface **CSR Angular** (tous les écrans des 3 acteurs) est opérationnelle et validée par des tests `MockMvc` + collection Postman.
+**Objectif du Sprint** : L'intégralité de l'**API REST** (CORS, gestion d'erreurs JSON, Swagger/OpenAPI, DTO, Mappers, endpoints Admin/Enseignant/Étudiant), l'authentification **JWT** + Guards/Interceptor Angular et l'interface **CSR Angular** (tous les écrans des 3 acteurs) sont opérationnelles et validées par des tests `MockMvc` + collection Postman.
 
 | ID | Tâche (Titre Issue) | Assigné | Labels | Branche Git | Dépend. | Critères d'acceptation (DoD) |
 | :-: | :--- | :--- | :--- | :--- | :-: | :--- |
@@ -272,7 +274,7 @@ flowchart LR
 
 ### Sprint 3 — Interface Web SSR (Spring MVC, Thymeleaf & CSRF) (`Milestone: Sprint 3` — 11 issues)
 
-**Objectif du Sprint** : L'intégralité de l'interface **SSR (Spring MVC + Thymeleaf + Bootstrap 5)** couvrant les 3 acteurs (Administrateur, Enseignant, Étudiant), la gestion d'erreurs MVC et les tests `MockMvc` est complète et harmonisée.
+**Objectif du Sprint** : L'intégralité de l'interface **SSR (Spring MVC + Thymeleaf + Bootstrap 5)** couvrant les 3 acteurs (Administrateur, Enseignant, Étudiant), la sécurité SSR (pages Login/403, protection **CSRF**, `sec:authorize` & anti-IDOR), la gestion d'erreurs MVC et les tests `MockMvc` est complète et harmonisée.
 
 | ID | Tâche (Titre Issue) | Assigné | Labels | Branche Git | Dépend. | Critères d'acceptation (DoD) |
 | :-: | :--- | :--- | :--- | :--- | :-: | :--- |

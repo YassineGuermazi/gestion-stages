@@ -1,21 +1,29 @@
 # Assignation automatique des reviewers sur chaque Pull Request par périmètre technique
+# Rappel GitHub CODEOWNERS : la DERNIÈRE règle correspondante l'emporte.
+# Les règles génériques (security/, exception/) doivent donc apparaître AVANT les sous-chemins spécifiques.
 
-# Mahdi Zouari (SSR & Interface Web)
+# Yassine Guermazi (Métier, Persistance, Sécurité Core & Docker)
+/backend/src/main/java/**/entity/          @YassineGuermazi
+/backend/src/main/java/**/repository/      @YassineGuermazi
+/backend/src/main/java/**/service/         @YassineGuermazi
+/backend/src/main/java/**/exception/       @YassineGuermazi
+/backend/src/main/java/**/security/        @YassineGuermazi
+/backend/src/main/resources/application*.yml @YassineGuermazi
+/docker-compose.yml                        @YassineGuermazi
+/backend/Dockerfile                        @YassineGuermazi
+
+# Mahdi Zouari (SSR & Interface Web : Thymeleaf, MVC, Login/403 & CSRF)
 /backend/src/main/java/**/controller/mvc/  @mahdizouari
 /backend/src/main/resources/templates/     @mahdizouari
 /backend/src/main/resources/static/        @mahdizouari
+/backend/src/main/java/**/exception/GlobalMvcExceptionHandler.java @mahdizouari
 
 # Youssef Trabelsi (API REST, JWT & CSR Angular)
 /backend/src/main/java/**/controller/api/  @yousseftrabelsii
 /backend/src/main/java/**/dto/             @yousseftrabelsii
 /backend/src/main/java/**/mapper/          @yousseftrabelsii
 /backend/src/main/java/**/security/jwt/    @yousseftrabelsii
+/backend/src/main/java/**/config/CorsConfig.java @yousseftrabelsii
+/backend/src/main/java/**/config/OpenApiConfig.java @yousseftrabelsii
+/backend/src/main/java/**/exception/GlobalRestExceptionHandler.java @yousseftrabelsii
 /frontend-csr/                             @yousseftrabelsii
-
-# Yassine Guermazi (Métier, Persistance, Sécurité Core & Docker)
-/backend/src/main/java/**/entity/          @YassineGuermazi
-/backend/src/main/java/**/repository/      @YassineGuermazi
-/backend/src/main/java/**/service/         @YassineGuermazi
-/backend/src/main/java/**/security/        @YassineGuermazi
-/docker-compose.yml                        @YassineGuermazi
-/backend/Dockerfile                        @YassineGuermazi

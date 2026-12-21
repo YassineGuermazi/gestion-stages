@@ -1,0 +1,11 @@
+{
+  "detect-team-member": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node scripts/detect-member.js --hook || powershell -NoProfile -ExecutionPolicy Bypass -File scripts/detect-member.ps1 -Hook || sh scripts/detect-member.sh --hook",
+        "timeout": 10
+      }
+    ]
+  }
+}

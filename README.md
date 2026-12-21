@@ -36,6 +36,7 @@ Le découpage complet par sprint (**Métier & Sécurité Core → API REST, JWT 
 - **`develop`** : branche d'intégration continue où convergent toutes les Pull Requests.
 - **Branches de travail** : `setup/...`, `feature/s<n>-...`, `fix/s<n>-...`, `docs/s<n>-...`.
 - **Règle d'équipe** : aucune écriture directe sur `main` ou `develop`. Chaque tâche fait l'objet d'une **Pull Request** liée à son issue (`Closes #XX`) et relue par au moins un autre membre.
+- **Détection automatique de membre (`.agents/`)** : après `git clone`, lancez `node .agents/scripts/detect-member.js --check` (ou `.\.agents\scripts\detect-member.ps1 -Check`) pour vérifier votre identité GitHub/Git, votre périmètre et vos outils. Voir [`.agents/README.md`](./.agents/README.md).
 
 ```bash
 # Démarrer une nouvelle tâche

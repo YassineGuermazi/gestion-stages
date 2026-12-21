@@ -4,12 +4,13 @@
 Closes #<numero-issue>
 
 ## Membre / Rôle
-- [ ] Mahdi Zouari (`@mahdizouari`) — SSR / Thymeleaf / MVC
-- [ ] Youssef Trabelsi (`@yousseftrabelsii`) — API REST / DTO / CSR
-- [ ] Yassine Guermazi (`@YassineGuermazi`) — Métier / JPA / Docker
+- [ ] Mahdi Zouari (`@mahdizouari`) — SSR / Thymeleaf / MVC / CSRF
+- [ ] Youssef Trabelsi (`@yousseftrabelsii`) — API REST / DTO / JWT / CSR Angular
+- [ ] Yassine Guermazi (`@YassineGuermazi`) — Métier / JPA / Sécurité Core / Docker
 
 ## Type de changement
 - [ ] Feature (SSR / REST / CSR / Métier)
+- [ ] Security (Spring Security / JWT / CSRF / RBAC)
 - [ ] Setup / Configuration / Docker
 - [ ] Tests (`@DataJpaTest` / `MockMvc` / Unitaires)
 - [ ] Documentation / UML / Rapport
