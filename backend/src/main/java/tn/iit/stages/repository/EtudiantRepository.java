@@ -19,6 +19,6 @@ public interface EtudiantRepository extends JpaRepository<Etudiant, Long> {
 
     boolean existsByMatriculeAndIdNot(String matricule, Long id);
 
-    List<Etudiant> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrMatriculeContainingIgnoreCase(
-            String nom, String prenom, String matricule);
+    List<Etudiant> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCaseOrMatriculeContainingIgnoreCaseOrFiliereContainingIgnoreCase(
+            String nom, String prenom, String matricule, String filiere);
 }
