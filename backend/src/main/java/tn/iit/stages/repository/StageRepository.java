@@ -99,4 +99,29 @@ public interface StageRepository extends JpaRepository<Stage, Long> {
     boolean existsByEntrepriseIdAndStatutIn(Long entrepriseId, Collection<StatutStage> statuts);
 
     long countByStatut(StatutStage statut);
+
+    long countByEnseignantIsNull();
+
+    @Query("SELECT s.statut, COUNT(s) FROM Stage s GROUP BY s.statut")
+    List<Object[]> countStagesGroupByStatut();
+
+    @Query("""
+            SELECT s.entreprise.nom, COUNT(s)
+            FROM Stage s
+            GROUP BY s.entreprise.nom
+            ORDER BY COUNT(s) DESC, s.entreprise.nom ASC
+            """)
+    List<Object[]> countStagesGroupByEntreprise();
+
+    @Query("""
+            SELECT CONCAT(s.enseignant.prenom, ' ', s.enseignant.nom), COUNT(s)
+            FROM Stage s
+            WHERE s.enseignant IS NOT NULL
+            GROUP BY s.enseignant.id, s.enseignant.prenom, s.enseignant.nom
+            ORDER BY COUNT(s) DESC, s.enseignant.nom ASC
+            """)
+    List<Object[]> countStagesGroupByEnseignant();
+
+    @Query("SELECT AVG(s.progressionGlobale) FROM Stage s")
+    Double findAverageProgressionGlobale();
 }
