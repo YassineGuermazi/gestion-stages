@@ -4,7 +4,7 @@ Ce dossier accueille le projet Spring Boot 3.4 (Maven, Java 21, MySQL) initialis
 
 ## Démarrage rapide (développement local avec XAMPP / phpMyAdmin)
 
-1. Lancer **MySQL** (et **Apache** pour phpMyAdmin) dans **XAMPP Control Panel** (`localhost:3306`, phpMyAdmin sur `http://localhost/phpmyadmin`).
+1. Lancer **MySQL** (et **Apache** pour phpMyAdmin) dans **XAMPP Control Panel** (`localhost:3306`, phpMyAdmin sur `http://localhost:8081/phpmyadmin` ou `http://localhost/phpmyadmin` selon votre port Apache XAMPP).
    - Par défaut, le profil `dev` utilise `root` (mot de passe vide) et `createDatabaseIfNotExist=true`, donc la base `gestion_stages` est créée automatiquement au démarrage.
    - Si votre MySQL XAMPP a un mot de passe différent, définissez `MYSQL_DEV_USER` / `MYSQL_DEV_PASSWORD` (voir `.env.example`).
 2. Lancer le backend (profil `dev` actif par défaut) :
@@ -15,7 +15,7 @@ Ce dossier accueille le projet Spring Boot 3.4 (Maven, Java 21, MySQL) initialis
    - API Health : `http://localhost:8080/api/health`
    - Actuator Health (avec état MySQL en `dev`) : `http://localhost:8080/actuator/health`
    - Swagger UI : `http://localhost:8080/swagger-ui.html`
-   - phpMyAdmin (XAMPP) : `http://localhost/phpmyadmin`
+   - phpMyAdmin (XAMPP) : `http://localhost:8081/phpmyadmin` (ou `http://localhost/phpmyadmin`)
 
 ## Alternative Docker Compose (MySQL 8.4 + phpMyAdmin — profil `docker`)
 
@@ -24,7 +24,7 @@ Pour le déploiement conteneurisé (Sprint 4) ou sans XAMPP :
 docker compose up -d mysql phpmyadmin
 ```
 - MySQL Docker est exposé sur `localhost:3307` (aucun conflit avec XAMPP sur `3306`), et `mysql:3306` sur le réseau interne `stages-network`.
-- phpMyAdmin Docker est accessible sur `http://localhost:8081`.
+- phpMyAdmin Docker est accessible sur `http://localhost:8082` (évite tout conflit avec Spring Boot sur `8080` et XAMPP Apache sur `8081`).
 
 ## Profils Spring
 
