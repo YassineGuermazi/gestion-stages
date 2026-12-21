@@ -17,6 +17,8 @@ public interface StageService {
 
     List<Stage> findByEtudiantId(Long etudiantId);
 
+    List<Stage> findByEntrepriseId(Long entrepriseId);
+
     Optional<Stage> findActiveStageByEtudiantId(Long etudiantId);
 
     Stage create(Stage stage, Long etudiantId, Long entrepriseId, Long enseignantId, boolean genererEtapesInitiales);
