@@ -53,3 +53,12 @@
 - **CSRF obligatoire** : Utiliser `th:action="@{...}"` sur tous les formulaires `POST` (Thymeleaf injecte automatiquement le token `_csrf`). La déconnexion doit impérativement être un `<form method="post" th:action="@{/logout}">`.
 - **Aucune logique métier dans les contrôleurs** : Appeler uniquement les interfaces `*Service` de Yassine (jamais les `Repository` directement).
 - **Validation avant PR** : `mvn clean test` dans `backend/` doit passer à 100 %.
+
+---
+
+## Contrats Sprint 1 prêts à consommer (livrés par Yassine — tag `v0.1.0-sprint1`)
+
+- **Sécurité SSR déjà configurée (`SecurityConfig` `@Order(2)`)** : `formLogin` sur `/login` (POST `/login`, `?error=true`), `POST /logout` (`?logout=true`), page `403` sur `/error/403`, CSRF actif, RBAC `/admin/**`, `/enseignant/**`, `/etudiant/**`.
+- **Anti-IDOR (`#42`)** : `@AuthenticationPrincipal CustomUserDetails user` fournit directement `user.getEtudiantId()` et `user.getEnseignantId()` sans requête supplémentaire.
+- **Services & Modèles prêts** : Tous les `*Service` métier + `StageService.getSuiviCompletByEtudiantId` / `getSuiviCompletByStageId` (`StageSuiviComplet` avec `JOIN FETCH`, zéro `LazyInitializationException`) et `StatistiquesService.getStatistiquesGlobales()` (`StatistiquesGlobales`).
+- **Base locale & comptes démo** : Profil `dev` sur MySQL XAMPP (`localhost:3306/gestion_stages`, auto-créé). Comptes BCrypt : `admin@iit.ens.tn` / `Admin@2026`, `mohamed.zayani@iit.ens.tn` / `Enseignant@2026`, `amine.benali@iit.ens.tn` / `Etudiant@2026`.
