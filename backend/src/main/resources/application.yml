@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: gestion-stages
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
