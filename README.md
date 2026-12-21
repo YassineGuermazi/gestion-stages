@@ -78,3 +78,15 @@ gh auth login
 1. **Code source** sur GitHub (historique propre, branches, PR, reviews).
 2. **Rapport d'architecture** de 15 à 20 pages hors annexes (`docs/rapport/`) avec tous les diagrammes UML (`docs/uml/`) obligatoirement commentés.
 3. **Vidéo de présentation** de la réalisation (6 à 8 minutes, présentée par les 3 membres).
+
+---
+
+## Comptes de démonstration (`DataInitializer` — BCrypt)
+
+Créés automatiquement de façon idempotente au démarrage lorsque `app.seed.enabled=true` (actif par défaut en profils `dev` et `docker`) :
+
+| Rôle | Email | Mot de passe (dev/démo) | Périmètre |
+| :--- | :--- | :--- | :--- |
+| `ROLE_ADMIN` | `admin@iit.ens.tn` | `Admin@2026` | Administration complète (`/admin/**`, `/api/statistiques/**`, CRUD & affectations) |
+| `ROLE_ENSEIGNANT` | `mohamed.zayani@iit.ens.tn` | `Enseignant@2026` | Suivi encadrant (`/enseignant/**`, réunions, observations, validation d'étapes) |
+| `ROLE_ETUDIANT` | `amine.benali@iit.ens.tn` | `Etudiant@2026` | Espace stagiaire (`/etudiant/**`, avancement, dépôt de livrables) |
