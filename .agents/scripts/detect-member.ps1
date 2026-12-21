@@ -222,7 +222,7 @@ if ($Hook) {
         $firstIssues = ($detectedMember.issues | Select-Object -First 4 | ForEach-Object { "#$($_.id) ($($_.branch))" }) -join ", "
         $msgLines = @(
             "[Team Identity Auto-Detected]",
-            "Active developer: $($detectedMember.name) (@$($detectedMember.github)) — Role: $($detectedMember.role)",
+            "Active developer: $($detectedMember.name) (@$($detectedMember.github)) - Role: $($detectedMember.role)",
             "Detected via: $($primary.source) ($($primary.value))",
             "Current Git branch: $currentBranch",
             "GitHub label: $($detectedMember.githubLabel) | Assigned issues: $($detectedMember.issues.Count)",
@@ -278,7 +278,7 @@ if ($Json) {
     exit 0
 }
 
-Write-Output "=== gestion-stages — Team Member Detection ==="
+Write-Output "=== gestion-stages - Team Member Detection ==="
 if ($null -ne $detectedMember) {
     Write-Output "Developer  : $($detectedMember.name) (@$($detectedMember.github))"
     Write-Output "Role       : $($detectedMember.role)"
