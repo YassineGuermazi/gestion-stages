@@ -20,8 +20,12 @@ import tn.iit.stages.repository.EnseignantRepository;
 import tn.iit.stages.repository.EntrepriseRepository;
 import tn.iit.stages.repository.EtapeProgressionRepository;
 import tn.iit.stages.repository.EtudiantRepository;
+import tn.iit.stages.repository.LivrableRepository;
+import tn.iit.stages.repository.ObservationRepository;
+import tn.iit.stages.repository.ReunionSuiviRepository;
 import tn.iit.stages.repository.StageRepository;
 import tn.iit.stages.service.StageService;
+import tn.iit.stages.service.model.StageSuiviComplet;
 
 @Service
 @Transactional(readOnly = true)
@@ -32,18 +36,27 @@ public class StageServiceImpl implements StageService {
     private final EntrepriseRepository entrepriseRepository;
     private final EnseignantRepository enseignantRepository;
     private final EtapeProgressionRepository etapeProgressionRepository;
+    private final ReunionSuiviRepository reunionSuiviRepository;
+    private final ObservationRepository observationRepository;
+    private final LivrableRepository livrableRepository;
 
     public StageServiceImpl(
             StageRepository stageRepository,
             EtudiantRepository etudiantRepository,
             EntrepriseRepository entrepriseRepository,
             EnseignantRepository enseignantRepository,
-            EtapeProgressionRepository etapeProgressionRepository) {
+            EtapeProgressionRepository etapeProgressionRepository,
+            ReunionSuiviRepository reunionSuiviRepository,
+            ObservationRepository observationRepository,
+            LivrableRepository livrableRepository) {
         this.stageRepository = stageRepository;
         this.etudiantRepository = etudiantRepository;
         this.entrepriseRepository = entrepriseRepository;
         this.enseignantRepository = enseignantRepository;
         this.etapeProgressionRepository = etapeProgressionRepository;
+        this.reunionSuiviRepository = reunionSuiviRepository;
+        this.observationRepository = observationRepository;
+        this.livrableRepository = livrableRepository;
     }
 
     @Override
@@ -97,6 +110,31 @@ public class StageServiceImpl implements StageService {
         List<Stage> activeStages = stageRepository.findByEtudiantIdAndStatutInWithDetails(
                 etudiantId, StatutStage.ACTIFS);
         return activeStages.isEmpty() ? Optional.empty() : Optional.of(activeStages.get(0));
+    }
+
+    @Override
+    public StageSuiviComplet getSuiviCompletByStageId(Long stageId) {
+        Stage stage = findById(stageId);
+        return new StageSuiviComplet(
+                stage,
+                etapeProgressionRepository.findByStageIdOrderByOrdreAsc(stageId),
+                reunionSuiviRepository.findByStageIdWithDetails(stageId),
+                observationRepository.findByStageIdWithDetails(stageId),
+                livrableRepository.findByStageIdWithStage(stageId)
+        );
+    }
+
+    @Override
+    public StageSuiviComplet getSuiviCompletByEtudiantId(Long etudiantId) {
+        Stage stage = findActiveStageByEtudiantId(etudiantId)
+                .orElseGet(() -> {
+                    List<Stage> all = stageRepository.findByEtudiantIdWithDetails(etudiantId);
+                    if (all.isEmpty()) {
+                        throw new ResourceNotFoundException("Aucun stage trouvé pour l'étudiant id : " + etudiantId);
+                    }
+                    return all.get(0);
+                });
+        return getSuiviCompletByStageId(stage.getId());
     }
 
     @Override

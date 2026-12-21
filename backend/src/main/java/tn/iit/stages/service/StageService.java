@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import tn.iit.stages.entity.Stage;
 import tn.iit.stages.entity.enums.StatutStage;
+import tn.iit.stages.service.model.StageSuiviComplet;
 
 public interface StageService {
 
@@ -20,6 +21,10 @@ public interface StageService {
     List<Stage> findByEntrepriseId(Long entrepriseId);
 
     Optional<Stage> findActiveStageByEtudiantId(Long etudiantId);
+
+    StageSuiviComplet getSuiviCompletByStageId(Long stageId);
+
+    StageSuiviComplet getSuiviCompletByEtudiantId(Long etudiantId);
 
     Stage create(Stage stage, Long etudiantId, Long entrepriseId, Long enseignantId, boolean genererEtapesInitiales);
 
