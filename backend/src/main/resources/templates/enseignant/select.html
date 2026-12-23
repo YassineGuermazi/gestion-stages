@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('Espace Enseignant', 'enseignant-etudiants', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1">
+            <i class="bi bi-person-workspace text-info me-2"></i>Espace Enseignant
+        </h1>
+        <p class="text-muted small mb-0">Sélectionnez un enseignant encadrant pour consulter ses étudiants affectés.</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(enseignants)}" class="card border-0 shadow-sm rounded-4 p-5 text-center text-muted">
+        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+        <p class="mb-0">Aucun enseignant enregistré.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(enseignants)}" class="row g-4">
+        <div th:each="enseignant : ${enseignants}" class="col-12 col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100 actor-card actor-card-enseignant">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="actor-icon actor-icon-enseignant">
+                            <i class="bi bi-person-badge"></i>
+                        </span>
+                        <span class="badge bg-info-subtle text-info-emphasis" th:text="${enseignant.departement}">Département</span>
+                    </div>
+                    <h2 class="h5 fw-bold mb-1" th:text="${enseignant.nom + ' ' + enseignant.prenom}">Nom Prénom</h2>
+                    <p class="text-muted small mb-2" th:text="${enseignant.specialite}">Spécialité</p>
+                    <p class="small mb-4 flex-grow-1">
+                        <i class="bi bi-envelope me-1 text-muted"></i>
+                        <span th:text="${enseignant.email}">email@iit.ens.tn</span>
+                    </p>
+                    <a th:href="@{/enseignant/{id}/etudiants(id=${enseignant.id})}"
+                       class="btn btn-info text-dark fw-medium btn-sm w-100">
+                        <i class="bi bi-journal-check me-1"></i>Accéder aux étudiants
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
