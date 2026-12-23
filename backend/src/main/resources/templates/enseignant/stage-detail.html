@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${stage.titre}, 'enseignant-etudiants', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <a th:href="@{/enseignant/{id}/etudiants(id=${enseignant.id})}"
+               class="text-decoration-none small text-muted d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>Retour à mes étudiants
+            </a>
+            <h1 class="h3 fw-bold mb-0" th:text="${stage.titre}">Titre du stage</h1>
+        </div>
+        <span class="badge text-bg-secondary fs-6 px-3 py-2" th:text="${stage.statut}">EN_COURS</span>
+    </div>
+
+    <!-- Résumé du stage -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-body p-4">
+            <p class="text-muted mb-4"
+               th:text="${stage.description != null and !stage.description.isBlank() ? stage.description : 'Aucune description renseignée.'}">
+                Description du stage
+            </p>
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <div class="text-muted small mb-1"><i class="bi bi-person me-1"></i>Étudiant stagiaire</div>
+                        <div class="fw-bold" th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}">Étudiant</div>
+                        <div class="small text-muted">
+                            <span th:text="${stage.etudiant.matricule}">MAT</span> ·
+                            <span th:text="${stage.etudiant.filiere + ' (' + stage.etudiant.niveau + ')'}">Filière</span>
+                        </div>
+                        <div class="small mt-1" th:text="${stage.etudiant.email}">email@iit.ens.tn</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <div class="text-muted small mb-1"><i class="bi bi-building me-1"></i>Entreprise d'accueil</div>
+                        <div class="fw-bold" th:text="${stage.entreprise.nom}">Entreprise</div>
+                        <div class="small text-muted" th:text="${stage.entreprise.secteur}">Secteur</div>
+                        <div class="small mt-1"
+                             th:text="${stage.entreprise.tuteurEntreprise != null ? 'Tuteur : ' + stage.entreprise.tuteurEntreprise : stage.entreprise.emailContact}">
+                            Contact
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <div class="text-muted small mb-1"><i class="bi bi-calendar-range me-1"></i>Période du stage</div>
+                        <div class="fw-bold">
+                            <span th:text="${stage.dateDebut}">2026-01-01</span>
+                            →
+                            <span th:text="${stage.dateFin}">2026-06-30</span>
+                        </div>
+                        <div class="text-muted small mt-3 mb-1">Progression globale</div>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 10px;">
+                                <div class="progress-bar bg-success"
+                                     role="progressbar"
+                                     th:style="'width: ' + ${stage.progressionGlobale} + '%;'"
+                                     th:attr="aria-valuenow=${stage.progressionGlobale}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"></div>
+                            </div>
+                            <span class="fw-bold small" th:text="${stage.progressionGlobale + '%'}">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Étapes de progression -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0">
+                <i class="bi bi-list-check me-2 text-primary"></i>Étapes de progression
+                <span class="badge bg-primary-subtle text-primary ms-2" th:text="${#lists.size(etapes)}">0</span>
+            </h2>
+        </div>
+        <div th:if="${#lists.isEmpty(etapes)}" class="p-4 text-center text-muted small">
+            Aucune étape définie pour ce stage.
+        </div>
+        <div th:unless="${#lists.isEmpty(etapes)}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Étape</th>
+                    <th style="min-width: 150px;">Avancement</th>
+                    <th>Statut</th>
+                    <th>Échéance</th>
+                    <th>Validation</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="etape : ${etapes}">
+                    <td class="fw-bold text-muted" th:text="${etape.ordre}">1</td>
+                    <td>
+                        <div class="fw-medium" th:text="${etape.titre}">Titre étape</div>
+                        <div class="small text-muted" th:if="${etape.description}" th:text="${etape.description}">Description</div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="progress flex-grow-1" style="height: 8px;">
+                                <div class="progress-bar"
+                                     role="progressbar"
+                                     th:style="'width: ' + ${etape.pourcentageAvancement} + '%;'"
+                                     th:attr="aria-valuenow=${etape.pourcentageAvancement}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"></div>
+                            </div>
+                            <span class="small text-muted" th:text="${etape.pourcentageAvancement + '%'}">0%</span>
+                        </div>
+                    </td>
+                    <td><span class="badge text-bg-secondary" th:text="${etape.statut}">A_FAIRE</span></td>
+                    <td class="small text-muted text-nowrap" th:text="${etape.dateEcheance != null ? etape.dateEcheance : '—'}">—</td>
+                    <td class="small">
+                        <div th:if="${etape.dateValidation != null}" class="text-success fw-medium" th:text="${etape.dateValidation}">Date</div>
+                        <div th:if="${etape.commentaireValidation}" class="text-muted" th:text="${etape.commentaireValidation}">Commentaire</div>
+                        <span th:if="${etape.dateValidation == null and (etape.commentaireValidation == null or etape.commentaireValidation.isBlank())}"
+                              class="text-muted">—</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 2. Réunions de suivi -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-white border-bottom py-3">
+            <h2 class="h6 fw-bold mb-0">
+                <i class="bi bi-calendar-event me-2 text-info"></i>Réunions de suivi
+                <span class="badge bg-info-subtle text-info-emphasis ms-2" th:text="${#lists.size(reunions)}">0</span>
+            </h2>
+        </div>
+        <div th:if="${#lists.isEmpty(reunions)}" class="p-4 text-center text-muted small">
+            Aucune réunion planifiée pour ce stage.
+        </div>
+        <div th:unless="${#lists.isEmpty(reunions)}" class="list-group list-group-flush">
+            <div th:each="reunion : ${reunions}" class="list-group-item p-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                    <div class="fw-semibold">
+                        <i class="bi bi-clock me-1 text-muted"></i>
+                        <span th:text="${#temporals.format(reunion.dateHeure, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</span>
+                        <span class="text-muted fw-normal ms-2" th:text="${reunion.lieuOuLien}">Salle / Lien</span>
+                    </div>
+                    <span class="badge text-bg-light border" th:text="${reunion.statut}">PLANIFIEE</span>
+                </div>
+                <div class="small mb-1"><strong>Ordre du jour :</strong> <span th:text="${reunion.ordreDuJour}">Ordre</span></div>
+                <div class="small text-muted" th:if="${reunion.compteRendu}">
+                    <strong>Compte-rendu :</strong> <span th:text="${reunion.compteRendu}">CR</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Livrables déposés -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-white border-bottom py-3">
+            <h2 class="h6 fw-bold mb-0">
+                <i class="bi bi-file-earmark-arrow-up me-2 text-success"></i>Livrables déposés
+                <span class="badge bg-success-subtle text-success ms-2" th:text="${#lists.size(livrables)}">0</span>
+            </h2>
+        </div>
+        <div th:if="${#lists.isEmpty(livrables)}" class="p-4 text-center text-muted small">
+            Aucun livrable déposé pour le moment.
+        </div>
+        <div th:unless="${#lists.isEmpty(livrables)}" class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>Titre</th>
+                    <th>Type</th>
+                    <th>Lien / Référence</th>
+                    <th>Date de dépôt</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="livrable : ${livrables}">
+                    <td>
+                        <div class="fw-medium" th:text="${livrable.titre}">Titre</div>
+                        <div class="small text-muted" th:if="${livrable.description}" th:text="${livrable.description}">Desc</div>
+                    </td>
+                    <td><span class="badge bg-success-subtle text-success" th:text="${livrable.type}">RAPPORT</span></td>
+                    <td>
+                        <a th:href="${livrable.urlOuReference}"
+                           target="_blank"
+                           rel="noopener"
+                           class="text-decoration-none"
+                           th:text="${livrable.urlOuReference}">Lien</a>
+                    </td>
+                    <td class="small text-muted text-nowrap"
+                        th:text="${#temporals.format(livrable.dateDepot, 'dd/MM/yyyy HH:mm')}">01/01/2026</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 4. Observations & recommandations -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white border-bottom py-3">
+            <h2 class="h6 fw-bold mb-0">
+                <i class="bi bi-chat-left-text me-2 text-warning"></i>Observations &amp; recommandations
+                <span class="badge bg-warning-subtle text-warning-emphasis ms-2" th:text="${#lists.size(observations)}">0</span>
+            </h2>
+        </div>
+        <div th:if="${#lists.isEmpty(observations)}" class="p-4 text-center text-muted small">
+            Aucune observation enregistrée pour ce stage.
+        </div>
+        <div th:unless="${#lists.isEmpty(observations)}" class="list-group list-group-flush">
+            <div th:each="obs : ${observations}" class="list-group-item p-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="badge bg-warning-subtle text-warning-emphasis" th:text="${obs.type}">OBSERVATION</span>
+                    <span class="small text-muted" th:text="${#temporals.format(obs.dateCreation, 'dd/MM/yyyy HH:mm')}">Date</span>
+                </div>
+                <p class="mb-0 small" th:text="${obs.contenu}">Contenu de l'observation</p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
