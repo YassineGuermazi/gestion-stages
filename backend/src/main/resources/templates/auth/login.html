@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Connexion')}"></head>
+<body class="iit-body d-flex flex-column min-vh-100">
+
+<main class="flex-grow-1 d-flex align-items-center justify-content-center p-4">
+    <div class="w-100" style="max-width: 440px;">
+        <div class="text-center mb-4">
+            <a th:href="@{/}" class="text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white shadow-sm"
+                      style="width: 48px; height: 48px; background: linear-gradient(135deg, #0d3b66, #1d5fa7);">
+                    <i class="bi bi-mortarboard-fill fs-4"></i>
+                </span>
+            </a>
+            <h1 class="h4 fw-bold text-dark mb-1">Gestion des Stages — IIT</h1>
+            <p class="text-muted small mb-0">Connectez-vous pour accéder à votre espace personnel.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div th:if="${param.error != null}"
+                 class="alert alert-danger d-flex align-items-center gap-2 py-2 small"
+                 role="alert">
+                <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+                <span>Identifiants incorrects ou compte désactivé.</span>
+            </div>
+
+            <div th:if="${param.logout != null}"
+                 class="alert alert-success d-flex align-items-center gap-2 py-2 small"
+                 role="alert">
+                <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+                <span>Vous avez été déconnecté avec succès.</span>
+            </div>
+
+            <form method="post" th:action="@{/login}" novalidate>
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-medium small">Adresse e-mail</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                        <input type="email"
+                               class="form-control"
+                               id="username"
+                               name="username"
+                               placeholder="nom.prenom@iit.ens.tn"
+                               autocomplete="username"
+                               required
+                               autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-medium small">Mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                        <input type="password"
+                               class="form-control"
+                               id="password"
+                               name="password"
+                               placeholder="••••••••"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+                </button>
+            </form>
+        </div>
+
+        <div class="text-center mt-3">
+            <a th:href="@{/}" class="text-decoration-none small text-muted">
+                <i class="bi bi-arrow-left me-1"></i>Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

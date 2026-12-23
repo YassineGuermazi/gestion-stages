@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 <div th:fragment="sidebar(activePage)">
     <!-- Sidebar Desktop -->
@@ -36,10 +38,18 @@
                     <span>Accueil</span>
                 </a>
             </li>
+            <li class="nav-item" sec:authorize="isAnonymous()">
+                <a th:href="@{/login}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'login'} ? 'active'">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    <span>Connexion</span>
+                </a>
+            </li>
         </ul>
     </div>
 
-    <div>
+    <div sec:authorize="hasRole('ADMIN')">
         <div class="iit-nav-section-title">Espace Administrateur</div>
         <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
@@ -85,11 +95,11 @@
         </ul>
     </div>
 
-    <div>
+    <div sec:authorize="hasAnyRole('ENSEIGNANT', 'ADMIN')">
         <div class="iit-nav-section-title">Espace Enseignant</div>
         <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-                <a th:href="${enseignantId != null ? '/enseignant/' + enseignantId + '/etudiants' : '/enseignant/etudiants'}"
+                <a th:href="${enseignantId != null ? '/enseignant/' + enseignantId + '/etudiants' : '/enseignant/mes-etudiants'}"
                    class="nav-link iit-nav-link"
                    th:classappend="${activePage == 'enseignant-etudiants'} ? 'active'">
                     <i class="bi bi-journal-check"></i>
@@ -99,11 +109,11 @@
         </ul>
     </div>
 
-    <div>
+    <div sec:authorize="hasAnyRole('ETUDIANT', 'ADMIN')">
         <div class="iit-nav-section-title">Espace Étudiant</div>
         <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-                <a th:href="${etudiantId != null ? '/etudiant/' + etudiantId + '/stage' : '/etudiant/stage'}"
+                <a th:href="${etudiantId != null ? '/etudiant/' + etudiantId + '/stage' : '/etudiant/mon-stage'}"
                    class="nav-link iit-nav-link"
                    th:classappend="${activePage == 'etudiant-stage'} ? 'active'">
                     <i class="bi bi-briefcase"></i>
