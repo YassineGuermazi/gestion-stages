@@ -1,0 +1,152 @@
+:root {
+    --iit-primary: #0d3b66;
+    --iit-secondary: #1d5fa7;
+    --iit-accent: #f4a261;
+    --iit-bg: #f4f6fa;
+    --iit-sidebar-width: 260px;
+}
+
+body.iit-body {
+    background-color: var(--iit-bg);
+    color: #1f2937;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Navbar */
+.iit-navbar {
+    background: linear-gradient(90deg, var(--iit-primary) 0%, var(--iit-secondary) 100%);
+    min-height: 60px;
+}
+
+.iit-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* Shell & Sidebar */
+.iit-shell {
+    min-height: calc(100vh - 60px);
+}
+
+.iit-sidebar {
+    width: var(--iit-sidebar-width);
+    min-height: calc(100vh - 60px);
+}
+
+.iit-sidebar-offcanvas {
+    width: var(--iit-sidebar-width);
+}
+
+.iit-nav-section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6b7280;
+    padding: 0 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.iit-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #374151;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.iit-nav-link:hover {
+    background-color: #eef3fa;
+    color: var(--iit-primary);
+}
+
+.iit-nav-link.active {
+    background-color: var(--iit-primary);
+    color: #ffffff;
+}
+
+.iit-nav-link i {
+    font-size: 1.05rem;
+    width: 1.25rem;
+    text-align: center;
+}
+
+/* Hero Banner */
+.iit-hero {
+    background: linear-gradient(135deg, var(--iit-primary) 0%, var(--iit-secondary) 65%, #2b7bbb 100%);
+}
+
+/* Actor Cards */
+.actor-card {
+    border-radius: 1rem;
+    border-top: 4px solid transparent !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.actor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgba(13, 59, 102, 0.12) !important;
+}
+
+.actor-card-admin {
+    border-top-color: #0d6efd !important;
+}
+
+.actor-card-enseignant {
+    border-top-color: #0dcaf0 !important;
+}
+
+.actor-card-etudiant {
+    border-top-color: #198754 !important;
+}
+
+.actor-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    font-size: 1.4rem;
+}
+
+.actor-icon-admin {
+    background-color: rgba(13, 110, 253, 0.12);
+    color: #0d6efd;
+}
+
+.actor-icon-enseignant {
+    background-color: rgba(13, 202, 240, 0.16);
+    color: #087990;
+}
+
+.actor-icon-etudiant {
+    background-color: rgba(25, 135, 84, 0.12);
+    color: #198754;
+}
+
+/* Alerts & Footer */
+.iit-alerts .alert {
+    border-radius: 0.75rem;
+}
+
+.iit-footer {
+    color: #6b7280;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+    .iit-content-wrapper {
+        width: 100%;
+    }
+}

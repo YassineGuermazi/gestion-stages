@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar(activePage)">
+    <!-- Sidebar Desktop -->
+    <aside class="iit-sidebar d-none d-lg-flex flex-column flex-shrink-0 p-3 border-end bg-white">
+        <div th:replace="~{fragments/sidebar :: sidebarContent(${activePage})}"></div>
+    </aside>
+
+    <!-- Sidebar Mobile (Offcanvas) -->
+    <div class="offcanvas offcanvas-start iit-sidebar-offcanvas"
+         tabindex="-1"
+         id="mobileSidebar"
+         aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-semibold text-primary-emphasis" id="mobileSidebarLabel">
+                <i class="bi bi-mortarboard-fill me-2"></i>Navigation
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+        </div>
+        <div class="offcanvas-body p-3">
+            <div th:replace="~{fragments/sidebar :: sidebarContent(${activePage})}"></div>
+        </div>
+    </div>
+</div>
+
+<nav th:fragment="sidebarContent(activePage)" aria-label="Menu principal" class="d-flex flex-column gap-3 w-100">
+    <div>
+        <div class="iit-nav-section-title">Général</div>
+        <ul class="nav nav-pills flex-column gap-1">
+            <li class="nav-item">
+                <a th:href="@{/}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'home'} ? 'active'">
+                    <i class="bi bi-house-door"></i>
+                    <span>Accueil</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <div class="iit-nav-section-title">Espace Administrateur</div>
+        <ul class="nav nav-pills flex-column gap-1">
+            <li class="nav-item">
+                <a th:href="@{/admin/etudiants}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'admin-etudiants'} ? 'active'">
+                    <i class="bi bi-people"></i>
+                    <span>Étudiants</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/admin/enseignants}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'admin-enseignants'} ? 'active'">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Enseignants</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/admin/entreprises}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'admin-entreprises'} ? 'active'">
+                    <i class="bi bi-building"></i>
+                    <span>Entreprises</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/admin/stages}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'admin-stages'} ? 'active'">
+                    <i class="bi bi-diagram-3"></i>
+                    <span>Stages &amp; Affectations</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a th:href="@{/admin/statistiques}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'admin-statistiques'} ? 'active'">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Statistiques</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <div class="iit-nav-section-title">Espace Enseignant</div>
+        <ul class="nav nav-pills flex-column gap-1">
+            <li class="nav-item">
+                <a th:href="${enseignantId != null ? '/enseignant/' + enseignantId + '/etudiants' : '/enseignant/etudiants'}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'enseignant-etudiants'} ? 'active'">
+                    <i class="bi bi-journal-check"></i>
+                    <span>Mes Étudiants</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <div class="iit-nav-section-title">Espace Étudiant</div>
+        <ul class="nav nav-pills flex-column gap-1">
+            <li class="nav-item">
+                <a th:href="${etudiantId != null ? '/etudiant/' + etudiantId + '/stage' : '/etudiant/stage'}"
+                   class="nav-link iit-nav-link"
+                   th:classappend="${activePage == 'etudiant-stage'} ? 'active'">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Mon Stage</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+</body>
+</html>

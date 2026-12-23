@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head('Accueil')}"></head>
+<body class="iit-body d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="iit-shell d-flex flex-grow-1">
+    <div th:replace="~{fragments/sidebar :: sidebar(${activePage})}"></div>
+
+    <div class="iit-content-wrapper d-flex flex-column flex-grow-1 min-w-0">
+        <main class="container-fluid p-4 flex-grow-1">
+            <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+            <!-- Hero Section -->
+            <section class="iit-hero rounded-4 p-4 p-md-5 mb-4 text-white shadow-sm">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <span class="badge bg-light text-primary-emphasis mb-3 px-3 py-2 fw-semibold">
+                            <i class="bi bi-mortarboard me-1"></i> Institut International de Technologie — Sfax
+                        </span>
+                        <h1 class="display-6 fw-bold mb-3">
+                            Plateforme de Gestion des Stages &amp; du Suivi Pédagogique
+                        </h1>
+                        <p class="lead mb-0 opacity-90">
+                            Centralisez la gestion des étudiants, des entreprises d'accueil, des affectations
+                            d'encadrants, des réunions de suivi, des observations et des livrables de stage.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a th:href="@{/login}"
+                           sec:authorize="isAnonymous()"
+                           class="btn btn-warning btn-lg fw-semibold px-4 shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                        </a>
+                        <div sec:authorize="isAuthenticated()" class="d-inline-flex flex-column align-items-lg-end gap-2">
+                            <span class="small opacity-75">Connecté en tant que</span>
+                            <span class="badge bg-white text-dark fs-6 px-3 py-2" sec:authentication="name">
+                                utilisateur@iit.ens.tn
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3 Actor Spaces -->
+            <section aria-labelledby="spaces-heading">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <div>
+                        <h2 id="spaces-heading" class="h4 fw-bold text-dark mb-1">Accès rapide aux espaces métiers</h2>
+                        <p class="text-muted mb-0">Sélectionnez votre espace pour accéder à vos fonctionnalités dédiées.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Espace Administrateur -->
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 actor-card actor-card-admin shadow-sm border-0">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="actor-icon actor-icon-admin">
+                                        <i class="bi bi-shield-check"></i>
+                                    </span>
+                                    <span class="badge rounded-pill text-bg-primary">ADMIN</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">Administrateur pédagogique</h3>
+                                <p class="text-muted small flex-grow-1 mb-4">
+                                    Pilotez le référentiel des étudiants, enseignants et entreprises d'accueil,
+                                    gérez les affectations de stages et consultez le tableau de bord statistique.
+                                </p>
+                                <div class="d-grid gap-2">
+                                    <a th:href="@{/admin/etudiants}" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-people me-1"></i> Gérer les étudiants
+                                    </a>
+                                    <div class="d-flex gap-2">
+                                        <a th:href="@{/admin/stages}" class="btn btn-outline-primary btn-sm flex-fill">
+                                            <i class="bi bi-diagram-3 me-1"></i> Affectations
+                                        </a>
+                                        <a th:href="@{/admin/statistiques}" class="btn btn-outline-primary btn-sm flex-fill">
+                                            <i class="bi bi-bar-chart-line me-1"></i> Stats
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Espace Enseignant -->
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 actor-card actor-card-enseignant shadow-sm border-0">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="actor-icon actor-icon-enseignant">
+                                        <i class="bi bi-person-workspace"></i>
+                                    </span>
+                                    <span class="badge rounded-pill text-bg-info">ENSEIGNANT</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">Enseignant encadrant</h3>
+                                <p class="text-muted small flex-grow-1 mb-4">
+                                    Suivez vos étudiants affectés, planifiez les réunions avec comptes-rendus,
+                                    ajoutez des observations et validez les étapes de progression du stage.
+                                </p>
+                                <div class="d-grid">
+                                    <a th:href="${enseignantId != null ? '/enseignant/' + enseignantId + '/etudiants' : '/enseignant/etudiants'}"
+                                       class="btn btn-info text-dark fw-medium btn-sm">
+                                        <i class="bi bi-journal-check me-1"></i> Consulter mes étudiants
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Espace Étudiant -->
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 actor-card actor-card-etudiant shadow-sm border-0">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <span class="actor-icon actor-icon-etudiant">
+                                        <i class="bi bi-backpack2"></i>
+                                    </span>
+                                    <span class="badge rounded-pill text-bg-success">ÉTUDIANT</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">Étudiant stagiaire</h3>
+                                <p class="text-muted small flex-grow-1 mb-4">
+                                    Consultez les détails de votre stage et les retours de votre encadrant,
+                                    déclarez votre avancement par étape et déposez vos livrables.
+                                </p>
+                                <div class="d-grid">
+                                    <a th:href="${etudiantId != null ? '/etudiant/' + etudiantId + '/stage' : '/etudiant/stage'}"
+                                       class="btn btn-success btn-sm">
+                                        <i class="bi bi-briefcase me-1"></i> Accéder à mon stage
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</div>
+
+</body>
+</html>
