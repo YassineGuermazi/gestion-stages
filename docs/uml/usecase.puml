@@ -1,0 +1,92 @@
+@startuml usecase
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam roundcorner 12
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam actorStyle awesome
+
+skinparam rectangle {
+    BorderColor #0D3B66
+    BackgroundColor #FFFFFF
+}
+skinparam package {
+    BorderColor #1D5FA7
+    BackgroundColor #F4F7FC
+    FontColor #0D3B66
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor #1D5FA7
+    FontColor #1F2937
+    ArrowColor #4B5563
+}
+
+actor "Administrateur\npédagogique\n(ROLE_ADMIN)" as Admin
+actor "Enseignant\nencadrant\n(ROLE_ENSEIGNANT)" as Ens
+actor "Étudiant\nstagiaire\n(ROLE_ETUDIANT)" as Etu
+
+rectangle "Plateforme de Gestion des Stages — IIT (SSR Thymeleaf & REST/CSR Angular)" {
+
+    usecase "S'authentifier\n(Session SSR / JWT REST)" as UC_AUTH
+
+    package "Espace Administrateur — Gestion & Pilotage" {
+        usecase "Gérer les étudiants\n(CRUD & recherche)" as UC_A_ETU
+        usecase "Gérer les enseignants\n(CRUD & recherche)" as UC_A_ENS
+        usecase "Gérer les entreprises\n(CRUD, recherche & détail)" as UC_A_ENT
+        usecase "Créer un stage et affecter\nun enseignant encadrant" as UC_A_STG
+        usecase "Consulter le tableau de bord\nstatistique (KPI & répartitions)" as UC_A_STAT
+    }
+
+    package "Espace Enseignant — Encadrement & Suivi" {
+        usecase "Consulter les étudiants affectés\net la fiche de suivi complète" as UC_E_LIST
+        usecase "Planifier, modifier et clôturer\nune réunion (compte-rendu)" as UC_E_REU
+        usecase "Ajouter une observation\nou recommandation" as UC_E_OBS
+        usecase "Créer, valider ou renvoyer\nà correction une étape" as UC_E_VAL
+    }
+
+    package "Espace Étudiant — Suivi Stagiaire" {
+        usecase "Consulter sa fiche stage,\nréunions et observations" as UC_S_VIEW
+        usecase "Déclarer l'avancement\nd'une étape (0–100 %)" as UC_S_PROG
+        usecase "Soumettre une étape\npour validation" as UC_S_SUB
+        usecase "Déposer et supprimer\nses livrables (URL/réf.)" as UC_S_LIV
+    }
+}
+
+' Associations Administrateur
+Admin --> UC_AUTH
+Admin --> UC_A_ETU
+Admin --> UC_A_ENS
+Admin --> UC_A_ENT
+Admin --> UC_A_STG
+Admin --> UC_A_STAT
+
+' Associations Enseignant
+Ens --> UC_AUTH
+Ens --> UC_E_LIST
+Ens --> UC_E_REU
+Ens --> UC_E_OBS
+Ens --> UC_E_VAL
+
+' Associations Étudiant
+Etu --> UC_AUTH
+Etu --> UC_S_VIEW
+Etu --> UC_S_PROG
+Etu --> UC_S_LIV
+
+' Relations UML
+UC_S_PROG <.. UC_S_SUB : <<extend>>
+UC_A_STG ..> UC_AUTH : <<include>>
+UC_E_VAL ..> UC_AUTH : <<include>>
+UC_S_LIV ..> UC_AUTH : <<include>>
+
+note right of UC_AUTH
+  Double SecurityFilterChain :
+  • @Order(1) /api/** : JWT stateless
+  • @Order(2) /** : Session + CSRF
+  Contrôle RBAC & anti-IDOR par acteur
+end note
+
+@enduml
