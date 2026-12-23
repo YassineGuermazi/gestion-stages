@@ -98,7 +98,7 @@
                 </thead>
                 <tbody>
                 <tr th:each="stage : ${stages}">
-                    <td class="fw-medium" th:text="${stage.sujet}">Sujet du stage</td>
+                    <td class="fw-medium" th:text="${stage.titre}">Titre du stage</td>
                     <td th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}">Étudiant</td>
                     <td th:text="${stage.enseignant != null ? stage.enseignant.nom + ' ' + stage.enseignant.prenom : 'Non affecté'}">
                         Encadrant

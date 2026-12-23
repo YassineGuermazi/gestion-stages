@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${isEdit} ? 'Modifier un stage' : 'Nouveau stage', 'admin-stages', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1" th:text="${isEdit} ? 'Modifier un stage' : 'Nouveau stage'">Nouveau stage</h1>
+            <p class="text-muted small mb-0">Renseignez les informations du stage et les acteurs associés.</p>
+        </div>
+        <a th:href="@{/admin/stages}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <form method="post"
+                  th:object="${stage}"
+                  th:action="${isEdit} ? @{/admin/stages/{id}(id=${stage.id})} : @{/admin/stages}"
+                  novalidate>
+                <div class="row g-3">
+                    <div class="col-12 col-md-8">
+                        <label for="titre" class="form-label fw-medium">Titre du stage <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="titre"
+                               class="form-control"
+                               th:field="*{titre}"
+                               th:classappend="${#fields.hasErrors('titre')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{titre}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="statut" class="form-label fw-medium">Statut <span class="text-danger">*</span></label>
+                        <select id="statut" class="form-select" th:field="*{statut}">
+                            <option th:each="s : ${statuts}" th:value="${s}" th:text="${s}">EN_ATTENTE</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="description" class="form-label fw-medium">Description</label>
+                        <textarea id="description"
+                                  rows="3"
+                                  class="form-control"
+                                  th:field="*{description}"
+                                  placeholder="Objectifs et périmètre technique du stage..."></textarea>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="dateDebut" class="form-label fw-medium">Date de début <span class="text-danger">*</span></label>
+                        <input type="date"
+                               id="dateDebut"
+                               class="form-control"
+                               th:field="*{dateDebut}"
+                               th:classappend="${#fields.hasErrors('dateDebut')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{dateDebut}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="dateFin" class="form-label fw-medium">Date de fin <span class="text-danger">*</span></label>
+                        <input type="date"
+                               id="dateFin"
+                               class="form-control"
+                               th:field="*{dateFin}"
+                               th:classappend="${#fields.hasErrors('dateFin')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{dateFin}"></div>
+                    </div>
+
+                    <!-- Sélection des acteurs lors de la création -->
+                    <th:block th:unless="${isEdit}">
+                        <div class="col-12 col-md-4">
+                            <label for="etudiantId" class="form-label fw-medium">Étudiant <span class="text-danger">*</span></label>
+                            <select id="etudiantId" name="etudiantId" class="form-select" required>
+                                <option value="">— Sélectionner un étudiant —</option>
+                                <option th:each="e : ${etudiants}"
+                                        th:value="${e.id}"
+                                        th:text="${e.nom + ' ' + e.prenom + ' (' + e.matricule + ')'}"
+                                        th:selected="${selectedEtudiantId != null and selectedEtudiantId == e.id}">
+                                    Étudiant
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="entrepriseId" class="form-label fw-medium">Entreprise <span class="text-danger">*</span></label>
+                            <select id="entrepriseId" name="entrepriseId" class="form-select" required>
+                                <option value="">— Sélectionner une entreprise —</option>
+                                <option th:each="ent : ${entreprises}"
+                                        th:value="${ent.id}"
+                                        th:text="${ent.nom}"
+                                        th:selected="${selectedEntrepriseId != null and selectedEntrepriseId == ent.id}">
+                                    Entreprise
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="enseignantId" class="form-label fw-medium">Encadrant (optionnel)</label>
+                            <select id="enseignantId" name="enseignantId" class="form-select">
+                                <option value="">— Affecter plus tard —</option>
+                                <option th:each="ens : ${enseignants}"
+                                        th:value="${ens.id}"
+                                        th:text="${ens.nom + ' ' + ens.prenom}"
+                                        th:selected="${selectedEnseignantId != null and selectedEnseignantId == ens.id}">
+                                    Enseignant
+                                </option>
+                            </select>
+                        </div>
+                    </th:block>
+
+                    <!-- Rappel lecture seule lors de l'édition -->
+                    <th:block th:if="${isEdit}">
+                        <div class="col-12 col-md-4">
+                            <div class="text-muted small">Étudiant</div>
+                            <div class="fw-medium" th:text="${stage.etudiant != null ? stage.etudiant.nom + ' ' + stage.etudiant.prenom : '—'}">—</div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="text-muted small">Entreprise</div>
+                            <div class="fw-medium" th:text="${stage.entreprise != null ? stage.entreprise.nom : '—'}">—</div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="text-muted small">Encadrant actuel</div>
+                            <div class="fw-medium" th:text="${stage.enseignant != null ? stage.enseignant.nom + ' ' + stage.enseignant.prenom : 'Non affecté'}">Non affecté</div>
+                        </div>
+                    </th:block>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/admin/stages}" class="btn btn-outline-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>
+                        <span th:text="${isEdit} ? 'Enregistrer les modifications' : 'Créer le stage'">Enregistrer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
