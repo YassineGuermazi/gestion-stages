@@ -144,6 +144,42 @@ body.iit-body {
     color: #6b7280;
 }
 
+/* Tables, Cards, Progress & Forms Polish */
+.table thead th {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #4b5563;
+    border-bottom-width: 1px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.progress {
+    border-radius: 999px;
+    background-color: #e5e7eb;
+}
+
+.progress-bar {
+    border-radius: 999px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--iit-secondary);
+    box-shadow: 0 0 0 0.2rem rgba(29, 95, 167, 0.16);
+}
+
+.card-header {
+    border-top-left-radius: 1rem !important;
+    border-top-right-radius: 1rem !important;
+}
+
 /* Responsive tweaks */
 @media (max-width: 991.98px) {
     .iit-content-wrapper {

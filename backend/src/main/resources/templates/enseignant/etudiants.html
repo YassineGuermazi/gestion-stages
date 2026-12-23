@@ -55,7 +55,7 @@
                         <span th:text="${stage.dateFin}">2026-06-30</span>
                     </td>
                     <td>
-                        <span class="badge text-bg-secondary" th:text="${stage.statut}">EN_COURS</span>
+                        <span th:replace="~{fragments/badges :: stageStatut(${stage.statut})}"></span>
                     </td>
                     <td>
                         <div class="d-flex align-items-center gap-2">
