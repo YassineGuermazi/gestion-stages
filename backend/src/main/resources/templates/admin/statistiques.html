@@ -82,7 +82,7 @@
                     <table th:unless="${#maps.isEmpty(stats.stagesParStatut)}" class="table table-hover mb-0">
                         <tbody>
                         <tr th:each="entry : ${stats.stagesParStatut}">
-                            <td><span class="badge text-bg-secondary" th:text="${entry.key}">STATUT</span></td>
+                            <td><span th:replace="~{fragments/badges :: stageStatut(${entry.key})}"></span></td>
                             <td class="text-end fw-bold" th:text="${entry.value}">0</td>
                         </tr>
                         </tbody>
