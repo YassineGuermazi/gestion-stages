@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .card { fill: #f8fafc; stroke: #334155; stroke-width: 1.6; rx: 6; }
+      .hdr { fill: #e0f2fe; stroke: #334155; stroke-width: 1.6; }
+      .cname { font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .member { font-size: 11px; fill: #1e293b; font-family: Consolas, monospace; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="920" height="480" fill="#ffffff"/>
+  <text x="460" y="34" class="title" text-anchor="middle">Diagramme de Classes — Couche REST / DTO / Mapper</text>
+
+  <!-- EtudiantApiController -->
+  <rect x="40" y="65" width="270" height="145" class="card"/>
+  <rect x="40" y="65" width="270" height="30" class="hdr"/>
+  <text x="175" y="85" class="cname">EtudiantApiController</text>
+  <text x="52" y="114" class="member">+findAll(keyword)</text>
+  <text x="52" y="132" class="member">+findById(id)</text>
+  <text x="52" y="150" class="member">+create(request)</text>
+  <text x="52" y="168" class="member">+update(id, request)</text>
+  <text x="52" y="186" class="member">+delete(id)</text>
+
+  <!-- StageApiController -->
+  <rect x="335" y="65" width="270" height="145" class="card"/>
+  <rect x="335" y="65" width="270" height="30" class="hdr"/>
+  <text x="470" y="85" class="cname">StageApiController</text>
+  <text x="347" y="114" class="member">+findAll(statut)</text>
+  <text x="347" y="132" class="member">+create(request)</text>
+  <text x="347" y="150" class="member">+affecterPatch(id, request)</text>
+  <text x="347" y="168" class="member">+affecterPut(id, request)</text>
+  <text x="347" y="186" class="member">+delete(id)</text>
+
+  <!-- AuthApiController -->
+  <rect x="630" y="65" width="250" height="120" class="card"/>
+  <rect x="630" y="65" width="250" height="30" class="hdr"/>
+  <text x="755" y="85" class="cname">AuthApiController</text>
+  <text x="642" y="118" class="member">+login(AuthRequest)</text>
+  <text x="642" y="138" class="member">+me(CustomUserDetails)</text>
+  <text x="642" y="158" class="member">-toUserInfo(user)</text>
+
+  <!-- EtudiantMapper -->
+  <rect x="40" y="275" width="270" height="110" class="card"/>
+  <rect x="40" y="275" width="270" height="30" class="hdr"/>
+  <text x="175" y="295" class="cname">EtudiantMapper</text>
+  <text x="52" y="328" class="member">+toDto(Etudiant)</text>
+  <text x="52" y="348" class="member">+toEntity(EtudiantRequestDTO)</text>
+
+  <!-- StageMapper -->
+  <rect x="335" y="275" width="270" height="110" class="card"/>
+  <rect x="335" y="275" width="270" height="30" class="hdr"/>
+  <text x="470" y="295" class="cname">StageMapper</text>
+  <text x="347" y="328" class="member">+toDto(Stage)</text>
+  <text x="347" y="348" class="member">+toStatistiquesDto(stats)</text>
+
+  <!-- ApiError -->
+  <rect x="630" y="255" width="250" height="165" class="card"/>
+  <rect x="630" y="255" width="250" height="30" class="hdr"/>
+  <text x="755" y="275" class="cname">ApiError (record)</text>
+  <text x="642" y="306" class="member">+Instant timestamp</text>
+  <text x="642" y="324" class="member">+int status</text>
+  <text x="642" y="342" class="member">+String error</text>
+  <text x="642" y="360" class="member">+String message</text>
+  <text x="642" y="378" class="member">+String path</text>
+  <text x="642" y="396" class="member">+Map fieldErrors</text>
+
+  <!-- Relations -->
+  <line x1="175" y1="210" x2="175" y2="273" class="edge"/>
+  <line x1="470" y1="210" x2="470" y2="273" class="edge"/>
+</svg>
