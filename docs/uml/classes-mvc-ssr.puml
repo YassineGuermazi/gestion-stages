@@ -1,0 +1,189 @@
+@startuml classes-mvc-ssr
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam roundcorner 8
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+
+skinparam package {
+    BorderColor #1D5FA7
+    BackgroundColor #F4F7FC
+    FontColor #0D3B66
+    FontStyle bold
+}
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #1D5FA7
+    ArrowColor #4B5563
+}
+
+package "tn.iit.stages.controller.mvc" {
+    class HomeMvcController {
+        + index(auth, model) : String
+    }
+
+    class AuthMvcController {
+        + login(auth) : String
+        + accessDenied(req, res, model) : String
+        + mesEtudiants(auth) : String
+        + monStage(auth) : String
+    }
+
+    class AdminEtudiantMvcController {
+        + list(q, model) : String
+        + showCreateForm(model) : String
+        + showEditForm(id, model) : String
+        + create(etudiant, br, model, ra) : String
+        + update(id, etudiant, br, model, ra) : String
+        + delete(id, ra) : String
+    }
+
+    class AdminEnseignantMvcController {
+        + list(q, model) : String
+        + showCreateForm(model) : String
+        + showEditForm(id, model) : String
+        + create(enseignant, br, model, ra) : String
+        + update(id, enseignant, br, model, ra) : String
+        + delete(id, ra) : String
+    }
+
+    class AdminEntrepriseMvcController {
+        + list(q, model) : String
+        + detail(id, model) : String
+        + showCreateForm(model) : String
+        + showEditForm(id, model) : String
+        + create(entreprise, br, model, ra) : String
+        + update(id, entreprise, br, model, ra) : String
+        + delete(id, ra) : String
+    }
+
+    class AdminStageMvcController {
+        + list(statut, model) : String
+        + showCreateForm(model) : String
+        + showEditForm(id, model) : String
+        + create(stage, br, ids, model, ra) : String
+        + update(id, stage, br, model, ra) : String
+        + affecterEnseignant(id, ensId, ra) : String
+        + changerStatut(id, statut, ra) : String
+        + delete(id, ra) : String
+    }
+
+    class AdminStatistiquesMvcController {
+        + dashboard(model) : String
+    }
+
+    class EnseignantMvcController {
+        + select(auth, model) : String
+        + etudiants(id, auth, model) : String
+        + stageDetail(id, stageId, auth, model) : String
+        + planifierReunion(...) : String
+        + updateReunion(...) : String
+        + cloturerReunion(...) : String
+        + ajouterObservation(...) : String
+        + ajouterEtape(...) : String
+        + validerOuRefuserEtape(...) : String
+    }
+
+    class EtudiantMvcController {
+        + select(auth, model) : String
+        + stage(id, auth, model) : String
+        + declarerAvancement(...) : String
+        + deposerLivrable(...) : String
+        + supprimerLivrable(...) : String
+    }
+
+    class MvcSecuritySupport <<Component>> {
+        + isAdmin(auth) : boolean
+        + extractEnseignantId(auth) : Long
+        + extractEtudiantId(auth) : Long
+        + assertEnseignantAccess(auth, id) : void
+        + assertEtudiantAccess(auth, id) : void
+    }
+
+    class MvcUserContextAdvice <<ControllerAdvice>> {
+        + enseignantId(auth) : Long
+        + etudiantId(auth) : Long
+    }
+
+    class FlashMessages <<Utility>> {
+        + {static} SUCCESS : String
+        + {static} ERROR : String
+        + {static} WARNING : String
+        + {static} INFO : String
+        + {static} addSuccess(ra, msg) : void
+        + {static} addError(ra, msg) : void
+        + {static} addWarning(ra, msg) : void
+        + {static} addInfo(ra, msg) : void
+    }
+}
+
+package "tn.iit.stages.exception" {
+    class GlobalMvcExceptionHandler <<ControllerAdvice>> {
+        + handleResourceNotFound(...) : String
+        + handleBadRequest(...) : String
+        + handleDuplicateResource(...) : String
+        + handleUnexpectedException(...) : String
+    }
+}
+
+package "tn.iit.stages.service (Interfaces uniquement)" {
+    interface EtudiantService
+    interface EnseignantService
+    interface EntrepriseService
+    interface StageService
+    interface StatistiquesService
+    interface ReunionSuiviService
+    interface ObservationService
+    interface EtapeProgressionService
+    interface LivrableService
+}
+
+package "templates (Thymeleaf SSR)" {
+    class "layout/base.html" as BaseLayout
+    class "fragments/*" as Fragments {
+        head.html
+        navbar.html
+        sidebar.html
+        alerts.html
+        badges.html
+        footer.html
+    }
+    class "auth/login.html" as LoginView
+    class "error/{400,403,404,500}.html" as ErrorViews
+}
+
+' Dépendances sécurité & conseils MVC
+AuthMvcController --> MvcSecuritySupport
+EnseignantMvcController --> MvcSecuritySupport
+EtudiantMvcController --> MvcSecuritySupport
+MvcUserContextAdvice --> MvcSecuritySupport
+
+' Dépendances vers la couche Service (jamais Repository)
+AdminEtudiantMvcController --> EtudiantService
+AdminEnseignantMvcController --> EnseignantService
+AdminEntrepriseMvcController --> EntrepriseService
+AdminEntrepriseMvcController --> StageService
+AdminStageMvcController --> StageService
+AdminStageMvcController --> EtudiantService
+AdminStageMvcController --> EnseignantService
+AdminStageMvcController --> EntrepriseService
+AdminStatistiquesMvcController --> StatistiquesService
+
+EnseignantMvcController --> EnseignantService
+EnseignantMvcController --> StageService
+EnseignantMvcController --> ReunionSuiviService
+EnseignantMvcController --> ObservationService
+EnseignantMvcController --> EtapeProgressionService
+
+EtudiantMvcController --> EtudiantService
+EtudiantMvcController --> StageService
+EtudiantMvcController --> EtapeProgressionService
+EtudiantMvcController --> LivrableService
+
+' Liens vers vues Thymeleaf
+BaseLayout *-- Fragments
+GlobalMvcExceptionHandler ..> ErrorViews : rend
+AuthMvcController ..> LoginView : rend
+
+@enduml
