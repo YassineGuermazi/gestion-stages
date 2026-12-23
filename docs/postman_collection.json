@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Gestion des Stages IIT - API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin@iit.ens.tn\",\"password\":\"Admin@2026\"}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+    },
+    {
+      "name": "Admin - List Etudiants",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/etudiants" }
+    },
+    {
+      "name": "Admin - List Enseignants",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/enseignants" }
+    },
+    {
+      "name": "Admin - List Entreprises",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/entreprises" }
+    },
+    {
+      "name": "Admin - List Stages",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/stages" }
+    },
+    {
+      "name": "Admin - Statistiques",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/statistiques" }
+    }
+  ]
+}
