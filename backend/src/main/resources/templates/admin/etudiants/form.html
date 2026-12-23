@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${isEdit} ? 'Modifier un étudiant' : 'Nouvel étudiant', 'admin-etudiants', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1" th:text="${isEdit} ? 'Modifier un étudiant' : 'Nouvel étudiant'">Nouvel étudiant</h1>
+            <p class="text-muted small mb-0">Renseignez les informations académiques de l'étudiant.</p>
+        </div>
+        <a th:href="@{/admin/etudiants}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <form method="post"
+                  th:object="${etudiant}"
+                  th:action="${isEdit} ? @{/admin/etudiants/{id}(id=${etudiant.id})} : @{/admin/etudiants}"
+                  novalidate>
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="matricule" class="form-label fw-medium">Matricule <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="matricule"
+                               class="form-control"
+                               th:field="*{matricule}"
+                               th:classappend="${#fields.hasErrors('matricule')} ? 'is-invalid'"
+                               placeholder="Ex : IIT-2026-001">
+                        <div class="invalid-feedback" th:errors="*{matricule}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="nom" class="form-label fw-medium">Nom <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="nom"
+                               class="form-control"
+                               th:field="*{nom}"
+                               th:classappend="${#fields.hasErrors('nom')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{nom}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="prenom" class="form-label fw-medium">Prénom <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="prenom"
+                               class="form-control"
+                               th:field="*{prenom}"
+                               th:classappend="${#fields.hasErrors('prenom')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{prenom}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="email" class="form-label fw-medium">Email <span class="text-danger">*</span></label>
+                        <input type="email"
+                               id="email"
+                               class="form-control"
+                               th:field="*{email}"
+                               th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                               placeholder="prenom.nom@iit.ens.tn">
+                        <div class="invalid-feedback" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <label for="filiere" class="form-label fw-medium">Filière <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="filiere"
+                               class="form-control"
+                               th:field="*{filiere}"
+                               th:classappend="${#fields.hasErrors('filiere')} ? 'is-invalid'"
+                               placeholder="Ex : Génie Logiciel">
+                        <div class="invalid-feedback" th:errors="*{filiere}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <label for="niveau" class="form-label fw-medium">Niveau <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="niveau"
+                               class="form-control"
+                               th:field="*{niveau}"
+                               th:classappend="${#fields.hasErrors('niveau')} ? 'is-invalid'"
+                               placeholder="Ex : 3ème année">
+                        <div class="invalid-feedback" th:errors="*{niveau}"></div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/admin/etudiants}" class="btn btn-outline-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>
+                        <span th:text="${isEdit} ? 'Enregistrer les modifications' : 'Créer un étudiant'">Enregistrer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
