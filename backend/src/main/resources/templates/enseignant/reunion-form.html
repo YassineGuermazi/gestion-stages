@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${isEdit} ? 'Modifier une réunion' : 'Planifier une réunion', 'enseignant-etudiants', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <a th:href="@{/enseignant/{id}/stages/{stageId}(id=${enseignant.id},stageId=${stage.id})}"
+               class="text-decoration-none small text-muted d-inline-block mb-1">
+                <i class="bi bi-arrow-left me-1"></i>Retour au suivi du stage
+            </a>
+            <h1 class="h3 fw-bold mb-1" th:text="${isEdit} ? 'Modifier une réunion' : 'Planifier une réunion'">
+                Planifier une réunion
+            </h1>
+            <p class="text-muted small mb-0">
+                Stage : <strong th:text="${stage.titre}">Titre</strong> —
+                Étudiant : <span th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}">Étudiant</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <form method="post"
+                  th:object="${reunion}"
+                  th:action="${isEdit} ? @{/enseignant/{id}/stages/{stageId}/reunions/{rid}(id=${enseignant.id},stageId=${stage.id},rid=${reunion.id})} : @{/enseignant/{id}/stages/{stageId}/reunions(id=${enseignant.id},stageId=${stage.id})}"
+                  novalidate>
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label for="dateHeure" class="form-label fw-medium">Date et heure <span class="text-danger">*</span></label>
+                        <input type="datetime-local"
+                               id="dateHeure"
+                               class="form-control"
+                               th:field="*{dateHeure}"
+                               th:classappend="${#fields.hasErrors('dateHeure')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{dateHeure}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-5">
+                        <label for="lieuOuLien" class="form-label fw-medium">Lieu ou lien visioconférence <span class="text-danger">*</span></label>
+                        <input type="text"
+                               id="lieuOuLien"
+                               class="form-control"
+                               th:field="*{lieuOuLien}"
+                               th:classappend="${#fields.hasErrors('lieuOuLien')} ? 'is-invalid'"
+                               placeholder="Salle B12 ou https://meet.google.com/...">
+                        <div class="invalid-feedback" th:errors="*{lieuOuLien}"></div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <label for="statut" class="form-label fw-medium">Statut <span class="text-danger">*</span></label>
+                        <select id="statut" class="form-select" th:field="*{statut}">
+                            <option th:each="s : ${statutsReunion}" th:value="${s}" th:text="${s}">PLANIFIEE</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="ordreDuJour" class="form-label fw-medium">Ordre du jour <span class="text-danger">*</span></label>
+                        <textarea id="ordreDuJour"
+                                  rows="3"
+                                  class="form-control"
+                                  th:field="*{ordreDuJour}"
+                                  th:classappend="${#fields.hasErrors('ordreDuJour')} ? 'is-invalid'"
+                                  placeholder="Points à aborder pendant la réunion..."></textarea>
+                        <div class="invalid-feedback" th:errors="*{ordreDuJour}"></div>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="compteRendu" class="form-label fw-medium">Compte-rendu (optionnel)</label>
+                        <textarea id="compteRendu"
+                                  rows="4"
+                                  class="form-control"
+                                  th:field="*{compteRendu}"
+                                  placeholder="Résumé des décisions et prochaines étapes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a th:href="@{/enseignant/{id}/stages/{stageId}(id=${enseignant.id},stageId=${stage.id})}"
+                       class="btn btn-outline-secondary">Annuler</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>
+                        <span th:text="${isEdit} ? 'Enregistrer les modifications' : 'Planifier la réunion'">Enregistrer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

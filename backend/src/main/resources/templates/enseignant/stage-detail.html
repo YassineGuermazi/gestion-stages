@@ -92,6 +92,7 @@
                     <th>Statut</th>
                     <th>Échéance</th>
                     <th>Validation</th>
+                    <th style="min-width: 260px;">Actions</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -122,19 +123,72 @@
                         <span th:if="${etape.dateValidation == null and (etape.commentaireValidation == null or etape.commentaireValidation.isBlank())}"
                               class="text-muted">—</span>
                     </td>
+                    <td>
+                        <form method="post"
+                              th:action="@{/enseignant/{id}/stages/{stageId}/etapes/{etapeId}/valider(id=${enseignant.id},stageId=${stage.id},etapeId=${etape.id})}"
+                              class="d-flex flex-column gap-1">
+                            <input type="text"
+                                   name="commentaire"
+                                   class="form-control form-control-sm"
+                                   placeholder="Commentaire de validation...">
+                            <div class="d-flex gap-1">
+                                <button type="submit" name="validee" value="true" class="btn btn-sm btn-success flex-fill">
+                                    <i class="bi bi-check2-circle me-1"></i>Valider
+                                </button>
+                                <button type="submit" name="validee" value="false" class="btn btn-sm btn-warning flex-fill">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>À corriger
+                                </button>
+                            </div>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>
+        </div>
+        <!-- Ajouter une étape -->
+        <div class="card-footer bg-light border-top p-3">
+            <form method="post"
+                  th:action="@{/enseignant/{id}/stages/{stageId}/etapes(id=${enseignant.id},stageId=${stage.id})}"
+                  class="row g-2 align-items-end">
+                <div class="col-4 col-md-1">
+                    <label for="etapeOrdre" class="form-label small fw-medium mb-1">Ordre</label>
+                    <input type="number" id="etapeOrdre" name="ordre" min="1" class="form-control form-control-sm"
+                           th:value="${nextOrdre}" required>
+                </div>
+                <div class="col-8 col-md-4">
+                    <label for="etapeTitre" class="form-label small fw-medium mb-1">Nouvelle étape</label>
+                    <input type="text" id="etapeTitre" name="titre" class="form-control form-control-sm"
+                           placeholder="Ex : Soutenance blanche" required>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label for="etapeEcheance" class="form-label small fw-medium mb-1">Échéance</label>
+                    <input type="date" id="etapeEcheance" name="dateEcheance" class="form-control form-control-sm">
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="etapeDesc" class="form-label small fw-medium mb-1">Description</label>
+                    <input type="text" id="etapeDesc" name="description" class="form-control form-control-sm"
+                           placeholder="Objectif (optionnel)">
+                </div>
+                <div class="col-12 col-md-2 d-grid">
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i>Ajouter
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
     <!-- 2. Réunions de suivi -->
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-        <div class="card-header bg-white border-bottom py-3">
+        <div class="card-header bg-white border-bottom py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 class="h6 fw-bold mb-0">
                 <i class="bi bi-calendar-event me-2 text-info"></i>Réunions de suivi
                 <span class="badge bg-info-subtle text-info-emphasis ms-2" th:text="${#lists.size(reunions)}">0</span>
             </h2>
+            <a th:href="@{/enseignant/{id}/stages/{stageId}/reunions/new(id=${enseignant.id},stageId=${stage.id})}"
+               class="btn btn-sm btn-info text-dark fw-medium">
+                <i class="bi bi-plus-lg me-1"></i>Planifier une réunion
+            </a>
         </div>
         <div th:if="${#lists.isEmpty(reunions)}" class="p-4 text-center text-muted small">
             Aucune réunion planifiée pour ce stage.
@@ -147,12 +201,42 @@
                         <span th:text="${#temporals.format(reunion.dateHeure, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</span>
                         <span class="text-muted fw-normal ms-2" th:text="${reunion.lieuOuLien}">Salle / Lien</span>
                     </div>
-                    <span class="badge text-bg-light border" th:text="${reunion.statut}">PLANIFIEE</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge text-bg-light border" th:text="${reunion.statut}">PLANIFIEE</span>
+                        <a th:href="@{/enseignant/{id}/stages/{stageId}/reunions/{rid}/edit(id=${enseignant.id},stageId=${stage.id},rid=${reunion.id})}"
+                           class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                    </div>
                 </div>
                 <div class="small mb-1"><strong>Ordre du jour :</strong> <span th:text="${reunion.ordreDuJour}">Ordre</span></div>
-                <div class="small text-muted" th:if="${reunion.compteRendu}">
+                <div class="small text-muted mb-2" th:if="${reunion.compteRendu}">
                     <strong>Compte-rendu :</strong> <span th:text="${reunion.compteRendu}">CR</span>
                 </div>
+                <form method="post"
+                      th:action="@{/enseignant/{id}/stages/{stageId}/reunions/{rid}/cloturer(id=${enseignant.id},stageId=${stage.id},rid=${reunion.id})}"
+                      class="row g-2 align-items-center mt-1">
+                    <div class="col-12 col-md-3">
+                        <select name="statut" class="form-select form-select-sm">
+                            <option th:each="s : ${statutsReunion}"
+                                    th:value="${s}"
+                                    th:text="${s}"
+                                    th:selected="${s == reunion.statut}">REALISEE</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-7">
+                        <input type="text"
+                               name="compteRendu"
+                               class="form-control form-control-sm"
+                               th:value="${reunion.compteRendu}"
+                               placeholder="Saisir le compte-rendu de la réunion...">
+                    </div>
+                    <div class="col-12 col-md-2 d-grid">
+                        <button type="submit" class="btn btn-sm btn-outline-success">
+                            <i class="bi bi-check2 me-1"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -219,6 +303,28 @@
                 </div>
                 <p class="mb-0 small" th:text="${obs.contenu}">Contenu de l'observation</p>
             </div>
+        </div>
+        <div class="card-footer bg-light border-top p-3">
+            <form method="post"
+                  th:action="@{/enseignant/{id}/stages/{stageId}/observations(id=${enseignant.id},stageId=${stage.id})}"
+                  class="row g-2 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label for="obsType" class="form-label small fw-medium mb-1">Type</label>
+                    <select id="obsType" name="type" class="form-select form-select-sm">
+                        <option th:each="t : ${typesObservation}" th:value="${t}" th:text="${t}">OBSERVATION</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-7">
+                    <label for="obsContenu" class="form-label small fw-medium mb-1">Observation ou recommandation</label>
+                    <input type="text" id="obsContenu" name="contenu" class="form-control form-control-sm"
+                           placeholder="Saisir votre remarque pédagogique..." required>
+                </div>
+                <div class="col-12 col-md-2 d-grid">
+                    <button type="submit" class="btn btn-sm btn-warning fw-medium">
+                        <i class="bi bi-send me-1"></i>Ajouter
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
