@@ -142,6 +142,7 @@
                         <th>Statut</th>
                         <th>Échéance</th>
                         <th>Retour encadrant</th>
+                        <th style="min-width: 280px;">Déclarer l'avancement</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -168,6 +169,46 @@
                         <td class="small text-muted text-nowrap" th:text="${etape.dateEcheance != null ? etape.dateEcheance : '—'}">—</td>
                         <td class="small text-muted"
                             th:text="${etape.commentaireValidation != null and !etape.commentaireValidation.isBlank() ? etape.commentaireValidation : '—'}">—</td>
+                        <td>
+                            <div th:if="${etape.statut.name() == 'VALIDEE'}">
+                                <span class="badge bg-success-subtle text-success px-2 py-2">
+                                    <i class="bi bi-lock-fill me-1"></i>Validée
+                                    <span th:if="${etape.dateValidation != null}"
+                                          th:text="' le ' + ${etape.dateValidation}"></span>
+                                </span>
+                            </div>
+                            <form th:if="${etape.statut.name() != 'VALIDEE'}"
+                                  method="post"
+                                  th:action="@{/etudiant/{id}/etapes/{etapeId}/avancement(id=${etudiant.id},etapeId=${etape.id})}"
+                                  class="d-flex flex-column gap-1">
+                                <div class="d-flex gap-1">
+                                    <input type="number"
+                                           name="pourcentageAvancement"
+                                           min="0"
+                                           max="100"
+                                           th:value="${etape.pourcentageAvancement}"
+                                           class="form-control form-control-sm"
+                                           style="max-width: 85px;"
+                                           title="Pourcentage (0–100)"
+                                           required>
+                                    <input type="text"
+                                           name="description"
+                                           th:value="${etape.description}"
+                                           class="form-control form-control-sm"
+                                           placeholder="Avancement réalisé...">
+                                </div>
+                                <div class="d-flex gap-1">
+                                    <button type="submit" name="soumettre" value="false"
+                                            class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="bi bi-save me-1"></i>Enregistrer
+                                    </button>
+                                    <button type="submit" name="soumettre" value="true"
+                                            class="btn btn-sm btn-success flex-fill">
+                                        <i class="bi bi-send me-1"></i>Soumettre
+                                    </button>
+                                </div>
+                            </form>
+                        </td>
                     </tr>
                     </tbody>
                 </table>
@@ -222,6 +263,7 @@
                         <th>Type</th>
                         <th>Lien / Référence</th>
                         <th>Date de dépôt</th>
+                        <th class="text-end">Action</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -237,9 +279,52 @@
                         </td>
                         <td class="small text-muted text-nowrap"
                             th:text="${#temporals.format(livrable.dateDepot, 'dd/MM/yyyy HH:mm')}">Date</td>
+                        <td class="text-end text-nowrap">
+                            <form method="post"
+                                  th:action="@{/etudiant/{id}/stages/{stageId}/livrables/{livrableId}/delete(id=${etudiant.id},stageId=${stage.id},livrableId=${livrable.id})}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Confirmer la suppression de ce livrable ?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                     </tbody>
                 </table>
+            </div>
+            <!-- Formulaire de dépôt de livrable -->
+            <div class="card-footer bg-light border-top p-3">
+                <form method="post"
+                      th:action="@{/etudiant/{id}/stages/{stageId}/livrables(id=${etudiant.id},stageId=${stage.id})}"
+                      class="row g-2 align-items-end">
+                    <div class="col-12 col-md-3">
+                        <label for="livTitre" class="form-label small fw-medium mb-1">Titre du livrable <span class="text-danger">*</span></label>
+                        <input type="text" id="livTitre" name="titre" class="form-control form-control-sm"
+                               placeholder="Ex : Rapport intermédiaire" required>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label for="livType" class="form-label small fw-medium mb-1">Type</label>
+                        <select id="livType" name="type" class="form-select form-select-sm">
+                            <option th:each="t : ${typesLivrable}" th:value="${t}" th:text="${t}">RAPPORT</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label for="livUrl" class="form-label small fw-medium mb-1">URL / Référence <span class="text-danger">*</span></label>
+                        <input type="text" id="livUrl" name="urlOuReference" class="form-control form-control-sm"
+                               placeholder="https://github.com/..." required>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label for="livDesc" class="form-label small fw-medium mb-1">Description</label>
+                        <input type="text" id="livDesc" name="description" class="form-control form-control-sm"
+                               placeholder="Optionnel">
+                    </div>
+                    <div class="col-12 col-md-2 d-grid">
+                        <button type="submit" class="btn btn-sm btn-success">
+                            <i class="bi bi-upload me-1"></i>Déposer
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
 
