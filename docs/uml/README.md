@@ -3,7 +3,7 @@
 > **Rappel obligatoire du sujet (page 4)** : Chaque diagramme UML inclus dans le rapport doit être accompagné d'un commentaire expliquant **ce qu'il représente** et **pourquoi cette conception a été retenue**.
 
 ## Checklist des diagrammes à déposer ici (`.puml` / `.drawio` + export `.png`/`.svg`)
-- [ ] Diagramme de cas d'utilisation (3 acteurs) — **Mahdi Zouari** (`#6`)
+- [x] Diagramme de cas d'utilisation (3 acteurs) — **Mahdi Zouari** (`#6`) → [usecase.puml](usecase.puml) / [UseCase.svg](UseCase.svg)
 - [ ] Diagramme de paquetages — **Youssef Trabelsi** (`#9`)
 - [ ] Diagramme de classes : couche Persistance & Métier — **Yassine Guermazi** (`#33`)
 - [ ] Diagramme de classes : couche API REST & DTO — **Youssef Trabelsi** (`#35`)
