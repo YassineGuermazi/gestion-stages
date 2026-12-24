@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.8; rx: 8; }
+      .box-accent { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.8; rx: 8; }
+      .box-sec { fill: #fef3c7; stroke: #d97706; stroke-width: 1.8; rx: 8; }
+      .box-db { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.8; rx: 14; }
+      .label { font-size: 13px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .sub { font-size: 11px; fill: #475569; text-anchor: middle; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .edge-label { font-size: 11px; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="920" height="560" fill="#ffffff"/>
+  <text x="460" y="34" class="title" text-anchor="middle">Diagramme de paquetages UML — tn.iit.stages</text>
+
+  <!-- Frontend Row -->
+  <rect x="70" y="65" width="260" height="58" class="box-accent"/>
+  <text x="200" y="92" class="label">frontend-csr</text>
+  <text x="200" y="110" class="sub">Angular 19 (CSR)</text>
+
+  <rect x="590" y="65" width="260" height="58" class="box-accent"/>
+  <text x="720" y="92" class="label">templates</text>
+  <text x="720" y="110" class="sub">Thymeleaf (SSR)</text>
+
+  <!-- Controllers Row -->
+  <rect x="70" y="175" width="260" height="58" class="box"/>
+  <text x="200" y="202" class="label">controller.api</text>
+  <text x="200" y="220" class="sub">@RestController (/api/**)</text>
+
+  <rect x="590" y="175" width="260" height="58" class="box"/>
+  <text x="720" y="202" class="label">controller.mvc</text>
+  <text x="720" y="220" class="sub">@Controller (SSR)</text>
+
+  <!-- Support Row -->
+  <rect x="30" y="285" width="180" height="56" class="box"/>
+  <text x="120" y="311" class="label">dto / mapper</text>
+  <text x="120" y="328" class="sub">Request/Response DTO</text>
+
+  <rect x="230" y="285" width="210" height="56" class="box-sec"/>
+  <text x="335" y="311" class="label">security.jwt</text>
+  <text x="335" y="328" class="sub">JwtService / Filter</text>
+
+  <rect x="460" y="285" width="200" height="56" class="box"/>
+  <text x="560" y="311" class="label">service / service.impl</text>
+  <text x="560" y="328" class="sub">Logique métier</text>
+
+  <rect x="680" y="285" width="210" height="56" class="box"/>
+  <text x="785" y="311" class="label">exception</text>
+  <text x="785" y="328" class="sub">REST &amp; MVC Handlers</text>
+
+  <!-- Persistence Row -->
+  <rect x="190" y="395" width="230" height="56" class="box-sec"/>
+  <text x="305" y="421" class="label">security</text>
+  <text x="305" y="438" class="sub">RBAC / BCrypt / UserDetails</text>
+
+  <rect x="460" y="395" width="220" height="56" class="box"/>
+  <text x="570" y="421" class="label">repository</text>
+  <text x="570" y="438" class="sub">Spring Data JPA</text>
+
+  <rect x="700" y="395" width="180" height="56" class="box"/>
+  <text x="790" y="421" class="label">entity / enums</text>
+  <text x="790" y="438" class="sub">Modèle JPA</text>
+
+  <!-- DB -->
+  <rect x="460" y="485" width="220" height="50" class="box-db"/>
+  <text x="570" y="515" class="label">MySQL 8 / H2 (tests)</text>
+
+  <!-- Edges -->
+  <line x1="200" y1="123" x2="200" y2="173" class="edge"/>
+  <text x="275" y="152" class="edge-label">HTTP/JSON + JWT</text>
+  <line x1="720" y1="123" x2="720" y2="173" class="edge"/>
+  <text x="770" y="152" class="edge-label">HTML + CSRF</text>
+
+  <line x1="160" y1="233" x2="120" y2="283" class="edge"/>
+  <line x1="230" y1="233" x2="320" y2="283" class="edge"/>
+  <line x1="280" y1="233" x2="520" y2="283" class="edge"/>
+  <line x1="680" y1="233" x2="585" y2="283" class="edge"/>
+  <line x1="740" y1="233" x2="780" y2="283" class="edge"/>
+
+  <line x1="330" y1="341" x2="310" y2="393" class="edge"/>
+  <line x1="560" y1="341" x2="570" y2="393" class="edge"/>
+  <line x1="680" y1="423" x2="698" y2="423" class="edge"/>
+  <line x1="570" y1="451" x2="570" y2="483" class="edge"/>
+</svg>
