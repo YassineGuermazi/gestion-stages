@@ -38,6 +38,56 @@ services:
     networks:
       - stages-network
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gestion-stages-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-gestion_stages}
+      MYSQL_DOCKER_USER: ${MYSQL_DOCKER_USER:-stages_user}
+      MYSQL_DOCKER_PASSWORD: ${MYSQL_DOCKER_PASSWORD:-stages_pass}
+      APP_SEED_ENABLED: ${APP_SEED_ENABLED:-true}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-GestionStagesIIT2026SuperSecretKeyForJwtHmacSha256Signing!}
+      APP_JWT_EXPIRATION_MS: ${APP_JWT_EXPIRATION_MS:-86400000}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:4200,http://localhost,http://localhost:80,http://127.0.0.1:4200}
+      TZ: Africa/Tunis
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - stages-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 45s
+
+  frontend:
+    build:
+      context: ./frontend-csr
+      dockerfile: Dockerfile
+    container_name: gestion-stages-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - stages-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/nginx-health | grep -q ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
 volumes:
   mysql_data:
     name: gestion-stages-mysql-data
