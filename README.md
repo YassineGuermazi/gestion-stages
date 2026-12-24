@@ -73,6 +73,52 @@ gh auth login
 
 ---
 
+## Déploiement Docker (recommandé — une seule commande)
+
+Prérequis : **Docker Desktop** (ou Docker Engine + Docker Compose v2).
+
+```bash
+# Optionnel : copier .env.example en .env pour personnaliser les mots de passe / JWT_SECRET
+cp .env.example .env
+
+# Construire et démarrer toute la pile (MySQL + phpMyAdmin + Spring Boot SSR/API + Angular/Nginx)
+docker compose up --build -d
+
+# Vérifier que tous les conteneurs sont healthy
+docker compose ps
+```
+
+### URLs d'accès (pile Docker)
+
+| Service | URL | Notes |
+| :--- | :--- | :--- |
+| **Interface SSR (Thymeleaf)** | `http://localhost:8080` | Login sur `/login`, CSRF actif |
+| **Interface CSR (Angular 19 + Nginx)** | `http://localhost:4200` | Reverse-proxy `/api/` → `backend:8080/api/` |
+| **API REST** | `http://localhost:8080/api` | Authentification JWT Bearer |
+| **Swagger / OpenAPI** | `http://localhost:8080/swagger-ui.html` | Bouton `Authorize` (Bearer JWT) |
+| **Actuator Health** | `http://localhost:8080/actuator/health` | Healthcheck Docker |
+| **phpMyAdmin (Docker)** | `http://localhost:8082` | Serveur `mysql`, port hôte MySQL `3307` |
+
+```bash
+# Consulter les logs backend
+docker compose logs -f backend
+
+# Arrêter la pile (conserve le volume MySQL)
+docker compose down
+
+# Arrêter et réinitialiser complètement la base
+docker compose down -v
+```
+
+### Développement local sans conteneuriser le backend (XAMPP / phpMyAdmin)
+
+1. Démarrer **MySQL** dans XAMPP (`localhost:3306`, `root` / mot de passe vide — base `gestion_stages` créée automatiquement).
+2. Backend : `mvn -f backend/pom.xml spring-boot:run` (profil `dev` par défaut).
+3. Frontend CSR : `cd frontend-csr && npm install && npm start` (`http://localhost:4200`).
+4. Tests automatisés backend : `mvn -f backend/pom.xml test` (H2 `MODE=MySQL`, aucune base externe requise).
+
+---
+
 ## Livrables attendus (IIT)
 
 1. **Code source** sur GitHub (historique propre, branches, PR, reviews).
