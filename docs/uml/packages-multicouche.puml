@@ -1,0 +1,73 @@
+@startuml packages-multicouche
+title Gestion des Stages (IIT) — Diagramme de Paquetages Multi-Couches
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+skinparam packageStyle folder
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam ArrowColor #111111
+
+package "Couche Présentation (Hybride SSR + CSR)" as P_PRES {
+  package "frontend-csr (Angular 19 SPA)" as PKG_ANGULAR {
+    [core/{guards,interceptors,services}]
+    [features/{auth,admin,enseignant,etudiant}]
+  }
+  package "templates/ & static/" as PKG_THYMELEAF {
+    [Vues Thymeleaf SSR + Bootstrap 5]
+  }
+  package "tn.iit.stages.controller.mvc" as PKG_MVC {
+    [Home, Auth, Admin*, Enseignant, Etudiant]
+  }
+  package "tn.iit.stages.controller.api" as PKG_API {
+    [Auth, Admin*, EnseignantSuivi, EtudiantSuivi, Stage, Stats]
+  }
+}
+
+package "Couche Contrat & Mapping (REST)" as P_DTO {
+  package "tn.iit.stages.dto" as PKG_DTO
+  package "tn.iit.stages.mapper" as PKG_MAPPER
+}
+
+package "Couche Métier (Business Logic)" as P_BIZ {
+  package "tn.iit.stages.service" as PKG_SVC
+  package "tn.iit.stages.service.impl" as PKG_SVC_IMPL
+}
+
+package "Couche Persistance (Data Access)" as P_DATA {
+  package "tn.iit.stages.repository" as PKG_REPO
+  package "tn.iit.stages.entity & entity.enums" as PKG_ENTITY
+}
+
+package "Couches Transverses" as P_CROSS {
+  package "tn.iit.stages.security & security.jwt" as PKG_SEC
+  package "tn.iit.stages.config" as PKG_CFG
+  package "tn.iit.stages.exception" as PKG_EXC
+}
+
+PKG_ANGULAR ..> PKG_API : <<use>> HTTP/JSON
+PKG_THYMELEAF ..> PKG_MVC : <<use>> SSR HTML
+PKG_API ..> PKG_DTO : <<use>>
+PKG_API ..> PKG_MAPPER : <<use>>
+PKG_MAPPER ..> PKG_ENTITY : <<use>>
+PKG_MVC ..> PKG_SVC : <<use>>
+PKG_API ..> PKG_SVC : <<use>>
+PKG_SVC_IMPL ..|> PKG_SVC
+PKG_SVC_IMPL ..> PKG_REPO : <<use>>
+PKG_REPO ..> PKG_ENTITY : <<use>>
+
+P_PRES ..> PKG_SEC : <<use>>
+P_PRES ..> PKG_EXC : <<use>>
+P_BIZ ..> PKG_EXC : <<use>>
+PKG_CFG ..> PKG_SEC : <<use>>
+PKG_CFG ..> PKG_REPO : <<use>>
+
+note bottom of P_CROSS
+  Règle d'architecture stricte :
+  Contrôleurs (MVC & REST) -> *Service uniquement
+  (jamais *Repository directement).
+  API REST -> DTOs uniquement (jamais d'entités JPA brutes).
+end note
+
+@enduml

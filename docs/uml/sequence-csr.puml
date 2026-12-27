@@ -1,0 +1,69 @@
+@startuml sequence-csr
+title Gestion des Stages (IIT) — Diagramme de Séquence CSR (Angular 19, API REST & JWT)
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam ArrowColor #111111
+autonumber
+
+actor "Angular 19 SPA\n(Enseignant)" as SPA
+participant "JwtInterceptor\n(Frontend)" as Interceptor
+participant "SecurityFilterChain\n@Order(1) API" as SecFilter
+participant "AuthApiController\n/ JwtService" as AuthCtrl
+participant "EnseignantSuivi\nApiController" as ApiCtrl
+participant "EtapeProgression\nService" as Service
+participant "SuiviMapper" as Mapper
+database "MySQL 8.4\n(JPA)" as DB
+
+group 1. Authentification Stateless (JWT)
+  SPA -> SecFilter : POST /api/auth/login (AuthRequest: email, motDePasse)
+  activate SecFilter
+  SecFilter -> AuthCtrl : permitAll (Stateless, sans CSRF)
+  activate AuthCtrl
+  AuthCtrl -> DB : SELECT utilisateur + vérification BCrypt
+  DB --> AuthCtrl : Utilisateur authentifié
+  AuthCtrl -> AuthCtrl : JwtService.generateToken(user)
+  AuthCtrl --> SecFilter : 200 OK (AuthResponse: token JWT)
+  deactivate AuthCtrl
+  SecFilter --> SPA : JSON { token, type: "Bearer", role }
+  deactivate SecFilter
+  SPA -> SPA : Stocke le JWT côté client
+end
+
+group 2. Validation d'une étape via API REST (Bearer JWT)
+  SPA -> Interceptor : PATCH /api/etapes/{etapeId}/valider\n(ValidationEtapeRequestDTO)
+  activate Interceptor
+  Interceptor -> SecFilter : Ajoute Header Authorization: Bearer <JWT>
+  activate SecFilter
+
+  alt JWT absent, expiré ou rôle insuffisant
+    SecFilter --> Interceptor : 401 Unauthorized / 403 Forbidden (ApiError JSON)
+    Interceptor --> SPA : Erreur JSON affichée dans l'UI
+  else JWT HMAC-SHA256 valide et ROLE_ENSEIGNANT
+    SecFilter -> ApiCtrl : Délègue la requête PATCH
+    activate ApiCtrl
+    ApiCtrl -> Service : validerOuRefuser(etapeId, validee, ensId, comm)
+    activate Service
+    Service -> DB : UPDATE etapes_progression (VALIDEE) & stages
+    DB --> Service : EtapeProgression sauvegardée
+    Service --> ApiCtrl : EtapeProgression
+    deactivate Service
+
+    ApiCtrl -> Mapper : toDto(etape)
+    activate Mapper
+    Mapper --> ApiCtrl : EtapeResponseDTO
+    deactivate Mapper
+
+    ApiCtrl --> SecFilter : 200 OK (EtapeResponseDTO JSON)
+    deactivate ApiCtrl
+    SecFilter --> Interceptor : Réponse HTTP JSON
+    Interceptor --> SPA : EtapeResponseDTO
+    SPA -> SPA : Mise à jour réactive du DOM Angular
+  end
+  deactivate SecFilter
+  deactivate Interceptor
+end
+
+@enduml

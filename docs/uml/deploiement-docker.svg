@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="940" viewBox="0 0 1560 940" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="9" orient="auto">
+      <path d="M1,1 L11,5 L1,9" fill="none" stroke="#111111" stroke-width="1.3"/>
+    </marker>
+    <marker id="dot-end" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <circle cx="5" cy="5" r="3" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1560" height="940" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="780" y="42" text-anchor="middle" font-size="21" font-weight="700" fill="#111111">Gestion des Stages (IIT) — Diagramme de Déploiement Docker Compose</text>
+  <line x1="60" y1="56" x2="1500" y2="56" stroke="#111111" stroke-width="1.0" stroke-opacity="0.25"/>
+
+  <!-- ==================== LEFT NODE : POSTE CLIENT (3D CUBOID) ==================== -->
+  <!-- 3D Top & Right bevel -->
+  <polygon points="56,330 72,314 316,314 300,330" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="300,330 316,314 316,544 300,560" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <!-- Front face -->
+  <rect x="56" y="330" width="244" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text x="178" y="358" text-anchor="middle" font-size="11.5" fill="#111111">«device»</text>
+  <text x="178" y="378" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">Poste Client</text>
+  <line x1="56" y1="392" x2="300" y2="392" stroke="#111111" stroke-width="1.1"/>
+
+  <!-- Nested Execution Environment: Browser -->
+  <rect x="78" y="418" width="200" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+  <polygon points="78,418 88,408 288,408 278,418" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <polygon points="278,418 288,408 288,522 278,532" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="178" y="444" text-anchor="middle" font-size="10.5" fill="#111111">«executionEnvironment»</text>
+  <text x="178" y="464" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Navigateur Web</text>
+  <text x="178" y="489" text-anchor="middle" font-size="10.5" fill="#444444">Chrome / Firefox / Edge</text>
+  <text x="178" y="508" text-anchor="middle" font-size="10.5" fill="#444444">Session SSR · JWT SPA</text>
+
+  <!-- ==================== RIGHT ENCLOSING NODE : DOCKER HOST ==================== -->
+  <polygon points="444,104 466,82 1504,82 1482,104" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+  <polygon points="1482,104 1504,82 1504,852 1482,874" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+  <rect x="444" y="104" width="1038" height="770" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+  <text x="963" y="130" text-anchor="middle" font-size="11.5" fill="#111111">«executionEnvironment»</text>
+  <text x="963" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#111111">Hôte Docker (Docker Engine — docker-compose.yml)</text>
+  <line x1="444" y1="164" x2="1482" y2="164" stroke="#111111" stroke-width="1.1"/>
+
+  <!-- Network dashed boundary -->
+  <rect x="478" y="190" width="972" height="516" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" stroke-dasharray="9,5"/>
+  <rect x="498" y="179" width="388" height="22" fill="#FFFFFF"/>
+  <text x="506" y="195" font-size="11.5" font-weight="700" fill="#111111">«network» stages-network (gestion-stages-network, bridge)</text>
+
+  <!-- ===== CONTAINER 1 : FRONTEND (top-left) ===== -->
+  <polygon points="512,240 526,226 930,226 916,240" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="916,240 930,226 930,418 916,432" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <rect x="512" y="240" width="404" height="192" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="714" y="262" text-anchor="middle" font-size="10.5" fill="#111111">«container»</text>
+  <text x="714" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">gestion-stages-frontend</text>
+  <text x="714" y="297" text-anchor="middle" font-size="10.5" fill="#444444">Nginx Alpine · Port 4200:80 · depends_on: backend (healthy)</text>
+  <line x1="512" y1="308" x2="916" y2="308" stroke="#111111" stroke-width="1.0"/>
+  <!-- Artifacts -->
+  <rect x="536" y="324" width="356" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="714" y="341" text-anchor="middle" font-size="10" fill="#111111">«artifact»</text>
+  <text x="714" y="356" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">Angular 19 SPA (/usr/share/nginx/html)</text>
+  <rect x="536" y="376" width="356" height="40" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="714" y="393" text-anchor="middle" font-size="10" fill="#111111">«artifact»</text>
+  <text x="714" y="408" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">nginx.conf (reverse-proxy /api/ &amp; /swagger-ui/)</text>
+
+  <!-- ===== CONTAINER 2 : BACKEND (top-right) ===== -->
+  <polygon points="1010,240 1024,226 1428,226 1414,240" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="1414,240 1428,226 1428,418 1414,432" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <rect x="1010" y="240" width="404" height="192" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="1212" y="262" text-anchor="middle" font-size="10.5" fill="#111111">«container»</text>
+  <text x="1212" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">gestion-stages-backend</text>
+  <text x="1212" y="297" text-anchor="middle" font-size="10.5" fill="#444444">Eclipse Temurin JRE 21 · Port 8080:8080 · profil docker</text>
+  <line x1="1010" y1="308" x2="1414" y2="308" stroke="#111111" stroke-width="1.0"/>
+  <rect x="1034" y="324" width="356" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="1212" y="341" text-anchor="middle" font-size="10" fill="#111111">«artifact»</text>
+  <text x="1212" y="357" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">gestion-stages.jar (Spring Boot 3.4)</text>
+  <text x="1212" y="373" text-anchor="middle" font-size="10" fill="#444444">SSR Thymeleaf · API REST · Spring Security 6</text>
+  <text x="1212" y="405" text-anchor="middle" font-size="10.5" fill="#444444">Healthcheck : /actuator/health · depends_on: mysql (healthy)</text>
+
+  <!-- ===== CONTAINER 3 : PHPMYADMIN (bottom-left) ===== -->
+  <polygon points="512,516 526,502 930,502 916,516" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="916,516 930,502 930,664 916,678" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <rect x="512" y="516" width="404" height="162" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="714" y="538" text-anchor="middle" font-size="10.5" fill="#111111">«container»</text>
+  <text x="714" y="556" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">gestion-stages-phpmyadmin</text>
+  <text x="714" y="573" text-anchor="middle" font-size="10.5" fill="#444444">phpmyadmin:5 · Port 8082:80 · PMA_HOST=mysql:3306</text>
+  <line x1="512" y1="584" x2="916" y2="584" stroke="#111111" stroke-width="1.0"/>
+  <rect x="536" y="602" width="356" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="714" y="620" text-anchor="middle" font-size="10" fill="#111111">«artifact»</text>
+  <text x="714" y="636" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">Interface Web d'administration phpMyAdmin</text>
+  <text x="714" y="665" text-anchor="middle" font-size="10" fill="#444444">depends_on: mysql (healthy)</text>
+
+  <!-- ===== CONTAINER 4 : MYSQL (bottom-right) ===== -->
+  <polygon points="1010,516 1024,502 1428,502 1414,516" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="1414,516 1428,502 1428,664 1414,678" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <rect x="1010" y="516" width="404" height="162" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="1212" y="538" text-anchor="middle" font-size="10.5" fill="#111111">«container»</text>
+  <text x="1212" y="556" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">gestion-stages-mysql</text>
+  <text x="1212" y="573" text-anchor="middle" font-size="10.5" fill="#444444">mysql:8.4 · Port 3307:3306 · Healthcheck: mysqladmin ping</text>
+  <line x1="1010" y1="584" x2="1414" y2="584" stroke="#111111" stroke-width="1.0"/>
+  <!-- DB Cylinder inside MySQL -->
+  <ellipse cx="1115" cy="612" rx="44" ry="9" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <path d="M1071,612 L1071,648 A44,9 0 0,0 1159,648 L1159,612" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <ellipse cx="1115" cy="612" rx="44" ry="9" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="1290" y="620" text-anchor="middle" font-size="10.5" fill="#111111">«database»</text>
+  <text x="1290" y="637" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">gestion_stages</text>
+  <text x="1290" y="654" text-anchor="middle" font-size="10.5" fill="#444444">InnoDB · UTF-8 · TZ Africa/Tunis</text>
+
+  <!-- ===== PERSISTENT VOLUME BELOW MYSQL ===== -->
+  <ellipse cx="1212" cy="762" rx="140" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <path d="M1072,762 L1072,824 A140,16 0 0,0 1352,824 L1352,762" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <ellipse cx="1212" cy="762" rx="140" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+  <text x="1212" y="794" text-anchor="middle" font-size="11" fill="#111111">«volume» mysql_data</text>
+  <text x="1212" y="812" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">gestion-stages-mysql-data</text>
+  <text x="1212" y="829" text-anchor="middle" font-size="10" fill="#444444">/var/lib/mysql (données persistantes)</text>
+
+  <!-- Volume mount link -->
+  <line x1="1212" y1="678" x2="1212" y2="746" stroke="#111111" stroke-width="1.4"/>
+  <rect x="1220" y="712" width="122" height="17" fill="#FFFFFF"/>
+  <text x="1224" y="725" font-size="10.5" fill="#111111">montage persistant</text>
+
+  <!-- ==================== INTERNAL ORTHOGONAL LINKS ==================== -->
+  <!-- Frontend -> Backend -->
+  <line x1="930" y1="336" x2="1009" y2="336" stroke="#111111" stroke-width="1.4" marker-end="url(#open-arrow)"/>
+  <rect x="935" y="305" width="70" height="27" fill="#FFFFFF"/>
+  <text x="970" y="317" text-anchor="middle" font-size="10" font-weight="600" fill="#111111">HTTP :8080</text>
+  <text x="970" y="329" text-anchor="middle" font-size="9.5" fill="#444444">/api/**</text>
+
+  <!-- Backend -> MySQL -->
+  <line x1="1212" y1="432" x2="1212" y2="501" stroke="#111111" stroke-width="1.4" marker-end="url(#open-arrow)"/>
+  <rect x="1220" y="458" width="102" height="18" fill="#FFFFFF"/>
+  <text x="1224" y="471" font-size="10.5" fill="#111111">JDBC / TCP :3306</text>
+
+  <!-- phpMyAdmin -> MySQL -->
+  <line x1="930" y1="596" x2="1009" y2="596" stroke="#111111" stroke-width="1.4" marker-end="url(#open-arrow)"/>
+  <rect x="935" y="572" width="70" height="18" fill="#FFFFFF"/>
+  <text x="970" y="585" text-anchor="middle" font-size="10.5" fill="#111111">TCP :3306</text>
+
+  <!-- ==================== CLIENT -> DOCKER HOST ORTHOGONAL LINKS ==================== -->
+  <!-- Browser -> Frontend (:4200) -->
+  <polyline points="288,430 356,430 356,336 511,336" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#open-arrow)"/>
+  <rect x="309" y="311" width="110" height="19" fill="#FFFFFF"/>
+  <text x="364" y="325" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">HTTP :4200 (CSR)</text>
+
+  <!-- Browser -> Backend (:8080) routed cleanly across top gap y=214 -->
+  <polyline points="288,456 382,456 382,212 1212,212 1212,225" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#open-arrow)"/>
+  <rect x="705" y="201" width="175" height="18" fill="#FFFFFF"/>
+  <text x="792" y="214" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">HTTP :8080 (SSR + API / Swagger)</text>
+
+  <!-- Browser -> phpMyAdmin (:8082) -->
+  <polyline points="288,484 356,484 356,596 511,596" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#open-arrow)"/>
+  <rect x="312" y="604" width="112" height="18" fill="#FFFFFF"/>
+  <text x="368" y="617" text-anchor="middle" font-size="10.5" font-weight="600" fill="#111111">HTTP :8082 (Admin BD)</text>
+
+  <!-- Legend / Note at bottom-left inside Docker Host -->
+  <rect x="478" y="738" width="540" height="104" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="496" y="762" font-size="11.5" font-weight="700" fill="#111111">Ordre de démarrage orchestré (depends_on + healthchecks)</text>
+  <text x="496" y="784" font-size="10.8" fill="#111111">1. mysql (mysqladmin ping)  →  2. phpmyadmin &amp; backend (/actuator/health)</text>
+  <text x="496" y="803" font-size="10.8" fill="#111111">3. frontend (/nginx-health) : reverse-proxy /api/ → http://backend:8080/api/</text>
+  <text x="496" y="824" font-size="10.2" fill="#444444">Commande unique : docker compose up --build -d  |  Persistance : mysql_data</text>
+
+  <!-- Footer -->
+  <line x1="60" y1="896" x2="1500" y2="896" stroke="#111111" stroke-width="0.9" stroke-opacity="0.25"/>
+  <text x="60" y="919" font-size="10.5" fill="#555555">Port hôte MySQL exposé pour débogage local : 3307 → 3306 (interne Docker : mysql:3306)</text>
+  <text x="1500" y="919" text-anchor="end" font-size="10.5" fill="#555555">Projet Gestion des Stages — Déploiement Docker Compose · IIT Sfax</text>
+</svg>
