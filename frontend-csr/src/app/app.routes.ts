@@ -12,7 +12,37 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'admin', component: AdminDashboardComponent, canActivate: [authGuard, roleGuard(['ADMIN'])] },
+  { path: 'admin', redirectTo: 'admin/statistiques', pathMatch: 'full' },
+  {
+    path: 'admin/statistiques',
+    component: AdminDashboardComponent,
+    canActivate: [authGuard, roleGuard(['ADMIN'])],
+    data: { section: 'statistiques' }
+  },
+  {
+    path: 'admin/etudiants',
+    component: AdminDashboardComponent,
+    canActivate: [authGuard, roleGuard(['ADMIN'])],
+    data: { section: 'etudiants' }
+  },
+  {
+    path: 'admin/enseignants',
+    component: AdminDashboardComponent,
+    canActivate: [authGuard, roleGuard(['ADMIN'])],
+    data: { section: 'enseignants' }
+  },
+  {
+    path: 'admin/entreprises',
+    component: AdminDashboardComponent,
+    canActivate: [authGuard, roleGuard(['ADMIN'])],
+    data: { section: 'entreprises' }
+  },
+  {
+    path: 'admin/stages',
+    component: AdminDashboardComponent,
+    canActivate: [authGuard, roleGuard(['ADMIN'])],
+    data: { section: 'stages' }
+  },
   { path: 'enseignant', component: EnseignantDashboardComponent, canActivate: [authGuard, roleGuard(['ENSEIGNANT', 'ADMIN'])] },
   { path: 'etudiant', component: EtudiantDashboardComponent, canActivate: [authGuard, roleGuard(['ETUDIANT', 'ADMIN'])] },
   { path: '**', redirectTo: '' }
