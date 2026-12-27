@@ -1,189 +1,194 @@
 @startuml classes-mvc-ssr
+title Gestion des Stages (IIT) — Diagramme de Classes (Couche Modèle JPA)
+
 skinparam shadowing false
 skinparam classAttributeIconSize 0
-skinparam packageStyle rectangle
-skinparam roundcorner 8
+skinparam roundcorner 0
+skinparam linetype ortho
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 11
+hide circle
 
-skinparam package {
-    BorderColor #1D5FA7
-    BackgroundColor #F4F7FC
-    FontColor #0D3B66
-    FontStyle bold
-}
+skinparam backgroundColor #FFFFFF
 skinparam class {
     BackgroundColor #FFFFFF
-    BorderColor #1D5FA7
-    ArrowColor #4B5563
+    BorderColor #111111
+    HeaderBackgroundColor #FFFFFF
+    ArrowColor #111111
+    FontColor #111111
+}
+skinparam note {
+    BackgroundColor #FFFFFF
+    BorderColor #111111
+    FontColor #111111
 }
 
-package "tn.iit.stages.controller.mvc" {
-    class HomeMvcController {
-        + index(auth, model) : String
-    }
+note as N1
+  Modèle JPA — 8 tables MySQL
+  Relations @OneToOne optionnelles
+  Utilisateur → Etudiant / Enseignant
+  Administrateur : rôle ADMIN (Utilisateur)
+  FK uniques · open-in-view : false
+end note
 
-    class AuthMvcController {
-        + login(auth) : String
-        + accessDenied(req, res, model) : String
-        + mesEtudiants(auth) : String
-        + monStage(auth) : String
-    }
-
-    class AdminEtudiantMvcController {
-        + list(q, model) : String
-        + showCreateForm(model) : String
-        + showEditForm(id, model) : String
-        + create(etudiant, br, model, ra) : String
-        + update(id, etudiant, br, model, ra) : String
-        + delete(id, ra) : String
-    }
-
-    class AdminEnseignantMvcController {
-        + list(q, model) : String
-        + showCreateForm(model) : String
-        + showEditForm(id, model) : String
-        + create(enseignant, br, model, ra) : String
-        + update(id, enseignant, br, model, ra) : String
-        + delete(id, ra) : String
-    }
-
-    class AdminEntrepriseMvcController {
-        + list(q, model) : String
-        + detail(id, model) : String
-        + showCreateForm(model) : String
-        + showEditForm(id, model) : String
-        + create(entreprise, br, model, ra) : String
-        + update(id, entreprise, br, model, ra) : String
-        + delete(id, ra) : String
-    }
-
-    class AdminStageMvcController {
-        + list(statut, model) : String
-        + showCreateForm(model) : String
-        + showEditForm(id, model) : String
-        + create(stage, br, ids, model, ra) : String
-        + update(id, stage, br, model, ra) : String
-        + affecterEnseignant(id, ensId, ra) : String
-        + changerStatut(id, statut, ra) : String
-        + delete(id, ra) : String
-    }
-
-    class AdminStatistiquesMvcController {
-        + dashboard(model) : String
-    }
-
-    class EnseignantMvcController {
-        + select(auth, model) : String
-        + etudiants(id, auth, model) : String
-        + stageDetail(id, stageId, auth, model) : String
-        + planifierReunion(...) : String
-        + updateReunion(...) : String
-        + cloturerReunion(...) : String
-        + ajouterObservation(...) : String
-        + ajouterEtape(...) : String
-        + validerOuRefuserEtape(...) : String
-    }
-
-    class EtudiantMvcController {
-        + select(auth, model) : String
-        + stage(id, auth, model) : String
-        + declarerAvancement(...) : String
-        + deposerLivrable(...) : String
-        + supprimerLivrable(...) : String
-    }
-
-    class MvcSecuritySupport <<Component>> {
-        + isAdmin(auth) : boolean
-        + extractEnseignantId(auth) : Long
-        + extractEtudiantId(auth) : Long
-        + assertEnseignantAccess(auth, id) : void
-        + assertEtudiantAccess(auth, id) : void
-    }
-
-    class MvcUserContextAdvice <<ControllerAdvice>> {
-        + enseignantId(auth) : Long
-        + etudiantId(auth) : Long
-    }
-
-    class FlashMessages <<Utility>> {
-        + {static} SUCCESS : String
-        + {static} ERROR : String
-        + {static} WARNING : String
-        + {static} INFO : String
-        + {static} addSuccess(ra, msg) : void
-        + {static} addError(ra, msg) : void
-        + {static} addWarning(ra, msg) : void
-        + {static} addInfo(ra, msg) : void
-    }
+class Utilisateur <<entity>> {
+    - id : Long
+    - email : String {unique}
+    - motDePasse : String
+    - role : Role
+    - actif : boolean
+    --
 }
 
-package "tn.iit.stages.exception" {
-    class GlobalMvcExceptionHandler <<ControllerAdvice>> {
-        + handleResourceNotFound(...) : String
-        + handleBadRequest(...) : String
-        + handleDuplicateResource(...) : String
-        + handleUnexpectedException(...) : String
-    }
+enum Role <<enum>> {
+    ADMIN
+    ENSEIGNANT
+    ETUDIANT
+    --
+    + getAuthority() : String
 }
 
-package "tn.iit.stages.service (Interfaces uniquement)" {
-    interface EtudiantService
-    interface EnseignantService
-    interface EntrepriseService
-    interface StageService
-    interface StatistiquesService
-    interface ReunionSuiviService
-    interface ObservationService
-    interface EtapeProgressionService
-    interface LivrableService
+class Administrateur <<role profile>> {
+    - email : String {unique}
+    - role : Role = ADMIN
+    - actif : boolean
+    --
 }
 
-package "templates (Thymeleaf SSR)" {
-    class "layout/base.html" as BaseLayout
-    class "fragments/*" as Fragments {
-        head.html
-        navbar.html
-        sidebar.html
-        alerts.html
-        badges.html
-        footer.html
-    }
-    class "auth/login.html" as LoginView
-    class "error/{400,403,404,500}.html" as ErrorViews
+class Etudiant <<entity>> {
+    - id : Long
+    - matricule : String {unique}
+    - nom : String
+    - prenom : String
+    - email : String {unique}
+    - filiere : String
+    - niveau : String
+    --
 }
 
-' Dépendances sécurité & conseils MVC
-AuthMvcController --> MvcSecuritySupport
-EnseignantMvcController --> MvcSecuritySupport
-EtudiantMvcController --> MvcSecuritySupport
-MvcUserContextAdvice --> MvcSecuritySupport
+class Enseignant <<entity>> {
+    - id : Long
+    - nom : String
+    - prenom : String
+    - email : String {unique}
+    - departement : String
+    - specialite : String
+    --
+}
 
-' Dépendances vers la couche Service (jamais Repository)
-AdminEtudiantMvcController --> EtudiantService
-AdminEnseignantMvcController --> EnseignantService
-AdminEntrepriseMvcController --> EntrepriseService
-AdminEntrepriseMvcController --> StageService
-AdminStageMvcController --> StageService
-AdminStageMvcController --> EtudiantService
-AdminStageMvcController --> EnseignantService
-AdminStageMvcController --> EntrepriseService
-AdminStatistiquesMvcController --> StatistiquesService
+class Entreprise <<entity>> {
+    - id : Long
+    - nom : String
+    - secteur : String
+    - adresse : String
+    - emailContact : String
+    - telephone : String
+    - tuteurEntreprise : String
+    --
+}
 
-EnseignantMvcController --> EnseignantService
-EnseignantMvcController --> StageService
-EnseignantMvcController --> ReunionSuiviService
-EnseignantMvcController --> ObservationService
-EnseignantMvcController --> EtapeProgressionService
+class Stage <<entity>> {
+    - id : Long
+    - titre : String
+    - description : String
+    - dateDebut : LocalDate
+    - dateFin : LocalDate
+    - statut : StatutStage
+    - progressionGlobale : Integer
+    --
+}
 
-EtudiantMvcController --> EtudiantService
-EtudiantMvcController --> StageService
-EtudiantMvcController --> EtapeProgressionService
-EtudiantMvcController --> LivrableService
+class EtapeProgression <<entity>> {
+    - id : Long
+    - titre : String
+    - ordre : Integer
+    - pourcentageAvancement : Integer
+    - statut : StatutEtape
+    - dateEcheance : LocalDate
+    - dateValidation : LocalDate
+    - commentaireValidation : String
+    --
+}
 
-' Liens vers vues Thymeleaf
-BaseLayout *-- Fragments
-GlobalMvcExceptionHandler ..> ErrorViews : rend
-AuthMvcController ..> LoginView : rend
+class ReunionSuivi <<entity>> {
+    - id : Long
+    - dateHeure : LocalDateTime
+    - lieuOuLien : String
+    - ordreDuJour : String
+    - compteRendu : String
+    - statut : StatutReunion
+    --
+}
+
+class Livrable <<entity>> {
+    - id : Long
+    - titre : String
+    - type : TypeLivrable
+    - urlOuReference : String
+    - description : String
+    - dateDepot : LocalDateTime
+    --
+}
+
+class Observation <<entity>> {
+    - id : Long
+    - contenu : String
+    - type : TypeObservation
+    - dateCreation : LocalDateTime
+    --
+}
+
+enum StatutStage <<enum>> {
+    EN_ATTENTE
+    EN_COURS
+    TERMINE
+    ANNULE
+}
+
+enum StatutEtape <<enum>> {
+    A_FAIRE
+    EN_COURS
+    SOUMISE
+    VALIDEE
+    A_CORRIGER
+}
+
+enum StatutReunion <<enum>> {
+    PLANIFIEE
+    REALISEE
+    ANNULEE
+}
+
+enum TypeLivrable <<enum>> {
+    RAPPORT
+    CODE_SOURCE
+    PRESENTATION
+    CAHIER_CHARGES
+    AUTRE
+}
+
+enum TypeObservation <<enum>> {
+    OBSERVATION
+    RECOMMANDATION
+    AVERTISSEMENT
+    FELICITATION
+    VALIDATION
+}
+
+Utilisateur "*" -- "1" Role : role
+Utilisateur -- Administrateur : ROLE_ADMIN
+Utilisateur "0..1" -- "0..1" Etudiant : etudiant
+Utilisateur "0..1" -- "0..1" Enseignant : enseignant
+
+Etudiant "1" -- "*" Stage : effectue
+Enseignant "0..1" -- "*" Stage : encadre
+Entreprise "1" -- "*" Stage : accueille
+
+Stage *-- "*" EtapeProgression : etapes
+Stage *-- "*" ReunionSuivi : reunions
+Stage *-- "*" Livrable : livrables
+Stage *-- "*" Observation : observations
+
+Enseignant "1" .. "*" Observation : auteur
 
 @enduml
