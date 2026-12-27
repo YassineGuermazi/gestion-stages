@@ -9,25 +9,63 @@ import { AuthService } from '../../core/services/auth.service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
-    <div class="card" style="max-width: 420px; margin: 2rem auto;">
-      <h2>Connexion (JWT)</h2>
-      <form (ngSubmit)="onSubmit()">
-        <div style="margin-bottom: 1rem;">
-          <label for="email">Email</label><br>
-          <input id="email" name="email" type="email" [(ngModel)]="email" required style="width: 100%; padding: 0.5rem;">
+    <div class="d-flex align-items-center justify-content-center py-4">
+      <div class="w-100" style="max-width: 440px;">
+        <div class="text-center mb-4">
+          <a routerLink="/" class="text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white shadow-sm"
+                  style="width: 48px; height: 48px; background: linear-gradient(135deg, #0d3b66, #1d5fa7);">
+              <i class="bi bi-mortarboard-fill fs-4"></i>
+            </span>
+          </a>
+          <h1 class="h4 fw-bold text-dark mb-1">Gestion des Stages — IIT</h1>
+          <p class="text-muted small mb-0">Connectez-vous pour accéder à votre espace personnel.</p>
         </div>
-        <div style="margin-bottom: 1rem;">
-          <label for="password">Mot de passe</label><br>
-          <input id="password" name="password" type="password" [(ngModel)]="password" required style="width: 100%; padding: 0.5rem;">
+
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          @if (error) {
+            <div class="alert alert-danger d-flex align-items-center gap-2 py-2 small" role="alert">
+              <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+              <span>{{ error }}</span>
+            </div>
+          }
+
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label fw-medium small">Adresse e-mail</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                <input id="email" name="email" type="email" class="form-control"
+                       [(ngModel)]="email" placeholder="nom.prenom@iit.ens.tn" autocomplete="username" required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="password" class="form-label fw-medium small">Mot de passe</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                <input id="password" name="password" type="password" class="form-control"
+                       [(ngModel)]="password" placeholder="••••••••" autocomplete="current-password" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+            </button>
+          </form>
+
+          <div class="text-center mt-3 pt-3 border-top">
+            <span class="small text-muted">Pas encore de compte ?</span>
+            <a routerLink="/register" class="small fw-semibold text-decoration-none ms-1">Créer un compte</a>
+          </div>
         </div>
-        @if (error) {
-          <p style="color: #dc2626;">{{ error }}</p>
-        }
-        <button type="submit" style="padding: 0.5rem 1rem; cursor: pointer;">Se connecter</button>
-      </form>
-      <p style="margin-top: 1rem; font-size: 0.9rem;">
-        Pas encore de compte ? <a routerLink="/register">Créer un compte</a>
-      </p>
+
+        <div class="text-center mt-3">
+          <a routerLink="/" class="text-decoration-none small text-muted">
+            <i class="bi bi-arrow-left me-1"></i>Retour à l'accueil
+          </a>
+        </div>
+      </div>
     </div>
   `
 })
@@ -51,7 +89,7 @@ export class LoginComponent {
         }
       },
       error: () => {
-        this.error = 'Identifiants invalides';
+        this.error = 'Identifiants incorrects ou compte désactivé.';
       }
     });
   }
