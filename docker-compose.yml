@@ -82,7 +82,7 @@ services:
     networks:
       - stages-network
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost/nginx-health | grep -q ok"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/nginx-health | grep -q ok"]
       interval: 15s
       timeout: 5s
       retries: 3

@@ -22,6 +22,6 @@ COPY --from=build /app/dist/gestion-stages-csr/browser /usr/share/nginx/html
 EXPOSE 80
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-    CMD wget -qO- http://localhost/nginx-health | grep -q "ok" || exit 1
+    CMD wget -qO- http://127.0.0.1/nginx-health | grep -q "ok" || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]
