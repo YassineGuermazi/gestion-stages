@@ -130,22 +130,6 @@ type AdminSection = 'statistiques' | 'etudiants' | 'enseignants' | 'entreprises'
           </div>
         </div>
 
-        <!-- Progression moyenne globale -->
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h2 class="h6 fw-bold mb-0"><i class="bi bi-speedometer2 me-2 text-primary"></i>Progression moyenne globale</h2>
-            <span class="fw-bold text-primary">{{ stats.progressionMoyenneGlobale | number:'1.1-1' }} %</span>
-          </div>
-          <div class="progress" style="height: 14px;">
-            <div class="progress-bar progress-bar-striped"
-                 role="progressbar"
-                 [style.width.%]="stats.progressionMoyenneGlobale"
-                 [attr.aria-valuenow]="stats.progressionMoyenneGlobale"
-                 aria-valuemin="0"
-                 aria-valuemax="100"></div>
-          </div>
-        </div>
-
         <!-- Répartitions -->
         <div class="row g-4">
           <div class="col-12 col-lg-4">
@@ -488,7 +472,120 @@ type AdminSection = 'statistiques' | 'etudiants' | 'enseignants' | 'entreprises'
           </h1>
           <p class="text-muted small mb-0">Créez des stages, filtrez par statut et affectez les enseignants encadrants.</p>
         </div>
+        <button type="button" class="btn btn-primary" (click)="showForm && !editingStage ? cancelStageForm() : openNewStage()">
+          <i class="bi" [ngClass]="showForm && !editingStage ? 'bi-x-lg' : 'bi-plus-lg'"></i>
+          {{ showForm && !editingStage ? ' Fermer' : ' Nouveau stage' }}
+        </button>
       </div>
+
+      @if (showForm) {
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+          <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0">
+              <i class="bi me-2 text-primary" [ngClass]="editingStage ? 'bi-pencil-square' : 'bi-plus-circle'"></i>
+              {{ editingStage ? 'Modifier un stage' : 'Nouveau stage' }}
+            </h2>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cancelStageForm()">
+              <i class="bi bi-arrow-left me-1"></i>Retour à la liste
+            </button>
+          </div>
+          <div class="card-body p-4">
+            <form (ngSubmit)="saveStage()">
+              <div class="row g-3">
+                <div class="col-12 col-md-8">
+                  <label for="stageTitre" class="form-label fw-medium">Titre du stage <span class="text-danger">*</span></label>
+                  <input type="text" id="stageTitre" name="stageTitre" class="form-control"
+                         [(ngModel)]="stageForm.titre" required>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="stageStatut" class="form-label fw-medium">Statut <span class="text-danger">*</span></label>
+                  <select id="stageStatut" name="stageStatut" class="form-select" [(ngModel)]="stageForm.statut">
+                    @for (s of stageStatuts; track s) {
+                      <option [value]="s">{{ s }}</option>
+                    }
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="stageDescription" class="form-label fw-medium">Description</label>
+                  <textarea id="stageDescription" name="stageDescription" rows="3" class="form-control"
+                            [(ngModel)]="stageForm.description"
+                            placeholder="Objectifs et périmètre technique du stage..."></textarea>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="stageDateDebut" class="form-label fw-medium">Date de début <span class="text-danger">*</span></label>
+                  <input type="date" id="stageDateDebut" name="stageDateDebut" class="form-control"
+                         [(ngModel)]="stageForm.dateDebut" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="stageDateFin" class="form-label fw-medium">Date de fin <span class="text-danger">*</span></label>
+                  <input type="date" id="stageDateFin" name="stageDateFin" class="form-control"
+                         [(ngModel)]="stageForm.dateFin" required>
+                </div>
+
+                @if (!editingStage) {
+                  <div class="col-12 col-md-4">
+                    <label for="stageEtudiantId" class="form-label fw-medium">Étudiant <span class="text-danger">*</span></label>
+                    <select id="stageEtudiantId" name="stageEtudiantId" class="form-select"
+                            [(ngModel)]="stageForm.etudiantId" required>
+                      <option value="">— Sélectionner un étudiant —</option>
+                      @for (e of etudiants; track e.id) {
+                        <option [value]="e.id">{{ e.nom }} {{ e.prenom }} ({{ e.matricule }})</option>
+                      }
+                    </select>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label for="stageEntrepriseId" class="form-label fw-medium">Entreprise <span class="text-danger">*</span></label>
+                    <select id="stageEntrepriseId" name="stageEntrepriseId" class="form-select"
+                            [(ngModel)]="stageForm.entrepriseId" required>
+                      <option value="">— Sélectionner une entreprise —</option>
+                      @for (ent of entreprises; track ent.id) {
+                        <option [value]="ent.id">{{ ent.nom }}</option>
+                      }
+                    </select>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <label for="stageEnseignantId" class="form-label fw-medium">Encadrant (optionnel)</label>
+                    <select id="stageEnseignantId" name="stageEnseignantId" class="form-select"
+                            [(ngModel)]="stageForm.enseignantId">
+                      <option value="">— Affecter plus tard —</option>
+                      @for (ens of enseignants; track ens.id) {
+                        <option [value]="ens.id">{{ ens.nom }} {{ ens.prenom }}</option>
+                      }
+                    </select>
+                  </div>
+                } @else {
+                  <div class="col-12 col-md-4">
+                    <div class="text-muted small">Étudiant</div>
+                    <div class="fw-medium">{{ editingStage.etudiantNomComplet || '—' }}</div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="text-muted small">Entreprise</div>
+                    <div class="fw-medium">{{ editingStage.entrepriseNom || '—' }}</div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="text-muted small">Encadrant actuel</div>
+                    <div class="fw-medium">{{ editingStage.enseignantNomComplet || 'Non affecté' }}</div>
+                  </div>
+                }
+              </div>
+
+              <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                <button type="button" class="btn btn-outline-secondary" (click)="cancelStageForm()">Annuler</button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-check-lg me-1"></i>
+                  {{ editingStage ? 'Enregistrer les modifications' : 'Créer le stage' }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      }
 
       <!-- Filtres par statut (exact match to Thymeleaf admin/stages/list.html) -->
       <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -521,7 +618,6 @@ type AdminSection = 'statistiques' | 'etudiants' | 'enseignants' | 'entreprises'
                   <th>Entreprise</th>
                   <th>Période</th>
                   <th>Statut</th>
-                  <th style="min-width: 130px;">Progression</th>
                   <th style="min-width: 240px;">Encadrant (Affectation)</th>
                   <th class="text-end">Actions</th>
                 </tr>
@@ -543,14 +639,6 @@ type AdminSection = 'statistiques' | 'etudiants' | 'enseignants' | 'entreprises'
                       <span class="badge" [ngClass]="stageBadgeClass(stage.statut)">{{ stageStatutLabel(stage.statut) }}</span>
                     </td>
                     <td>
-                      <div class="d-flex align-items-center gap-2">
-                        <div class="progress flex-grow-1" style="height: 8px;">
-                          <div class="progress-bar" [style.width.%]="stage.progressionGlobale"></div>
-                        </div>
-                        <span class="small text-muted">{{ stage.progressionGlobale }}%</span>
-                      </div>
-                    </td>
-                    <td>
                       <div class="d-flex gap-1">
                         <select class="form-select form-select-sm"
                                 [value]="stage.enseignantId ?? ''"
@@ -568,6 +656,10 @@ type AdminSection = 'statistiques' | 'etudiants' | 'enseignants' | 'entreprises'
                       </div>
                     </td>
                     <td class="text-end text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Modifier"
+                              (click)="editStage(stage)">
+                        <i class="bi bi-pencil"></i>
+                      </button>
                       <button type="button" class="btn btn-sm btn-outline-danger" title="Supprimer"
                               (click)="deleteStage(stage.id)">
                         <i class="bi bi-trash"></i>
@@ -602,6 +694,17 @@ export class AdminDashboardComponent implements OnInit {
   newEtudiant: Etudiant = { matricule: '', nom: '', prenom: '', email: '', filiere: '', niveau: '' };
   newEnseignant: Enseignant = { nom: '', prenom: '', email: '', departement: '', specialite: '' };
   newEntreprise: Entreprise = { nom: '', secteur: '', adresse: '', emailContact: '', telephone: '', tuteurEntreprise: '' };
+  editingStage: Stage | null = null;
+  stageForm = {
+    titre: '',
+    description: '',
+    dateDebut: '',
+    dateFin: '',
+    statut: 'EN_ATTENTE',
+    etudiantId: '',
+    entrepriseId: '',
+    enseignantId: ''
+  };
 
   constructor(private readonly api: ApiService, private readonly route: ActivatedRoute) {}
 
@@ -609,6 +712,7 @@ export class AdminDashboardComponent implements OnInit {
     this.route.data.subscribe((data) => {
       this.section = (data['section'] as AdminSection) ?? 'statistiques';
       this.showForm = false;
+      this.editingStage = null;
       this.searchQuery = '';
       this.message = null;
       this.error = null;
@@ -756,6 +860,78 @@ export class AdminDashboardComponent implements OnInit {
       },
       error: (err) => (this.error = err?.error?.message ?? 'Erreur affectation')
     });
+  }
+
+  openNewStage(): void {
+    this.editingStage = null;
+    this.stageForm = {
+      titre: '',
+      description: '',
+      dateDebut: '',
+      dateFin: '',
+      statut: 'EN_ATTENTE',
+      etudiantId: '',
+      entrepriseId: '',
+      enseignantId: ''
+    };
+    this.error = null;
+    this.showForm = true;
+  }
+
+  editStage(stage: Stage): void {
+    this.editingStage = stage;
+    this.stageForm = {
+      titre: stage.titre,
+      description: stage.description ?? '',
+      dateDebut: stage.dateDebut ?? '',
+      dateFin: stage.dateFin ?? '',
+      statut: stage.statut,
+      etudiantId: stage.etudiantId ? String(stage.etudiantId) : '',
+      entrepriseId: stage.entrepriseId ? String(stage.entrepriseId) : '',
+      enseignantId: stage.enseignantId ? String(stage.enseignantId) : ''
+    };
+    this.error = null;
+    this.showForm = true;
+  }
+
+  cancelStageForm(): void {
+    this.showForm = false;
+    this.editingStage = null;
+  }
+
+  saveStage(): void {
+    this.error = null;
+    const payload = {
+      titre: this.stageForm.titre,
+      description: this.stageForm.description || null,
+      dateDebut: this.stageForm.dateDebut,
+      dateFin: this.stageForm.dateFin,
+      statut: this.stageForm.statut,
+      etudiantId: Number(this.stageForm.etudiantId),
+      entrepriseId: Number(this.stageForm.entrepriseId),
+      enseignantId: this.stageForm.enseignantId ? Number(this.stageForm.enseignantId) : null,
+      genererEtapesInitiales: false
+    };
+
+    if (this.editingStage) {
+      this.api.put<Stage>(`/stages/${this.editingStage.id}`, payload).subscribe({
+        next: () => {
+          this.message = 'Stage modifié avec succès.';
+          this.cancelStageForm();
+          this.loadAll();
+        },
+        error: (err) => (this.error = err?.error?.message ?? 'Erreur modification du stage')
+      });
+    } else {
+      this.api.post<Stage>('/stages', payload).subscribe({
+        next: () => {
+          this.message = 'Stage créé avec succès.';
+          this.cancelStageForm();
+          this.loadAll();
+        },
+        error: (err) => (this.error = err?.error?.message ?? 'Erreur création du stage')
+      });
+    }
   }
 
   deleteStage(id: number): void {
