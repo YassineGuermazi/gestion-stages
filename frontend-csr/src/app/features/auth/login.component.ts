@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <div class="card" style="max-width: 420px; margin: 2rem auto;">
       <h2>Connexion (JWT)</h2>
@@ -25,6 +25,9 @@ import { AuthService } from '../../core/services/auth.service';
         }
         <button type="submit" style="padding: 0.5rem 1rem; cursor: pointer;">Se connecter</button>
       </form>
+      <p style="margin-top: 1rem; font-size: 0.9rem;">
+        Pas encore de compte ? <a routerLink="/register">Créer un compte</a>
+      </p>
     </div>
   `
 })
