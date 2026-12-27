@@ -19,3 +19,4 @@ spring:
 app:
   seed:
     enabled: false
+    demo-data: true

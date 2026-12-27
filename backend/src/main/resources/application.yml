@@ -25,3 +25,4 @@ springdoc:
 app:
   seed:
     enabled: ${APP_SEED_ENABLED:true}
+    demo-data: ${APP_SEED_DEMO_DATA:false}

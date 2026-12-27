@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -48,7 +49,7 @@ public class DataInitializer implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
     public static final String DEMO_ADMIN_EMAIL = "admin@iit.ens.tn";
-    public static final String DEMO_ADMIN_PASSWORD = "Admin@2026";
+    public static final String DEMO_ADMIN_PASSWORD = "admin123";
     public static final String DEMO_ENSEIGNANT_EMAIL = "mohamed.zayani@iit.ens.tn";
     public static final String DEMO_ENSEIGNANT_PASSWORD = "Enseignant@2026";
     public static final String DEMO_ETUDIANT_EMAIL = "amine.benali@iit.ens.tn";
@@ -64,6 +65,7 @@ public class DataInitializer implements CommandLineRunner {
     private final LivrableRepository livrableRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
+    private final boolean demoDataEnabled;
 
     public DataInitializer(
             EtudiantRepository etudiantRepository,
@@ -75,7 +77,8 @@ public class DataInitializer implements CommandLineRunner {
             ObservationRepository observationRepository,
             LivrableRepository livrableRepository,
             UtilisateurRepository utilisateurRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            @Value("${app.seed.demo-data:false}") boolean demoDataEnabled) {
         this.etudiantRepository = etudiantRepository;
         this.enseignantRepository = enseignantRepository;
         this.entrepriseRepository = entrepriseRepository;
@@ -86,11 +89,19 @@ public class DataInitializer implements CommandLineRunner {
         this.livrableRepository = livrableRepository;
         this.utilisateurRepository = utilisateurRepository;
         this.passwordEncoder = passwordEncoder;
+        this.demoDataEnabled = demoDataEnabled;
     }
 
     @Override
     @Transactional
     public void run(String... args) {
+        seedUserIfAbsent(DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD, Role.ADMIN, null, null);
+
+        if (!demoDataEnabled) {
+            log.info("DataInitializer: demo data disabled; ensured ADMIN account {} exists.", DEMO_ADMIN_EMAIL);
+            return;
+        }
+
         List<Etudiant> etudiants;
         List<Enseignant> enseignants;
 
