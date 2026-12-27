@@ -562,7 +562,7 @@ type AdminSection = 'statistiques' | 'etudiants' | 'enseignants' | 'entreprises'
                         </select>
                         <button type="button" class="btn btn-sm btn-outline-primary text-nowrap"
                                 title="Affecter"
-                                (click)="affecter(stage.id, pendingAffectations[stage.id] ?? '')">
+                                (click)="affecter(stage.id, pendingAffectations[stage.id])">
                           <i class="bi bi-check2"></i>
                         </button>
                       </div>
