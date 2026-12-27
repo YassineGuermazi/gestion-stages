@@ -11,6 +11,19 @@ export interface UserInfo {
   enseignantId: number | null;
 }
 
+export interface RegisterRequest {
+  email: string;
+  password: string;
+  role: 'ETUDIANT' | 'ENSEIGNANT';
+  nom: string;
+  prenom: string;
+  matricule?: string;
+  filiere?: string;
+  niveau?: string;
+  departement?: string;
+  specialite?: string;
+}
+
 export interface AuthResponse {
   token: string;
   tokenType: string;
@@ -29,6 +42,15 @@ export class AuthService {
 
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/auth/login`, { email, password }).pipe(
+      tap((res) => {
+        localStorage.setItem(TOKEN_KEY, res.token);
+        localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+      })
+    );
+  }
+
+  register(payload: RegisterRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.baseUrl}/auth/register`, payload).pipe(
       tap((res) => {
         localStorage.setItem(TOKEN_KEY, res.token);
         localStorage.setItem(USER_KEY, JSON.stringify(res.user));

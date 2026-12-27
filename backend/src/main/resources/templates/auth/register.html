@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Créer un compte')}"></head>
+<body class="iit-body d-flex flex-column min-vh-100">
+
+<main class="flex-grow-1 d-flex align-items-center justify-content-center p-4">
+    <div class="w-100" style="max-width: 540px;">
+        <div class="text-center mb-4">
+            <a th:href="@{/}" class="text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white shadow-sm"
+                      style="width: 48px; height: 48px; background: linear-gradient(135deg, #0d3b66, #1d5fa7);">
+                    <i class="bi bi-person-plus-fill fs-4"></i>
+                </span>
+            </a>
+            <h1 class="h4 fw-bold text-dark mb-1">Créer un compte — IIT</h1>
+            <p class="text-muted small mb-0">Inscrivez-vous en tant qu'<strong>Étudiant</strong> ou <strong>Enseignant encadrant</strong>.</p>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div th:if="${errorMessage != null}"
+                 class="alert alert-danger d-flex align-items-center gap-2 py-2 small"
+                 role="alert">
+                <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+                <span th:text="${errorMessage}">Erreur d'inscription.</span>
+            </div>
+
+            <form method="post" th:action="@{/register}" id="registerForm">
+                <div class="mb-3">
+                    <label for="role" class="form-label fw-medium small">Type de compte</label>
+                    <select class="form-select" id="role" name="role" required>
+                        <option value="ETUDIANT" th:selected="${selectedRole == null || selectedRole == 'ETUDIANT'}">Étudiant stagiaire</option>
+                        <option value="ENSEIGNANT" th:selected="${selectedRole == 'ENSEIGNANT'}">Enseignant encadrant</option>
+                    </select>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="prenom" class="form-label fw-medium small">Prénom</label>
+                        <input type="text" class="form-control" id="prenom" name="prenom" th:value="${prenom}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="nom" class="form-label fw-medium small">Nom</label>
+                        <input type="text" class="form-control" id="nom" name="nom" th:value="${nom}" required>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="email" class="form-label fw-medium small">Adresse e-mail</label>
+                        <input type="email" class="form-control" id="email" name="email" th:value="${email}"
+                               placeholder="nom.prenom@iit.ens.tn" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="password" class="form-label fw-medium small">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password"
+                               minlength="6" placeholder="Min. 6 caractères" required>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques Étudiant -->
+                <div id="etudiantFields" class="border rounded-3 p-3 bg-light mb-3">
+                    <h2 class="h6 fw-semibold text-primary mb-3"><i class="bi bi-backpack me-1"></i>Informations Étudiant</h2>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="matricule" class="form-label fw-medium small">Matricule</label>
+                            <input type="text" class="form-control" id="matricule" name="matricule" th:value="${matricule}"
+                                   placeholder="IIT-2026-XXX">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filiere" class="form-label fw-medium small">Filière</label>
+                            <input type="text" class="form-control" id="filiere" name="filiere" th:value="${filiere}"
+                                   placeholder="Génie Informatique">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="niveau" class="form-label fw-medium small">Niveau</label>
+                            <input type="text" class="form-control" id="niveau" name="niveau" th:value="${niveau}"
+                                   placeholder="3ème année">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques Enseignant -->
+                <div id="enseignantFields" class="border rounded-3 p-3 bg-light mb-3" style="display: none;">
+                    <h2 class="h6 fw-semibold text-primary mb-3"><i class="bi bi-person-badge me-1"></i>Informations Enseignant</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="departement" class="form-label fw-medium small">Département</label>
+                            <input type="text" class="form-control" id="departement" name="departement" th:value="${departement}"
+                                   placeholder="Informatique">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="specialite" class="form-label fw-medium small">Spécialité</label>
+                            <input type="text" class="form-control" id="specialite" name="specialite" th:value="${specialite}"
+                                   placeholder="Architectures Logicielles">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">
+                    <i class="bi bi-person-check me-1"></i>Créer mon compte
+                </button>
+            </form>
+
+            <div class="text-center mt-3 pt-3 border-top">
+                <span class="small text-muted">Vous avez déjà un compte ?</span>
+                <a th:href="@{/login}" class="small fw-semibold text-decoration-none ms-1">
+                    Se connecter
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <a th:href="@{/}" class="text-decoration-none small text-muted">
+                <i class="bi bi-arrow-left me-1"></i>Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script>
+    (function () {
+        const roleSelect = document.getElementById('role');
+        const etuFields = document.getElementById('etudiantFields');
+        const ensFields = document.getElementById('enseignantFields');
+
+        function toggleRoleFields() {
+            const isEtudiant = roleSelect.value === 'ETUDIANT';
+            etuFields.style.display = isEtudiant ? 'block' : 'none';
+            ensFields.style.display = isEtudiant ? 'none' : 'block';
+
+            document.getElementById('matricule').required = isEtudiant;
+            document.getElementById('filiere').required = isEtudiant;
+            document.getElementById('niveau').required = isEtudiant;
+
+            document.getElementById('departement').required = !isEtudiant;
+            document.getElementById('specialite').required = !isEtudiant;
+        }
+
+        roleSelect.addEventListener('change', toggleRoleFields);
+        toggleRoleFields();
+    })();
+</script>
+
+</body>
+</html>
