@@ -1,5 +1,9 @@
 # Rapport d'Architecture (15 à 20 pages hors annexes)
 
+## Livrable final unifié
+- [x] **Rapport final Markdown** → [rapport-final.md](rapport-final.md)
+- [x] **Rapport final PDF (export prêt à déposer)** → [Rapport_Final_Gestion_Stages_IIT.pdf](Rapport_Final_Gestion_Stages_IIT.pdf)
+
 ## Répartition des chapitres
 1. **Introduction et cahier des charges** (2–3 p.) — **Mahdi Zouari** (`#6`)
 2. **Architecture logicielle** (2–3 p.) — **Youssef Trabelsi** (`#9`)
