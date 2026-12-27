@@ -1,72 +1,71 @@
 @startuml sequence-ssr
+title Gestion des Stages (IIT) — Diagramme de Séquence SSR (Thymeleaf, Session & CSRF)
+
+skinparam monochrome true
 skinparam shadowing false
-skinparam roundcorner 8
 skinparam defaultFontName "Segoe UI"
 skinparam defaultFontSize 11
+skinparam ArrowColor #111111
 autonumber
 
 actor "Navigateur\n(Étudiant)" as Browser
 participant "SecurityFilterChain\n@Order(2) SSR" as SecFilter
 participant "EtudiantMvcController" as Ctrl
 participant "MvcSecuritySupport\n(Anti-IDOR)" as AntiIdor
-participant "EtapeProgressionService\n(Métier)" as Service
-database "MySQL 8\n(Repository JPA)" as DB
+participant "EtapeProgressionService" as Service
+database "MySQL 8.4\n(JPA)" as DB
 participant "Thymeleaf\nEngine" as View
 
-== 1. Soumission de l'avancement (POST — Pattern PRG) ==
+group 1. Soumission de l'avancement (POST — Pattern PRG)
+  Browser -> SecFilter : POST /etudiant/{id}/etapes/{etapeId}/avancement\nCookie: JSESSIONID + _csrf + pourcentage=100&soumettre=true
+  activate SecFilter
 
-Browser -> SecFilter : POST /etudiant/{id}/etapes/{etapeId}/avancement\nCookie: JSESSIONID + _csrf + pourcentage=100&soumettre=true
-activate SecFilter
-
-alt Jeton CSRF invalide ou rôle non autorisé
+  alt Jeton CSRF invalide ou rôle non autorisé
     SecFilter --> Browser : 403 Forbidden (templates/error/403.html)
-else Session, ROLE_ETUDIANT et CSRF valides
+  else Session, ROLE_ETUDIANT et _csrf valides
     SecFilter -> Ctrl : Délègue la requête POST
     activate Ctrl
-
-    Ctrl -> AntiIdor : assertEtudiantAccess(authentication, id)
+    Ctrl -> AntiIdor : assertEtudiantAccess(auth, id)
     activate AntiIdor
     AntiIdor --> Ctrl : OK (id == user.etudiantId ou ROLE_ADMIN)
     deactivate AntiIdor
 
     Ctrl -> Service : declarerAvancement(etapeId, 100, desc, true)
     activate Service
-    Service -> DB : UPDATE etapes_progression (statut = SOUMISE)\nUPDATE stages (recalcul progressionGlobale)
+    Service -> DB : UPDATE etapes_progression (SOUMISE) & stages
     DB --> Service : Entité sauvegardée
     Service --> Ctrl : EtapeProgression
     deactivate Service
 
-    Ctrl -> Ctrl : FlashMessages.addSuccess(ra, "Avancement déclaré...")
-    Ctrl --> SecFilter : 302 Found\nLocation: /etudiant/{id}/stage (FlashAttribute)
+    Ctrl -> Ctrl : FlashMessages.addSuccess(ra, "Avancement déclaré")
+    Ctrl --> SecFilter : 302 Found (Location: /etudiant/{id}/stage)
     deactivate Ctrl
     SecFilter --> Browser : 302 Redirect
+  end
+  deactivate SecFilter
 end
-deactivate SecFilter
 
-== 2. Rechargement de la vue HTML (GET) ==
+group 2. Rechargement de la vue HTML (GET)
+  Browser -> SecFilter : GET /etudiant/{id}/stage (Cookie: JSESSIONID)
+  activate SecFilter
+  SecFilter -> Ctrl : Délègue la requête GET
+  activate Ctrl
+  Ctrl -> AntiIdor : assertEtudiantAccess(auth, id)
+  Ctrl -> Service : getSuiviCompletByEtudiantId(id)
+  activate Service
+  Service -> DB : SELECT ... JOIN FETCH (open-in-view: false)
+  DB --> Service : StageSuiviComplet
+  Service --> Ctrl : StageSuiviComplet
+  deactivate Service
 
-Browser -> SecFilter : GET /etudiant/{id}/stage (Cookie: JSESSIONID)
-activate SecFilter
-SecFilter -> Ctrl : Délègue la requête GET
-activate Ctrl
-
-Ctrl -> AntiIdor : assertEtudiantAccess(authentication, id)
-Ctrl -> Service : stageService.getSuiviCompletByEtudiantId(id)
-activate Service
-Service -> DB : SELECT ... JOIN FETCH (open-in-view: false)
-DB --> Service : StageSuiviComplet
-Service --> Ctrl : StageSuiviComplet (stage, etapes, reunions, obs, livrables)
-deactivate Service
-
-Ctrl -> View : Rend "etudiant/stage" + modèle + flashAttribute
-activate View
-View -> View : Compose layout/base.html\n+ fragments/{alerts,badges}.html
-View --> Ctrl : Document HTML complet (UTF-8)
-deactivate View
-
-Ctrl --> SecFilter : 200 OK (text/html)
-deactivate Ctrl
-SecFilter --> Browser : Page HTML mise à jour + bannière de confirmation
-deactivate SecFilter
+  Ctrl -> View : Rend "etudiant/stage" + layout/base.html
+  activate View
+  View --> Ctrl : Document HTML complet (UTF-8)
+  deactivate View
+  Ctrl --> SecFilter : 200 OK (text/html)
+  deactivate Ctrl
+  SecFilter --> Browser : Page HTML mise à jour + bannière flash
+  deactivate SecFilter
+end
 
 @enduml

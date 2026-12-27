@@ -1,0 +1,46 @@
+@startuml deploiement-docker
+title Gestion des Stages (IIT) — Diagramme de Déploiement Docker Compose
+
+skinparam monochrome true
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 11
+skinparam ArrowColor #111111
+
+node "<<device>>\nPoste Client" as Client {
+  node "<<executionEnvironment>>\nNavigateur Web" as Browser
+}
+
+node "<<executionEnvironment>>\nHôte Docker (Docker Engine — docker-compose.yml)" as Host {
+  frame "<<network>> stages-network (gestion-stages-network, bridge)" as Net {
+    node "<<container>>\ngestion-stages-frontend\n(Nginx Alpine · 4200:80)" as Frontend {
+      artifact "Angular 19 SPA\n(/usr/share/nginx/html)" as SpaArt
+      artifact "nginx.conf\n(reverse-proxy /api/)" as NginxArt
+    }
+
+    node "<<container>>\ngestion-stages-backend\n(Eclipse Temurin JRE 21 · 8080:8080)" as Backend {
+      artifact "gestion-stages.jar\n(Spring Boot 3.4: SSR + REST + Security 6)" as JarArt
+    }
+
+    node "<<container>>\ngestion-stages-mysql\n(mysql:8.4 · 3307:3306)" as MySQL {
+      database "gestion_stages\n(InnoDB, UTF-8)" as DB
+    }
+
+    node "<<container>>\ngestion-stages-phpmyadmin\n(phpmyadmin:5 · 8082:80)" as PMA {
+      artifact "Interface Web phpMyAdmin" as PmaArt
+    }
+  }
+
+  database "<<volume>>\nmysql_data\n(gestion-stages-mysql-data)\n/var/lib/mysql" as Volume
+}
+
+Browser --> Frontend : HTTP :4200
+Browser --> Backend : HTTP :8080
+Browser --> PMA : HTTP :8082
+Frontend --> Backend : HTTP :8080\n(/api/**, /swagger-ui/)
+Backend --> MySQL : JDBC / TCP :3306
+PMA --> MySQL : TCP :3306
+MySQL -- Volume : montage persistant
+
+@enduml

@@ -144,7 +144,7 @@ class AdminStageStatistiquesMvcTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("admin/statistiques"))
                 .andExpect(content().string(containsString("Statistiques Globales")))
-                .andExpect(content().string(containsString("Progression moyenne globale")))
+                .andExpect(content().string(containsString("Sans encadrant")))
                 .andExpect(content().string(containsString("Par statut")))
                 .andExpect(content().string(containsString("Par entreprise")))
                 .andExpect(content().string(containsString("Par enseignant")));
